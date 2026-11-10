@@ -12,34 +12,36 @@ public class GameLoop {
     private double dtThreshold; // s
     private InputHandler input;
 
-    public GameLoop(GameWorld world, Runnable repainter,InputHandler input){
-        timer = new Timer(16,e->tick());
+    public GameLoop(GameWorld world, Runnable repainter, InputHandler input) {
+        timer = new Timer(16, e -> tick());
         dtThreshold = 0.05;
         this.repainter = repainter;
         this.world = world;
         this.input = input;
     }
 
-    private void tick(){
+    private void tick() {
         long time = System.nanoTime();
-        double dt = (time-lastTick)/(double)1000000000;
-        if(dt>dtThreshold){
+        double dt = (time - lastTick) / (double) 1000000000;
+        if (dt > dtThreshold) {
             dt = dtThreshold;
         }
         lastTick = time;
-        world.getPlayer().setDirection(input.getDirX(),input.getDirY());
+        world.getPlayer().setDirection(input.getDirX(), input.getDirY());
         world.update(dt);
         repainter.run();
     }
 
-    public void start(){
+    public void start() {
         lastTick = System.nanoTime();
         timer.start();
     }
-    public void stop(){
+
+    public void stop() {
         timer.stop();
     }
-    public boolean isRunning(){
+
+    public boolean isRunning() {
         return timer.isRunning();
     }
 }

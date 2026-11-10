@@ -8,25 +8,40 @@ import java.util.List;
 
 import javax.swing.JPanel;
 
+import nhf.core.Camera;
 import nhf.core.GameWorld;
 import nhf.entity.Entity;
+import nhf.world.Region;
 
 public class GamePanel extends JPanel {
     private GameWorld world;
 
     public GamePanel(GameWorld world) {
         this.world = world;
-        this.setPreferredSize(new Dimension(960, 640));
+        this.setPreferredSize(new Dimension((int)Camera.VIEW_WIDTH, (int)Camera.VIEW_HEIGHT));
         this.setBackground(new Color(173, 216, 230));
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D) g.create();
+        int x = (int)Math.round(world.getCamera().getX());
+        int y = (int)Math.round(world.getCamera().getY());
+        g2.translate(-x,-y);
         List<Entity> entities = world.getList();
-        Graphics2D g2 = (Graphics2D) g;
+        List<Region> regions = world.getLevel().getRegions();
+        for(Region region : regions){
+            if(region.isLocked()){
+                g2.setColor(new Color(104,106,108));
+            }else{
+                g2.setColor(new Color(173, 216, 230));
+            }
+                g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
+        }
         for (Entity entity : entities) {
             entity.render(g2);
         }
+        g2.dispose();
     }
 }

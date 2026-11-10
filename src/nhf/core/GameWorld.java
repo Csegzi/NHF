@@ -4,22 +4,53 @@ import java.util.ArrayList;
 import java.util.List;
 
 import nhf.entity.Player;
+import nhf.world.CollisionSystem;
+import nhf.world.Level;
 import nhf.entity.Entity;
 
 public class GameWorld {
     private Player player;
     private List<Entity> entities;
-    public GameWorld(){
-        player = new Player(455,270,50,100);
+    private Level level;
+    private CollisionSystem cs;
+    private Camera camera;
+
+    public GameWorld() {
+        player = new Player(455, 270, 50, 100);
         entities = new ArrayList<>();
         entities.add(player);
+        level = new Level();
+        entities.addAll(level.getFences());
+        cs = new CollisionSystem(level);
+        camera = new Camera(level);
+        camera.snapTo(player.getX() + player.getWidth()/2, player.getY() + player.getHeight() / 2);
     }
-    public Player getPlayer(){return player;}
-    public List<Entity> getList(){return entities;}
 
-    public void update(double dt){
-        for(Entity entity : entities){
+    public Player getPlayer() {
+        return player;
+    }
+
+    public List<Entity> getList() {
+        return entities;
+    }
+
+    public Camera getCamera() {
+        return camera;
+    }
+
+    public Level getLevel() {
+        return level;
+    }
+
+    public void update(double dt) {
+        for (Entity entity : entities) {
+            double lastX = entity.getX();
+            double lastY = entity.getY();
             entity.update(dt);
+            if (entity.isMovable()) {
+                cs.resolve(entity, lastX, lastY, level.getFences());
+            }
         }
+        camera.update(dt, player.getX() + player.getWidth() / 2, player.getY() + player.getHeight() / 2);
     }
 }

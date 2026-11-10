@@ -33,7 +33,32 @@ public abstract class Entity {
         return height;
     }
 
+    public void setX(double x) {
+        this.x = x;
+    }
+
+    public void setY(double y) {
+        this.y = y;
+    }
+
+    public boolean isMovable() {
+        return false;
+    }
+
     public abstract void update(double dt);
 
     public abstract void render(Graphics2D g);
+
+    public static boolean isOverlapped(Entity e1, Entity e2) {
+        return isOverlappedX(e1.getX(), e1.getWidth(), e2.getX(), e2.getWidth())
+                && isOverlappedY(e1.getY(), e1.getHeight(), e2.getY(), e2.getHeight());
+    }
+
+    public static boolean isOverlappedX(double x1, double w1, double x2, double w2) {
+        return (x1 < x2 + w2) && (x2 < x1 + w1);
+    }
+
+    public static boolean isOverlappedY(double y1, double h1, double y2, double h2) {
+        return (y1 < y2 + h2) && (y2 < y1 + h1);
+    }
 }

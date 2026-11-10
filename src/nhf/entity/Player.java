@@ -14,9 +14,22 @@ public class Player extends Entity {
         super(x, y, w, h);
     }
 
-    public double getDirX(){return dirX;}
-    public double getDirY(){return dirY;}
-    public double getV(){return v;}
+    public double getDirX() {
+        return dirX;
+    }
+
+    public double getDirY() {
+        return dirY;
+    }
+
+    public double getV() {
+        return v;
+    }
+
+    @Override
+    public boolean isMovable() {
+        return true;
+    }
 
     public void setDirection(double dX, double dY) {
         double ilength = Math.sqrt(dX * dX + dY * dY);
