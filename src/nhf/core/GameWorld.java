@@ -19,6 +19,7 @@ public class GameWorld {
 
     public GameWorld() {
         player = new Player(455, 270, 50, 100);
+        pending = new ArrayList<>();
         entities = new ArrayList<>();
         entities.add(player);
         level = new Level();
