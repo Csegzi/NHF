@@ -1,6 +1,7 @@
 package nhf.core;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import nhf.entity.Player;
@@ -14,6 +15,7 @@ public class GameWorld {
     private Level level;
     private CollisionSystem cs;
     private Camera camera;
+    private List<Entity> pending;
 
     public GameWorld() {
         player = new Player(455, 270, 50, 100);
@@ -26,12 +28,23 @@ public class GameWorld {
         camera.snapTo(player.getX() + player.getWidth()/2, player.getY() + player.getHeight() / 2);
     }
 
+    public void addEntity(Entity e){
+        pending.add(e);
+    }
+
+    private void flushPending(){
+        entities.removeIf(Entity::isRemoved);
+        entities.addAll(pending);
+        pending.clear();
+    }
+
     public Player getPlayer() {
         return player;
     }
 
     public List<Entity> getList() {
-        return entities;
+        //ne lehessen modositani kivulrol
+        return Collections.unmodifiableList(entities);
     }
 
     public Camera getCamera() {
@@ -51,6 +64,7 @@ public class GameWorld {
                 cs.resolve(entity, lastX, lastY, level.getFences());
             }
         }
+        flushPending();
         camera.update(dt, player.getX() + player.getWidth() / 2, player.getY() + player.getHeight() / 2);
     }
 }

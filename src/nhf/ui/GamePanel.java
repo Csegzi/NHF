@@ -33,7 +33,7 @@ public class GamePanel extends JPanel {
         List<Region> regions = world.getLevel().getRegions();
         for(Region region : regions){
             if(region.isLocked()){
-                g2.setColor(new Color(104,106,108));
+                g2.setColor(new Color(124,106,108));
             }else{
                 g2.setColor(new Color(173, 216, 230));
             }

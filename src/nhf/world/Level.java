@@ -26,7 +26,7 @@ public class Level {
         regions = new ArrayList<>();
         regions.add(new Region("alap", 0, 0, 1800, 1200, false));
         regions.add(new Region("zart", 0, 1200, 1800, 400, true));
-        regions.add(new Region("masik zart",1800,0,600,2600,true));
+        regions.add(new Region("masik zart",1800,0,600,1600,true));
     }
 
     public double getWidth() {

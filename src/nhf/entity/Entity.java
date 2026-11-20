@@ -10,11 +10,14 @@ public abstract class Entity {
     protected double width;
     protected double height;
 
+    protected boolean removed;
+
     public Entity(double x, double y, double w, double h) {
         this.x = x;
         this.y = y;
         this.width = w;
         this.height = h;
+        removed = false;
     }
 
     public double getX() {
@@ -39,6 +42,14 @@ public abstract class Entity {
 
     public void setY(double y) {
         this.y = y;
+    }
+
+    public void setRemoved(boolean b){
+        removed = b;
+    }
+
+    public boolean isRemoved(){
+        return removed;
     }
 
     public boolean isMovable() {

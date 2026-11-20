@@ -2,11 +2,11 @@ package nhf.input;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class InputTest {
     @Test
-    public void TestsIfTheStatusChangeWorks(){
+    public void testsIfTheStatusChangeWorks(){
         InputHandler i = new InputHandler();
         i.up = false;
         i.down = true;
