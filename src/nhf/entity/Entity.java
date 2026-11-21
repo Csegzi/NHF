@@ -55,6 +55,18 @@ public abstract class Entity {
     public boolean isMovable() {
         return false;
     }
+    //atlehet-e rajta menni
+    public boolean isSolid(){
+        return true;
+    }
+
+    public double getCenterX(){
+        return x+width/2;
+    }
+
+    public double getCenterY(){
+        return y+height/2;
+    }
 
     public abstract void update(double dt);
 
@@ -71,5 +83,17 @@ public abstract class Entity {
 
     public static boolean isOverlappedY(double y1, double h1, double y2, double h2) {
         return (y1 < y2 + h2) && (y2 < y1 + h1);
+    }
+
+    public static double distanceBetween(Entity a, Entity b){
+        return Math.sqrt(Math.pow(Entity.xDistanceBetween(a, b),2)+Math.pow(Entity.yDistanceBetween(a, b),2));
+    }
+
+    private static double xDistanceBetween(Entity a, Entity b){
+        return Math.max(0, Math.max(a.x-(b.x+b.width), b.x-(a.x+a.width)));
+    }
+
+    private static double yDistanceBetween(Entity a, Entity b){
+        return Math.max(0, Math.max(a.y-(b.y+b.height), b.y-(a.y+a.height)));
     }
 }

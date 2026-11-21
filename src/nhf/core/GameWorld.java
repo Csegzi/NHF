@@ -7,6 +7,8 @@ import java.util.List;
 import nhf.entity.Player;
 import nhf.world.CollisionSystem;
 import nhf.world.Level;
+import nhf.combat.AutoTargeting;
+import nhf.entity.Bear;
 import nhf.entity.Entity;
 
 public class GameWorld {
@@ -16,6 +18,7 @@ public class GameWorld {
     private CollisionSystem cs;
     private Camera camera;
     private List<Entity> pending;
+    private List<Bear> bears;
 
     public GameWorld() {
         player = new Player(455, 270, 50, 100);
@@ -26,7 +29,8 @@ public class GameWorld {
         entities.addAll(level.getFences());
         cs = new CollisionSystem(level);
         camera = new Camera(level);
-        camera.snapTo(player.getX() + player.getWidth()/2, player.getY() + player.getHeight() / 2);
+        camera.snapTo(player.getCenterX(), player.getCenterY());
+        bears = new ArrayList<>();
     }
 
     public void addEntity(Entity e){
@@ -58,6 +62,10 @@ public class GameWorld {
 
     public void update(double dt) {
         for (Entity entity : entities) {
+            if(entity instanceof Bear b){
+                b.setTarget(AutoTargeting.findNearest(b,level.getFences(),b.getClaws().getRange()));
+                bears.add(b);
+            }
             double lastX = entity.getX();
             double lastY = entity.getY();
             entity.update(dt);
@@ -65,7 +73,13 @@ public class GameWorld {
                 cs.resolve(entity, lastX, lastY, level.getFences());
             }
         }
+        player.getSword().update(dt);
+        player.setTarget(AutoTargeting.findNearest(player, bears, player.getSword().getRange()));
+        boolean success = player.getSword().attack(player.getTarget());
+        if(!success){
+            player.getTarget().setRemoved(true);
+        }
         flushPending();
-        camera.update(dt, player.getX() + player.getWidth() / 2, player.getY() + player.getHeight() / 2);
+        camera.update(dt, player.getCenterX(), player.getCenterY());
     }
 }

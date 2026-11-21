@@ -3,15 +3,20 @@ package nhf.entity;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
+import nhf.combat.Weapon;
+
 public class Player extends Entity {
     // sebesseg
     private double v = 200;
     // irany
     private double dirX = 0;
     private double dirY = 0;
+    private Bear target;
+    private Weapon sword;
 
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
+        sword = new Weapon(10, 50, 0.5);
     }
 
     public double getDirX() {
@@ -26,9 +31,26 @@ public class Player extends Entity {
         return v;
     }
 
+    public Weapon getSword(){
+        return sword;
+    }
+
+    public Bear getTarget(){
+        return target;
+    }
+
+    public void setTarget(Bear b){
+        target=b;
+    }
+
     @Override
     public boolean isMovable() {
         return true;
+    }
+
+    @Override 
+    public boolean isSolid(){
+        return false;
     }
 
     public void setDirection(double dX, double dY) {

@@ -38,9 +38,11 @@ public class CollisionSystem {
 
     private boolean collides(Entity e, double x, double y, List<? extends Entity> obstacles) {
         for (Entity obstacle : obstacles) {
-            if (Entity.isOverlappedX(x, e.getWidth(), obstacle.getX(), obstacle.getWidth())
-                    && Entity.isOverlappedY(y, e.getHeight(), obstacle.getY(), obstacle.getHeight())) {
-                return true;
+            if(obstacle.isSolid()){
+                if (Entity.isOverlappedX(x, e.getWidth(), obstacle.getX(), obstacle.getWidth())
+                        && Entity.isOverlappedY(y, e.getHeight(), obstacle.getY(), obstacle.getHeight())) {
+                    return true;
+                }
             }
         }
         return false;
