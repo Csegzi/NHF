@@ -3,11 +3,15 @@ package nhf.entity;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
+import nhf.combat.Damageable;
 import nhf.combat.Health;
 import nhf.combat.Weapon;
 import nhf.world.Fence;
 
-public class Bear extends Entity {
+public class Bear extends Entity implements Damageable {
+    public static final double BEAR_WIDTH = 40;
+    public static final double BEAR_HEIGHT = 80;
+
     private double v = 70;
     private Health hp;
     private double dirX;
@@ -16,7 +20,7 @@ public class Bear extends Entity {
     private Fence target;
 
     public Bear(double x, double y, double w, double h){
-        super(x,y,w,h);
+        super(x,y,BEAR_WIDTH,BEAR_HEIGHT);
         hp = new Health(50,50);
         claws = new Weapon(5, 5, 1);
     }
@@ -77,7 +81,7 @@ public class Bear extends Entity {
             if(Entity.distanceBetween(this, target)<=claws.getRange()){
                 claws.attack(target);
             }else{
-                setDirection(target.getCenterX(), target.getCenterY());
+                setDirection(Entity.xDistanceBetween(this, target), Entity.yDistanceBetween(this, target));
                 x=x+dirX*v*dt;
                 y=y+dirY*v*dt;
             }

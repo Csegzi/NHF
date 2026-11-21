@@ -17,6 +17,7 @@ public class AutoTargeting {
                 double currentdistance= Entity.distanceBetween(from, e);
                 if(currentdistance<=nearestdistance){
                     nearest = e;
+                    nearestdistance = currentdistance;
                 }
             }
         }

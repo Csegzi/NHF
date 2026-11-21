@@ -3,10 +3,12 @@ package nhf.core;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 import nhf.entity.Player;
 import nhf.world.CollisionSystem;
 import nhf.world.Level;
+import nhf.world.Spawner;
 import nhf.combat.AutoTargeting;
 import nhf.entity.Bear;
 import nhf.entity.Entity;
@@ -19,6 +21,7 @@ public class GameWorld {
     private Camera camera;
     private List<Entity> pending;
     private List<Bear> bears;
+    private Spawner spawner;
 
     public GameWorld() {
         player = new Player(455, 270, 50, 100);
@@ -26,6 +29,7 @@ public class GameWorld {
         entities = new ArrayList<>();
         entities.add(player);
         level = new Level();
+        spawner = new Spawner(level, new Random());
         entities.addAll(level.getFences());
         cs = new CollisionSystem(level);
         camera = new Camera(level);
@@ -63,8 +67,8 @@ public class GameWorld {
     public void update(double dt) {
         for (Entity entity : entities) {
             if(entity instanceof Bear b){
-                b.setTarget(AutoTargeting.findNearest(b,level.getFences(),b.getClaws().getRange()));
-                bears.add(b);
+                b.setTarget(AutoTargeting.findNearest(b,level.getFences(),Math.sqrt(Math.pow(level.getWidth(),2)+Math.pow(level.getHeight(), 2))));
+                addEntity(b);
             }
             double lastX = entity.getX();
             double lastY = entity.getY();
@@ -75,9 +79,15 @@ public class GameWorld {
         }
         player.getSword().update(dt);
         player.setTarget(AutoTargeting.findNearest(player, bears, player.getSword().getRange()));
-        boolean success = player.getSword().attack(player.getTarget());
-        if(!success){
-            player.getTarget().setRemoved(true);
+        if(player.getTarget() != null){
+            player.getSword().attack(player.getTarget());
+            if(player.getTarget().getHealth().isDead()){
+                player.getTarget().setRemoved(true);
+            }
+        }
+        Bear newbear = spawner.update(dt, bears.size(), player);
+        if(newbear!=null){
+            addEntity(newbear);
         }
         flushPending();
         camera.update(dt, player.getCenterX(), player.getCenterY());

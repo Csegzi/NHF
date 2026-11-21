@@ -89,11 +89,11 @@ public abstract class Entity {
         return Math.sqrt(Math.pow(Entity.xDistanceBetween(a, b),2)+Math.pow(Entity.yDistanceBetween(a, b),2));
     }
 
-    private static double xDistanceBetween(Entity a, Entity b){
+    public static double xDistanceBetween(Entity a, Entity b){
         return Math.max(0, Math.max(a.x-(b.x+b.width), b.x-(a.x+a.width)));
     }
 
-    private static double yDistanceBetween(Entity a, Entity b){
+    public static double yDistanceBetween(Entity a, Entity b){
         return Math.max(0, Math.max(a.y-(b.y+b.height), b.y-(a.y+a.height)));
     }
 }

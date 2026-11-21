@@ -14,14 +14,14 @@ public class CollisionSystem {
     public void resolve(Entity e, double lastX, double lastY, List<? extends Entity> obstacles) {
         double newX = e.getX();
         double newY = e.getY();
-        boolean collisionX = collides(e, newX, lastY, obstacles);
+        boolean collisionX = collides(newX, lastY,e.getWidth(),e.getHeight(), obstacles);
         double finalX;
         if (collisionX) {
             finalX = lastX;
         } else {
             finalX = newX;
         }
-        boolean collisionY = collides(e, finalX, newY, obstacles);
+        boolean collisionY = collides(finalX, newY,e.getWidth(),e.getHeight(), obstacles);
         double finalY;
         if (collisionY) {
             finalY = lastY;
@@ -36,11 +36,11 @@ public class CollisionSystem {
         e.setY(finalY);
     }
 
-    private boolean collides(Entity e, double x, double y, List<? extends Entity> obstacles) {
+    public static boolean collides(double x, double y, double w, double h, List<? extends Entity> obstacles) {
         for (Entity obstacle : obstacles) {
             if(obstacle.isSolid()){
-                if (Entity.isOverlappedX(x, e.getWidth(), obstacle.getX(), obstacle.getWidth())
-                        && Entity.isOverlappedY(y, e.getHeight(), obstacle.getY(), obstacle.getHeight())) {
+                if (Entity.isOverlappedX(x, w, obstacle.getX(), obstacle.getWidth())
+                        && Entity.isOverlappedY(y, h, obstacle.getY(), obstacle.getHeight())) {
                     return true;
                 }
             }

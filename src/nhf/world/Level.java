@@ -7,26 +7,30 @@ public class Level {
     private double width, height;
     private List<Fence> fences;
     private List<Region> regions;
+    private List<Region> spawnregions;
 
     public Level() {
         width = 2400;
         height = 1600;
         fences = new ArrayList<>();
-        fences.add(new Fence(350, 155, 100, 25));
-        fences.add(new Fence(450, 155, 100, 25));
-        fences.add(new Fence(350, 180, 25, 100));
-        fences.add(new Fence(350, 280, 25, 100));
-        fences.add(new Fence(350, 380, 100, 25));
-        fences.add(new Fence(450, 380, 100, 25));
-        fences.add(new Fence(550, 345, 25, 60));
-        fences.add(new Fence(550, 155, 25, 60));
-        fences.add(new Fence(960,640,25,100));
-        fences.add(new Fence(960, 790,25,100));
-        fences.add (new Fence(1100,700,100,25));
+        fences.add(new Fence(0, 555, 100, 25));
+        fences.add(new Fence(100, 555, 100, 25));
+        fences.add(new Fence(0, 580, 25, 100));
+        fences.add(new Fence(0, 680, 25, 100));
+        fences.add(new Fence(0, 780, 100, 25));
+        fences.add(new Fence(100, 780, 100, 25));
+        fences.add(new Fence(200, 745, 25, 60));
+        fences.add(new Fence(200, 555, 25, 60));
         regions = new ArrayList<>();
-        regions.add(new Region("alap", 0, 0, 1800, 1200, false));
-        regions.add(new Region("zart", 0, 1200, 1800, 400, true));
-        regions.add(new Region("masik zart",1800,0,600,1600,true));
+        regions.add(new Region("default", 0, 0, 1200, 800, false));
+        regions.add(new Region("south", 0, 1200, 1200, 800, true));
+        regions.add(new Region("west",1200,0,1200,800,true));
+        regions.add(new Region("southwest", 1200, 800, 1200, 800, true));
+        spawnregions = new ArrayList<>();
+        spawnregions.add(regions.get(1));
+        spawnregions.add(regions.get(2));
+        spawnregions.add(regions.get(3));
+        spawnregions.add(new Region("around base",0,0,1200,500,false));
     }
 
     public double getWidth() {
@@ -43,5 +47,9 @@ public class Level {
 
     public List<Region> getRegions() {
         return regions;
+    }
+
+    public List<Region> getSpawRegions(){
+        return spawnregions;
     }
 }
