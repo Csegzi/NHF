@@ -6,9 +6,6 @@ import java.util.Random;
 
 import nhf.entity.Bear;
 import nhf.entity.Entity;
-import nhf.entity.Player;
-
-import javax.swing.Timer;
 
 public class Spawner {
     private Level level;
@@ -24,11 +21,11 @@ public class Spawner {
         level = lvl;
         random = rand;
         interval = 5;
-        minDistance = 600;
+        minDistance = 200;
         maxTries = 10;
         maxBears = 20;
         openregions = new ArrayList<>();
-        for(Region region : level.getSpawRegions()){
+        for(Region region : level.getSpawnRegions()){
             if(!region.isLocked()){
                 openregions.add(region);
             }
@@ -36,10 +33,15 @@ public class Spawner {
     }
 
     public Bear trySpawn(Entity e){
-        if(openregions == null){
+        for(Region region : level.getSpawnRegions()){
+            if(!region.isLocked()){
+                openregions.add(region);
+            }
+        }
+        if(openregions.isEmpty()){
             return null;
         }
-        Bear currentbear = new Bear(0,0,Bear.BEAR_WIDTH,Bear.BEAR_HEIGHT);
+        Bear currentbear = new Bear(0,0);
         for(int i = 0; i<maxTries;i++){
             Region currentRegion = openregions.get(random.nextInt(openregions.size()));
             double x = random.nextDouble(currentRegion.getX(),currentRegion.getX()+currentRegion.getWidth()-Bear.BEAR_WIDTH);

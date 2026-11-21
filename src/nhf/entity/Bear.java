@@ -19,7 +19,7 @@ public class Bear extends Entity implements Damageable {
     private Weapon claws;
     private Fence target;
 
-    public Bear(double x, double y, double w, double h){
+    public Bear(double x, double y){
         super(x,y,BEAR_WIDTH,BEAR_HEIGHT);
         hp = new Health(50,50);
         claws = new Weapon(5, 5, 1);
@@ -81,7 +81,7 @@ public class Bear extends Entity implements Damageable {
             if(Entity.distanceBetween(this, target)<=claws.getRange()){
                 claws.attack(target);
             }else{
-                setDirection(Entity.xDistanceBetween(this, target), Entity.yDistanceBetween(this, target));
+                setDirection(target.getCenterX()-this.getCenterX(), target.getCenterY()-this.getCenterY());
                 x=x+dirX*v*dt;
                 y=y+dirY*v*dt;
             }
@@ -89,6 +89,10 @@ public class Bear extends Entity implements Damageable {
     }
     @Override 
     public void render(Graphics2D g){
+        g.setColor(Color.GRAY);
+        g.fillRect((int)(x+(width-Health.BAR_WIDTH)/2),(int)y-15 , (int)Health.BAR_WIDTH, (int)Health.BAR_HEIGHT);
+        g.setColor(Color.GREEN);
+        g.fillRect((int)(x+(width-Health.BAR_WIDTH)/2),(int)y-15, (int)(Health.BAR_WIDTH*hp.getRation()), (int)Health.BAR_HEIGHT);
         g.setColor(Color.WHITE);
         g.fillRect((int)x, (int)y, (int)width, (int)height);
     }

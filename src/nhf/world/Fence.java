@@ -29,6 +29,10 @@ public class Fence extends Entity implements Damageable {
 
     @Override
     public void render(Graphics2D g) {
+        g.setColor(Color.GRAY);
+        g.fillRect((int)(x+(width-Health.BAR_WIDTH)/2),(int)y-15 , (int)Health.BAR_WIDTH, (int)Health.BAR_HEIGHT);
+        g.setColor(Color.GREEN);
+        g.fillRect((int)(x+(width-Health.BAR_WIDTH)/2),(int)y-15, (int)(Health.BAR_WIDTH*hp.getRation()), (int)Health.BAR_HEIGHT);
         if(hp.isDead()){
             g.setColor(new Color(53,47,38));
         }else{

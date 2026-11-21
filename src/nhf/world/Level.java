@@ -23,7 +23,7 @@ public class Level {
         fences.add(new Fence(200, 555, 25, 60));
         regions = new ArrayList<>();
         regions.add(new Region("default", 0, 0, 1200, 800, false));
-        regions.add(new Region("south", 0, 1200, 1200, 800, true));
+        regions.add(new Region("south", 0, 800, 1200, 800, true));
         regions.add(new Region("west",1200,0,1200,800,true));
         regions.add(new Region("southwest", 1200, 800, 1200, 800, true));
         spawnregions = new ArrayList<>();
@@ -49,7 +49,7 @@ public class Level {
         return regions;
     }
 
-    public List<Region> getSpawRegions(){
+    public List<Region> getSpawnRegions(){
         return spawnregions;
     }
 }

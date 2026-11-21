@@ -44,6 +44,12 @@ public class GameWorld {
     private void flushPending(){
         entities.removeIf(Entity::isRemoved);
         entities.addAll(pending);
+        bears.removeIf(Bear::isRemoved);
+        for(Entity e : pending){
+            if(e instanceof Bear b){
+                bears.add(b);
+            }
+        }
         pending.clear();
     }
 
@@ -65,10 +71,10 @@ public class GameWorld {
     }
 
     public void update(double dt) {
+        double diagonal = Math.sqrt(Math.pow(level.getWidth(),2)+Math.pow(level.getHeight(), 2));
         for (Entity entity : entities) {
             if(entity instanceof Bear b){
-                b.setTarget(AutoTargeting.findNearest(b,level.getFences(),Math.sqrt(Math.pow(level.getWidth(),2)+Math.pow(level.getHeight(), 2))));
-                addEntity(b);
+                b.setTarget(AutoTargeting.findNearest(b,level.getFences(),diagonal));
             }
             double lastX = entity.getX();
             double lastY = entity.getY();

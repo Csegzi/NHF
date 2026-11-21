@@ -1,6 +1,9 @@
 package nhf.combat;
 
 public class Health {
+    public static final double BAR_WIDTH = 70;
+    public static final double BAR_HEIGHT = 5;
+
     private double max;
     private double current;
 
