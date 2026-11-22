@@ -8,6 +8,7 @@ import java.util.List;
 
 import javax.swing.JPanel;
 
+import nhf.combat.Damageable;
 import nhf.core.Camera;
 import nhf.core.GameWorld;
 import nhf.entity.Entity;
@@ -40,6 +41,12 @@ public class GamePanel extends JPanel {
                 g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
         }
         for (Entity entity : entities) {
+            if(entity instanceof Damageable d && !d.getHealth().isDead()){
+                g2.setColor(Color.GRAY);
+                g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15 , (int)Damageable.BAR_WIDTH, (int)Damageable.BAR_HEIGHT);
+                g2.setColor(Color.GREEN);
+                g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15, (int)(Damageable.BAR_WIDTH*d.getHealth().getRation()), (int)Damageable.BAR_HEIGHT);
+            }
             entity.render(g2);
         }
         g2.dispose();

@@ -1,9 +1,13 @@
 package nhf.entity;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
 import nhf.combat.Weapon;
+import nhf.inventory.Backpack;
+import nhf.item.ItemDrop;
+import nhf.item.ItemType;
 
 public class Player extends Entity {
     // sebesseg
@@ -13,6 +17,7 @@ public class Player extends Entity {
     private double dirY = 0;
     private Bear target;
     private Weapon sword;
+    private Backpack backpack = new Backpack();
 
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
@@ -41,6 +46,10 @@ public class Player extends Entity {
 
     public void setTarget(Bear b){
         target=b;
+    }
+
+    public Backpack getBackpack(){
+        return backpack;
     }
 
     @Override
@@ -76,5 +85,19 @@ public class Player extends Entity {
     public void render(Graphics2D g) {
         g.setColor(Color.BLUE);
         g.fillRect((int) x, (int) y, (int) width, (int) height);
+        int offset = 0;
+        for(ItemType i : backpack.getItems()){
+            if(i == ItemType.RAW_MEAT){
+                g.setColor(new Color(255,111,111));
+            }else if(i == ItemType.WOOD){
+                g.setColor(new Color(186,140,99));
+            }
+            if(dirX>0){
+                ItemDrop.drawMeat(g, x-25, getCenterY()-offset);
+            }else{
+                ItemDrop.drawMeat(g, x+width+5, getCenterY()-offset);
+            }
+            offset+=4;
+        }
     }
 }

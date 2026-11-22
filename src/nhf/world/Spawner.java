@@ -15,7 +15,6 @@ public class Spawner {
     private int maxBears;
     private double minDistance;
     private int maxTries;
-    private List<Region> openregions;
 
     public Spawner(Level lvl, Random rand){
         level = lvl;
@@ -24,15 +23,10 @@ public class Spawner {
         minDistance = 200;
         maxTries = 10;
         maxBears = 20;
-        openregions = new ArrayList<>();
-        for(Region region : level.getSpawnRegions()){
-            if(!region.isLocked()){
-                openregions.add(region);
-            }
-        }
     }
 
     public Bear trySpawn(Entity e){
+        List<Region> openregions = new ArrayList<>();
         for(Region region : level.getSpawnRegions()){
             if(!region.isLocked()){
                 openregions.add(region);

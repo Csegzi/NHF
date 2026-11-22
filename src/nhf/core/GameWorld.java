@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Random;
 
 import nhf.entity.Player;
+import nhf.item.ItemDrop;
+import nhf.item.ItemType;
 import nhf.world.CollisionSystem;
 import nhf.world.Level;
 import nhf.world.Spawner;
@@ -21,6 +23,7 @@ public class GameWorld {
     private Camera camera;
     private List<Entity> pending;
     private List<Bear> bears;
+    private List<ItemDrop> drops;
     private Spawner spawner;
 
     public GameWorld() {
@@ -35,6 +38,7 @@ public class GameWorld {
         camera = new Camera(level);
         camera.snapTo(player.getCenterX(), player.getCenterY());
         bears = new ArrayList<>();
+        drops = new ArrayList<>();
     }
 
     public void addEntity(Entity e){
@@ -45,9 +49,12 @@ public class GameWorld {
         entities.removeIf(Entity::isRemoved);
         entities.addAll(pending);
         bears.removeIf(Bear::isRemoved);
+        drops.removeIf(ItemDrop::isRemoved);
         for(Entity e : pending){
             if(e instanceof Bear b){
                 bears.add(b);
+            }else if(e instanceof ItemDrop d){
+                drops.add(d);
             }
         }
         pending.clear();
@@ -89,11 +96,19 @@ public class GameWorld {
             player.getSword().attack(player.getTarget());
             if(player.getTarget().getHealth().isDead()){
                 player.getTarget().setRemoved(true);
+                addEntity(new ItemDrop(player.getTarget().getCenterX(), player.getTarget().getCenterY(), ItemType.RAW_MEAT ));
             }
         }
         Bear newbear = spawner.update(dt, bears.size(), player);
         if(newbear!=null){
             addEntity(newbear);
+        }
+        for(ItemDrop d : drops){
+            if(!d.isRemoved() && Entity.isOverlapped(d, player)){
+                if(player.getBackpack().add(d.getType())){
+                    d.setRemoved(true);
+                }
+            }
         }
         flushPending();
         camera.update(dt, player.getCenterX(), player.getCenterY());
