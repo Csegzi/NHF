@@ -91,15 +91,6 @@ public class GameWorld {
             if (entity.isMovable()) {
                 cs.resolve(entity, lastX, lastY, level.getObstacles());
             }
-            if(entity instanceof Machine machine && machine.getInputZone().Overlaps(player)){
-                player.getBackpack().remove(machine.getInputType(), machine.acceptInput(player.getBackpack().count(machine.getInputType())));
-            }else if(entity instanceof Machine machine && machine.getOutputZone().Overlaps(player)){
-                int threshold = Math.min(player.getBackpack().getCapacity()-player.getBackpack().size(),machine.getOutputCount());
-                for(int i = 0;i<threshold;i++){
-                    player.getBackpack().add(machine.getOutputType());
-                    machine.descentOutputCount();
-                }
-            }
         }
         player.getSword().update(dt);
         player.setTarget(AutoTargeting.findNearest(player, bears, player.getSword().getRange()));
@@ -114,6 +105,19 @@ public class GameWorld {
         if(newbear!=null){
             addEntity(newbear);
         }
+
+        for(Machine machine : level.getMachines()){
+            if(machine.getInputZone().Overlaps(player)){
+                player.getBackpack().remove(machine.getInputType(), machine.acceptInput(player.getBackpack().count(machine.getInputType())));
+            }else if(machine.getOutputZone().Overlaps(player)){
+                int threshold = Math.min(player.getBackpack().getCapacity()-player.getBackpack().size(),machine.getOutputCount());
+                for(int i = 0;i<threshold;i++){
+                    player.getBackpack().add(machine.getOutputType());
+                    machine.descentOutputCount();
+                }
+            }
+        }
+
         for(ItemDrop d : drops){
             if(!d.isRemoved() && Entity.isOverlapped(d, player)){
                 if(player.getBackpack().add(d.getType())){

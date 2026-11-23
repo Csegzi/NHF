@@ -2,22 +2,24 @@ package nhf.station;
 
 import nhf.entity.Entity;
 import java.awt.Graphics2D;
+import java.awt.Color;
 import nhf.item.ItemType;
 import nhf.world.Zone;
 
 public class Machine extends Entity {
-    ItemType input;
-    ItemType output;
-    double workTime = 5;
-    double progress;
-    int inputCount=0;
-    int outputCount=0;
-    int maxInput;
-    int maxOutput;
-    Zone inputZone;
-    Zone outputZone;
+    private Color color;
+    private ItemType input;
+    private ItemType output;
+    private double workTime = 5;
+    private double progress;
+    private int inputCount=0;
+    private int outputCount=0;
+    private int maxInput;
+    private int maxOutput;
+    private Zone inputZone;
+    private Zone outputZone;
 
-    public Machine(double x, double y, double w, double h, ItemType i, ItemType o, int mi, int mo, Zone iz, Zone oz){
+    public Machine(double x, double y, double w, double h, ItemType i, ItemType o, int mi, int mo, Zone iz, Zone oz, Color clr){
         super(x,y,w,h);
         input = i;
         output = o;
@@ -25,6 +27,7 @@ public class Machine extends Entity {
         maxOutput = mo;
         inputZone = iz;
         outputZone = oz;
+        color = clr;
     }
 
     public double getProgress(){
@@ -71,7 +74,7 @@ public class Machine extends Entity {
         return outputZone;
     }
 
-    public double getProgressRation(){
+    public double getProgressRatio(){
         return progress/workTime;
     }
 
@@ -103,9 +106,17 @@ public class Machine extends Entity {
 
     @Override 
     public void render(Graphics2D g){
-        //empty
+        g.setColor(color);
+        g.fillRect((int)x,(int)y,(int)width,(int)height);
+        if(getProgressRatio()!=0){
+            g.setColor(Color.GRAY);
+            g.fillRect((int)(x+width+5),(int)y,5,(int)height);
+            g.setColor(Color.GREEN);
+            g.fillRect((int)(x+width+5),(int)y,5,(int)(height*getProgressRatio()));
+        }
+        g.setColor(new Color(0,255,0,99));
+        g.fillRect((int)inputZone.getX(),(int)inputZone.getY(),(int)inputZone.getWidth(),(int)inputZone.getHeight());
+        g.fillRect((int)outputZone.getX(),(int)outputZone.getY(),(int)outputZone.getWidth(),(int)outputZone.getHeight());
     }
-
-
 
 }

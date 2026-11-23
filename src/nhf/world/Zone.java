@@ -12,6 +12,22 @@ public class Zone {
         height = h;
     }
 
+    public double getX(){
+        return x;
+    }
+
+    public double getY(){
+        return y;
+    }
+
+    public double getWidth(){
+        return width;
+    }
+
+    public double getHeight(){
+        return height;
+    }
+
     public boolean Overlaps(Entity e){
         boolean xOverlap = Entity.isOverlappedX(e.getX(), e.getWidth(), x, width);
         boolean yOverlap = Entity.isOverlappedY(e.getY(), e.getHeight(), y, height);

@@ -11,7 +11,7 @@ public class Fence extends Entity implements Damageable {
     private Health hp;
     public Fence(double x, double y, double w, double h) {
         super(x, y, w, h);
-        hp = new Health(100, 100);
+        hp = new Health(500, 500);
     }
 
     @Override 

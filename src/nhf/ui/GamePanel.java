@@ -19,7 +19,7 @@ public class GamePanel extends JPanel {
 
     public GamePanel(GameWorld world) {
         this.world = world;
-        this.setPreferredSize(new Dimension((int)960, (int)640));
+        this.setPreferredSize(new Dimension((int)Camera.VIEW_WIDTH, (int)Camera.VIEW_HEIGHT));
         this.setBackground(new Color(173, 216, 230));
     }
 
@@ -41,7 +41,7 @@ public class GamePanel extends JPanel {
                 g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
         }
         for (Entity entity : entities) {
-            if(entity instanceof Damageable d && !d.getHealth().isDead()){
+            if(entity instanceof Damageable d && !d.getHealth().isDead() && d.getHealth().getRatio()!=1){
                 g2.setColor(Color.GRAY);
                 g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15 , (int)Damageable.BAR_WIDTH, (int)Damageable.BAR_HEIGHT);
                 g2.setColor(Color.GREEN);

@@ -48,6 +48,11 @@ public class Spawner {
             if(CollisionSystem.collides(x, y, currentbear.getWidth(), currentbear.getHeight(), level.getObstacles())){
                 continue;
             }
+            if(Entity.isOverlappedX(currentbear.getX(),currentbear.getWidth(),Level.BASE_X,Level.BASE_WIDTH)){
+                if(Entity.isOverlappedY(currentbear.getY(), currentbear.getHeight(), Level.BASE_Y, Level.BASE_HEIGHT)){
+                    continue;
+                }
+            }
             return currentbear;
         }
         return null;
