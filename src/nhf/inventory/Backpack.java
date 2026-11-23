@@ -49,15 +49,14 @@ public class Backpack {
     }
 
     public int remove(ItemType t, int max){
-        int removed=0;
-        List<ItemType> delete = new ArrayList<>();
-        for(ItemType item : items){
-            if(item==t && removed < max){
-                delete.add(item);
+        int removed = 0;
+        for(int i = 0; i<max;i++){
+            if(items.remove(t)){
                 removed++;
+            }else{
+                break;
             }
         }
-        items.removeAll(delete);
         return removed;
     }
 
