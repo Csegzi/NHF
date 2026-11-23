@@ -8,6 +8,7 @@ import java.util.Random;
 import nhf.entity.Player;
 import nhf.item.ItemDrop;
 import nhf.item.ItemType;
+import nhf.station.Machine;
 import nhf.world.CollisionSystem;
 import nhf.world.Level;
 import nhf.world.Spawner;
@@ -27,13 +28,14 @@ public class GameWorld {
     private Spawner spawner;
 
     public GameWorld() {
-        player = new Player(455, 270, 50, 100);
+        player = new Player(455, 270, 25, 50);
         pending = new ArrayList<>();
         entities = new ArrayList<>();
         entities.add(player);
         level = new Level();
         spawner = new Spawner(level, new Random());
         entities.addAll(level.getFences());
+        entities.addAll(level.getMachines());
         cs = new CollisionSystem(level);
         camera = new Camera(level);
         camera.snapTo(player.getCenterX(), player.getCenterY());
@@ -87,7 +89,15 @@ public class GameWorld {
             double lastY = entity.getY();
             entity.update(dt);
             if (entity.isMovable()) {
-                cs.resolve(entity, lastX, lastY, level.getFences());
+                cs.resolve(entity, lastX, lastY, level.getObstacles());
+            }
+            if(entity instanceof Machine machine && machine.getInputZone().Overlaps(player)){
+                player.getBackpack().remove(machine.getInputType(), machine.acceptInput(player.getBackpack().count(machine.getInputType())));
+            }else if(entity instanceof Machine machine && machine.getOutputZone().Overlaps(player)){
+                int threshold = Math.min(player.getBackpack().getCapacity()-player.getBackpack().size(),machine.getOutputCount());
+                for(int i = 0;i<machine.getOutputCount();i++){
+                    player.getBackpack().add(machine.getOutputType());
+                }
             }
         }
         player.getSword().update(dt);

@@ -19,7 +19,7 @@ public class GamePanel extends JPanel {
 
     public GamePanel(GameWorld world) {
         this.world = world;
-        this.setPreferredSize(new Dimension((int)Camera.VIEW_WIDTH, (int)Camera.VIEW_HEIGHT));
+        this.setPreferredSize(new Dimension((int)960, (int)640));
         this.setBackground(new Color(173, 216, 230));
     }
 

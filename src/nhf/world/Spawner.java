@@ -45,7 +45,7 @@ public class Spawner {
             if(Entity.distanceBetween(e,currentbear)<minDistance){
                 continue;
             }
-            if(CollisionSystem.collides(x, y, currentbear.getWidth(), currentbear.getHeight(), level.getFences())){
+            if(CollisionSystem.collides(x, y, currentbear.getWidth(), currentbear.getHeight(), level.getObstacles())){
                 continue;
             }
             return currentbear;

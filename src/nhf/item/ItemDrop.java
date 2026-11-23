@@ -54,6 +54,14 @@ public class ItemDrop extends Entity {
                 g.setColor(new Color(186,140,99));
                 break;
             }
+            case GROUND_MEAT:{
+                g.setColor(new Color(255,90,90));
+                break;
+            }
+            case COOKED_MEAT:{
+                g.setColor(new Color(151,93,93));
+                break;
+            }
         }
         draw(g, x, y);
     }
