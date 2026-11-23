@@ -45,7 +45,7 @@ public class GamePanel extends JPanel {
                 g2.setColor(Color.GRAY);
                 g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15 , (int)Damageable.BAR_WIDTH, (int)Damageable.BAR_HEIGHT);
                 g2.setColor(Color.GREEN);
-                g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15, (int)(Damageable.BAR_WIDTH*d.getHealth().getRation()), (int)Damageable.BAR_HEIGHT);
+                g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15, (int)(Damageable.BAR_WIDTH*d.getHealth().getRatio()), (int)Damageable.BAR_HEIGHT);
             }
             entity.render(g2);
         }

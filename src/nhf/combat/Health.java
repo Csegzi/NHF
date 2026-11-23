@@ -19,7 +19,7 @@ public class Health {
     public boolean isDead(){
         return current<=0;
     }
-    public double getRation(){
+    public double getRatio(){
         return current/max;
     }
     public double getCurrent() {

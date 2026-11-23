@@ -1,6 +1,5 @@
 package nhf.entity;
 
-import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
@@ -13,6 +12,7 @@ public class Player extends Entity {
     // sebesseg
     private double v = 200;
     // irany
+    private boolean facingRight;
     private double dirX = 0;
     private double dirY = 0;
     private Bear target;
@@ -22,6 +22,7 @@ public class Player extends Entity {
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
         sword = new Weapon(10, 50, 0.5);
+        facingRight = true;
     }
 
     public double getDirX() {
@@ -52,6 +53,14 @@ public class Player extends Entity {
         return backpack;
     }
 
+    public boolean getFacingRight(){
+        return facingRight;
+    }
+
+    public void setFacingRight(boolean b){
+        facingRight = b;
+    }
+
     @Override
     public boolean isMovable() {
         return true;
@@ -71,6 +80,11 @@ public class Player extends Entity {
         } else {
             dirX = 0;
             dirY = 0;
+        }
+        if(dirX<0){
+            setFacingRight(false);
+        }else if(dirX>0){
+            setFacingRight(true);
         }
 
     }
@@ -92,10 +106,11 @@ public class Player extends Entity {
             }else if(i == ItemType.WOOD){
                 g.setColor(new Color(186,140,99));
             }
-            if(dirX>0){
-                ItemDrop.drawMeat(g, x-25, getCenterY()-offset);
+
+            if(facingRight){
+                ItemDrop.draw(g, x-25, getCenterY()-offset);
             }else{
-                ItemDrop.drawMeat(g, x+width+5, getCenterY()-offset);
+                ItemDrop.draw(g, x+width+5, getCenterY()-offset);
             }
             offset+=4;
         }

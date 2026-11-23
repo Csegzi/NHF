@@ -96,7 +96,7 @@ public class GameWorld {
             player.getSword().attack(player.getTarget());
             if(player.getTarget().getHealth().isDead()){
                 player.getTarget().setRemoved(true);
-                addEntity(new ItemDrop(player.getTarget().getCenterX(), player.getTarget().getCenterY(), ItemType.RAW_MEAT ));
+                addEntity(new ItemDrop(player.getTarget().getCenterX()-ItemDrop.ITEM_WIDTH/2, player.getTarget().getCenterY()-ItemDrop.ITEM_HEIGHT/2, ItemType.RAW_MEAT ));
             }
         }
         Bear newbear = spawner.update(dt, bears.size(), player);

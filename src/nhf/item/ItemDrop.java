@@ -36,12 +36,11 @@ public class ItemDrop extends Entity {
         //empty
     }
 
-    public static void drawMeat(Graphics2D g, double x, double y){
+    public static void draw(Graphics2D g, double x, double y){
         g.fillRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
         g.setColor(new Color(84,45,45));
         g.setStroke(new BasicStroke(2));
         g.drawRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
-        g.setColor(new Color(255,111,111));
     }
 
     @Override 
@@ -49,7 +48,6 @@ public class ItemDrop extends Entity {
         switch(type){
             case RAW_MEAT:{
                 g.setColor(new Color(255,111,111));
-                drawMeat(g, x, y);
                 break;
             }
             case WOOD:{
@@ -57,6 +55,6 @@ public class ItemDrop extends Entity {
                 break;
             }
         }
-        g.fillRect((int)x, (int)y, (int)width, (int)height);
+        draw(g, x, y);
     }
 }

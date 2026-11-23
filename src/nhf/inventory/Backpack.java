@@ -7,8 +7,8 @@ import java.util.List;
 import nhf.item.ItemType;
 
 public class Backpack {
-    int capacity;
-    List<ItemType> items;
+    private int capacity;
+    private List<ItemType> items;
 
     public Backpack(){
         capacity = 10;
@@ -28,7 +28,7 @@ public class Backpack {
     }
     
     public boolean isFull(){
-        return items.size() == capacity;
+        return items.size() >= capacity;
     }
 
     public boolean add(ItemType i){
