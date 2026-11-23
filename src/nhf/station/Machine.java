@@ -8,7 +8,7 @@ import nhf.world.Zone;
 public class Machine extends Entity {
     ItemType input;
     ItemType output;
-    double workTime;
+    double workTime = 5;
     double progress;
     int inputCount=0;
     int outputCount=0;
@@ -51,6 +51,10 @@ public class Machine extends Entity {
         return outputCount;
     }
 
+    public void descentOutputCount(){
+        outputCount--;
+    }
+
     public int getMaxInput(){
         return maxInput;
     }
@@ -81,30 +85,20 @@ public class Machine extends Entity {
         return amount;
     }
 
-    public int giveOutput(int amount){
-        if(outputCount+amount>=maxOutput){
-            int given = maxOutput-outputCount;
-            outputCount = maxOutput;
-            return given;
-        }
-        outputCount += amount;
-        return amount;
-    }
-
-
     @Override 
     public void update(double dt){
         if(inputCount == 0 || outputCount == maxOutput){
             progress = 0;
         }else{
             progress += dt;
+            if(progress>=workTime){
+                inputCount--;
+                outputCount++;
+                progress -= workTime;
+            }
         }
 
-        if(progress>=workTime){
-            inputCount--;
-            outputCount++;
-            progress -= workTime;
-        }
+        
     }
 
     @Override 

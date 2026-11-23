@@ -10,6 +10,11 @@ public class ItemDrop extends Entity {
     public static final double ITEM_WIDTH = 20;
     public static final double ITEM_HEIGHT = 20;
 
+    public static final Color RAW_MEAT_COLOR = new Color(255,111,111);
+    public static final Color GROUND_MEAT_COLOR = new Color(255,1,90);
+    public static final Color COOKED_MEAT_COLOR = new Color(151,93,93);
+    public static final Color WOOD_COLOR = new Color(186,140,99);
+
     private final ItemType type;
 
     public ItemDrop(double x, double y, ItemType i){
@@ -42,27 +47,26 @@ public class ItemDrop extends Entity {
         g.setStroke(new BasicStroke(2));
         g.drawRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
     }
-
-    @Override 
+ 
     public void render(Graphics2D g){
         switch(type){
             case RAW_MEAT:{
-                g.setColor(new Color(255,111,111));
+                g.setColor(RAW_MEAT_COLOR);
                 break;
             }
             case WOOD:{
-                g.setColor(new Color(186,140,99));
+                g.setColor(WOOD_COLOR);
                 break;
             }
             case GROUND_MEAT:{
-                g.setColor(new Color(255,90,90));
+                g.setColor(GROUND_MEAT_COLOR);
                 break;
             }
             case COOKED_MEAT:{
-                g.setColor(new Color(151,93,93));
+                g.setColor(COOKED_MEAT_COLOR);
                 break;
             }
         }
         draw(g, x, y);
-    }
+    } 
 }

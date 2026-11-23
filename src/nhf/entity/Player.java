@@ -101,12 +101,24 @@ public class Player extends Entity {
         g.fillRect((int) x, (int) y, (int) width, (int) height);
         int offset = 0;
         for(ItemType i : backpack.getItems()){
-            if(i == ItemType.RAW_MEAT){
-                g.setColor(new Color(255,111,111));
-            }else if(i == ItemType.WOOD){
-                g.setColor(new Color(186,140,99));
+            switch(i){
+                case ItemType.RAW_MEAT:{
+                    g.setColor(ItemDrop.RAW_MEAT_COLOR);
+                    break;
+                }
+                case ItemType.WOOD:{
+                    g.setColor(ItemDrop.WOOD_COLOR);
+                    break;
+                }
+                case ItemType.GROUND_MEAT:{
+                    g.setColor(ItemDrop.GROUND_MEAT_COLOR);
+                    break;
+                }
+                case ItemType.COOKED_MEAT:{
+                    g.setColor(ItemDrop.COOKED_MEAT_COLOR);
+                    break;
+                }
             }
-
             if(facingRight){
                 ItemDrop.draw(g, x-25, getCenterY()-offset);
             }else{

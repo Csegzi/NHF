@@ -95,8 +95,9 @@ public class GameWorld {
                 player.getBackpack().remove(machine.getInputType(), machine.acceptInput(player.getBackpack().count(machine.getInputType())));
             }else if(entity instanceof Machine machine && machine.getOutputZone().Overlaps(player)){
                 int threshold = Math.min(player.getBackpack().getCapacity()-player.getBackpack().size(),machine.getOutputCount());
-                for(int i = 0;i<machine.getOutputCount();i++){
+                for(int i = 0;i<threshold;i++){
                     player.getBackpack().add(machine.getOutputType());
+                    machine.descentOutputCount();
                 }
             }
         }
