@@ -3,6 +3,7 @@ package nhf.world;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import nhf.entity.Entity;
 import nhf.item.ItemType;
@@ -19,9 +20,11 @@ public class Level {
     private List<Region> regions;
     private List<Region> spawnregions;
     private List<Machine> machines;
+    private List<Tree> trees;
+    private Random random;
     private List<Entity> obstacles;
 
-    public Level() {
+    public Level(long seed) {
         width = 2400;
         height = 1600;
         fences = new ArrayList<>();
@@ -43,9 +46,20 @@ public class Level {
         machines = new ArrayList<>();
         machines.add(new Machine(BASE_X+25,BASE_Y+25,150,75,ItemType.RAW_MEAT,ItemType.GROUND_MEAT,10,10,new Zone(BASE_X+25,BASE_Y+25+75,60,30),new Zone(BASE_X+25+90,BASE_Y+25+75,60,30),Color.gray));
         machines.add(new Machine(BASE_X+25+150+50,BASE_Y+25, 150, 75,ItemType.GROUND_MEAT,ItemType.COOKED_MEAT,10,10,new Zone(BASE_X+25+150+50,BASE_Y+25+75,60,30), new Zone(BASE_X+25+150+50+90,BASE_Y+25+75,60,30),Color.DARK_GRAY));
+        random = new Random(seed);
         obstacles = new ArrayList<>();
         obstacles.addAll(fences);
         obstacles.addAll(machines);
+        trees = new ArrayList<>();
+        for(int i = 0; i<40;i++){
+            Tree newtree = new Tree(0,0);
+            for(int j = 0;j<20;j++){
+                if(Placement.tryPlace(regions, newtree, obstacles, 100, random)){
+                     trees.add(newtree);
+                     obstacles.add(newtree);
+                }
+            }
+        }
     }
 
     public double getWidth() {
@@ -76,6 +90,9 @@ public class Level {
         return machines;
     }
 
+    public List<Tree> getTrees(){
+        return trees;
+    }
     private void addVerticalFence(double x, double y1, double y2){
         for(double i = y1; i<y2; i+=100){
             fences.add(new Fence(x,i,25,Math.min(100,y2-i)));

@@ -37,21 +37,11 @@ public class Spawner {
         }
         Bear currentbear = new Bear(0,0);
         for(int i = 0; i<maxTries;i++){
-            Region currentRegion = openregions.get(random.nextInt(openregions.size()));
-            double x = random.nextDouble(currentRegion.getX(),currentRegion.getX()+currentRegion.getWidth()-Bear.BEAR_WIDTH);
-            double y = random.nextDouble(currentRegion.getY(),currentRegion.getY()+currentRegion.getHeight()-Bear.BEAR_HEIGHT);
-            currentbear.setX(x);
-            currentbear.setY(y);
+            if(!Placement.tryPlace(openregions, currentbear, level.getObstacles(), 0, random)){
+                continue;
+            }
             if(Entity.distanceBetween(e,currentbear)<minDistance){
                 continue;
-            }
-            if(CollisionSystem.collides(x, y, currentbear.getWidth(), currentbear.getHeight(), level.getObstacles())){
-                continue;
-            }
-            if(Entity.isOverlappedX(currentbear.getX(),currentbear.getWidth(),Level.BASE_X,Level.BASE_WIDTH)){
-                if(Entity.isOverlappedY(currentbear.getY(), currentbear.getHeight(), Level.BASE_Y, Level.BASE_HEIGHT)){
-                    continue;
-                }
             }
             return currentbear;
         }

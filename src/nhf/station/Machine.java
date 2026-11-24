@@ -54,7 +54,7 @@ public class Machine extends Entity {
         return outputCount;
     }
 
-    public void descentOutputCount(){
+    public void decreaseOutputCount(){
         outputCount--;
     }
 

@@ -32,7 +32,7 @@ public class GameWorld {
         pending = new ArrayList<>();
         entities = new ArrayList<>();
         entities.add(player);
-        level = new Level();
+        level = new Level(1000);
         spawner = new Spawner(level, new Random());
         entities.addAll(level.getFences());
         entities.addAll(level.getMachines());
@@ -113,7 +113,7 @@ public class GameWorld {
                 int threshold = Math.min(player.getBackpack().getCapacity()-player.getBackpack().size(),machine.getOutputCount());
                 for(int i = 0;i<threshold;i++){
                     player.getBackpack().add(machine.getOutputType());
-                    machine.descentOutputCount();
+                    machine.decreaseOutputCount();
                 }
             }
         }

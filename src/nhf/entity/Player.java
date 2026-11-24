@@ -102,20 +102,24 @@ public class Player extends Entity {
         int offset = 0;
         for(ItemType i : backpack.getItems()){
             switch(i){
-                case ItemType.RAW_MEAT:{
+                case RAW_MEAT:{
                     g.setColor(ItemDrop.RAW_MEAT_COLOR);
                     break;
                 }
-                case ItemType.WOOD:{
+                case WOOD:{
                     g.setColor(ItemDrop.WOOD_COLOR);
                     break;
                 }
-                case ItemType.GROUND_MEAT:{
+                case GROUND_MEAT:{
                     g.setColor(ItemDrop.GROUND_MEAT_COLOR);
                     break;
                 }
-                case ItemType.COOKED_MEAT:{
+                case COOKED_MEAT:{
                     g.setColor(ItemDrop.COOKED_MEAT_COLOR);
+                    break;
+                }
+                case PLANK:{
+                    g.setColor(ItemDrop.PLANK_COLOR);
                     break;
                 }
             }

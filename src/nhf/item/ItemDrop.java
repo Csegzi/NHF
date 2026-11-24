@@ -13,7 +13,8 @@ public class ItemDrop extends Entity {
     public static final Color RAW_MEAT_COLOR = new Color(255,111,111);
     public static final Color GROUND_MEAT_COLOR = new Color(255,1,90);
     public static final Color COOKED_MEAT_COLOR = new Color(151,93,93);
-    public static final Color WOOD_COLOR = new Color(186,140,99);
+    public static final Color WOOD_COLOR = new Color(96,59,42);
+    public static final Color PLANK_COLOR = new Color(186,140,99);
 
     private final ItemType type;
 
@@ -65,6 +66,9 @@ public class ItemDrop extends Entity {
             case COOKED_MEAT:{
                 g.setColor(COOKED_MEAT_COLOR);
                 break;
+            }
+            case PLANK:{
+                g.setColor(PLANK_COLOR);
             }
         }
         draw(g, x, y);
