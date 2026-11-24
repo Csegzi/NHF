@@ -3,6 +3,7 @@ package nhf.entity;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
+import nhf.combat.Damageable;
 import nhf.combat.Weapon;
 import nhf.inventory.Backpack;
 import nhf.item.ItemDrop;
@@ -15,13 +16,16 @@ public class Player extends Entity {
     private boolean facingRight;
     private double dirX = 0;
     private double dirY = 0;
-    private Bear target;
+    private Entity target;
     private Weapon sword;
+    private Weapon axe;
     private Backpack backpack = new Backpack();
 
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
         sword = new Weapon(10, 50, 0.5);
+        //teszt kedveert kesobb null
+        axe = new Weapon(1, 5, 0.1);
         facingRight = true;
     }
 
@@ -41,12 +45,20 @@ public class Player extends Entity {
         return sword;
     }
 
-    public Bear getTarget(){
+    public Weapon getAxe(){
+        return axe;
+    }
+
+    public void setAxe(Weapon axe){
+        this.axe = axe;
+    }
+
+    public Entity getTarget(){
         return target;
     }
 
-    public void setTarget(Bear b){
-        target=b;
+    public <T extends Entity&Damageable> void setTarget(T e){
+        target=e;
     }
 
     public Backpack getBackpack(){

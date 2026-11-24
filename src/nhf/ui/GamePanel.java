@@ -33,12 +33,10 @@ public class GamePanel extends JPanel {
         List<Entity> entities = world.getList();
         List<Region> regions = world.getLevel().getRegions();
         for(Region region : regions){
-            if(region.isLocked()){
-                g2.setColor(new Color(124,106,108));
-            }else{
+            if(!region.isLocked()){
                 g2.setColor(new Color(173, 216, 230));
-            }
                 g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
+            }
         }
         for (Entity entity : entities) {
             if(entity instanceof Damageable d && !d.getHealth().isDead() && d.getHealth().getRatio()!=1){
@@ -48,6 +46,12 @@ public class GamePanel extends JPanel {
                 g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15, (int)(Damageable.BAR_WIDTH*d.getHealth().getRatio()), (int)Damageable.BAR_HEIGHT);
             }
             entity.render(g2);
+        }
+        for(Region region : regions){
+            if(region.isLocked()){
+                g2.setColor(new Color(124,106,108));
+                g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
+            }
         }
         g2.dispose();
     }

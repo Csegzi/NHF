@@ -12,6 +12,7 @@ import nhf.station.Machine;
 import nhf.world.CollisionSystem;
 import nhf.world.Level;
 import nhf.world.Spawner;
+import nhf.world.Tree;
 import nhf.combat.AutoTargeting;
 import nhf.entity.Bear;
 import nhf.entity.Entity;
@@ -36,6 +37,7 @@ public class GameWorld {
         spawner = new Spawner(level, new Random());
         entities.addAll(level.getFences());
         entities.addAll(level.getMachines());
+        entities.addAll(level.getTrees());
         cs = new CollisionSystem(level);
         camera = new Camera(level);
         camera.snapTo(player.getCenterX(), player.getCenterY());
@@ -92,13 +94,22 @@ public class GameWorld {
                 cs.resolve(entity, lastX, lastY, level.getObstacles());
             }
         }
+        player.getAxe().update(dt);
+        player.setTarget(AutoTargeting.findNearest(player,level.getTrees(),player.getAxe().getRange()));
         player.getSword().update(dt);
         player.setTarget(AutoTargeting.findNearest(player, bears, player.getSword().getRange()));
         if(player.getTarget() != null){
-            player.getSword().attack(player.getTarget());
-            if(player.getTarget().getHealth().isDead()){
-                player.getTarget().setRemoved(true);
-                addEntity(new ItemDrop(player.getTarget().getCenterX()-ItemDrop.ITEM_WIDTH/2, player.getTarget().getCenterY()-ItemDrop.ITEM_HEIGHT/2, ItemType.RAW_MEAT ));
+            if(player.getTarget() instanceof Bear b){
+                player.getSword().attack(b);
+                if(b.getHealth().isDead()){
+                    player.getTarget().setRemoved(true);
+                    addEntity(new ItemDrop(player.getTarget().getCenterX()-ItemDrop.ITEM_WIDTH/2, player.getTarget().getCenterY()-ItemDrop.ITEM_HEIGHT/2, ItemType.RAW_MEAT ));
+                }
+            }else if(player.getTarget() instanceof Tree t){
+                player.getAxe().attack(t);
+                if(t.getHealth().isDead()){
+                    addEntity(new ItemDrop(player.getCenterX(), player.getY()+10, ItemType.WOOD));
+                }
             }
         }
         Bear newbear = spawner.update(dt, bears.size(), player);

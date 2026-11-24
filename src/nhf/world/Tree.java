@@ -30,7 +30,7 @@ public class Tree extends Entity implements Damageable{
     public void update(double dt){
         if(hp.isDead()){
             if(regrowTimer>=regrowTime){
-                hp.heal(30);
+                hp.heal(hp.getMax());
                 regrowTimer=0;
             }else{
                 regrowTimer+=dt;

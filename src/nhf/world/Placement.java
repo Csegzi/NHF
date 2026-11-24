@@ -5,8 +5,6 @@ import java.util.Random;
 
 import nhf.entity.Entity;
 
-import nhf.entity.Bear;
-
 public class Placement {
     public static boolean tryPlace(List<Region> regions, Entity candidate, List<? extends Entity> obstacles, double gap, Random rnd){
         Region currentRegion = regions.get(rnd.nextInt(regions.size()));
@@ -14,7 +12,7 @@ public class Placement {
         double y = rnd.nextDouble(currentRegion.getY(),currentRegion.getY()+currentRegion.getHeight()-candidate.getHeight());
         candidate.setX(x);
         candidate.setY(y);
-        if(CollisionSystem.collides(x-gap, y-gap, candidate.getWidth()+gap, candidate.getHeight()+gap, obstacles)){
+        if(CollisionSystem.collides(x-gap, y-gap, candidate.getWidth()+2*gap, candidate.getHeight()+2*gap, obstacles)){
                 return false;
         }
         if(Entity.isOverlappedX(candidate.getX(),candidate.getWidth(),Level.BASE_X-gap,Level.BASE_WIDTH+gap)){

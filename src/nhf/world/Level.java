@@ -18,7 +18,6 @@ public class Level {
     private double width, height;
     private List<Fence> fences;
     private List<Region> regions;
-    private List<Region> spawnregions;
     private List<Machine> machines;
     private List<Tree> trees;
     private Random random;
@@ -38,11 +37,6 @@ public class Level {
         regions.add(new Region("south", 0, 800, 1200, 800, true));
         regions.add(new Region("east",1200,0,1200,800,true));
         regions.add(new Region("southeast", 1200, 800, 1200, 800, true));
-        spawnregions = new ArrayList<>();
-        spawnregions.add(regions.get(0));
-        spawnregions.add(regions.get(1));
-        spawnregions.add(regions.get(2));
-        spawnregions.add(regions.get(3));
         machines = new ArrayList<>();
         machines.add(new Machine(BASE_X+25,BASE_Y+25,150,75,ItemType.RAW_MEAT,ItemType.GROUND_MEAT,10,10,new Zone(BASE_X+25,BASE_Y+25+75,60,30),new Zone(BASE_X+25+90,BASE_Y+25+75,60,30),Color.gray));
         machines.add(new Machine(BASE_X+25+150+50,BASE_Y+25, 150, 75,ItemType.GROUND_MEAT,ItemType.COOKED_MEAT,10,10,new Zone(BASE_X+25+150+50,BASE_Y+25+75,60,30), new Zone(BASE_X+25+150+50+90,BASE_Y+25+75,60,30),Color.DARK_GRAY));
@@ -57,6 +51,7 @@ public class Level {
                 if(Placement.tryPlace(regions, newtree, obstacles, 100, random)){
                      trees.add(newtree);
                      obstacles.add(newtree);
+                     break;
                 }
             }
         }
@@ -80,10 +75,6 @@ public class Level {
 
     public List<Region> getRegions() {
         return regions;
-    }
-
-    public List<Region> getSpawnRegions(){
-        return spawnregions;
     }
 
     public List<Machine> getMachines(){

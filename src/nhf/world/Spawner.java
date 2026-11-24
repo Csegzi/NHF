@@ -27,7 +27,7 @@ public class Spawner {
 
     public Bear trySpawn(Entity e){
         List<Region> openregions = new ArrayList<>();
-        for(Region region : level.getSpawnRegions()){
+        for(Region region : level.getRegions()){
             if(!region.isLocked()){
                 openregions.add(region);
             }
