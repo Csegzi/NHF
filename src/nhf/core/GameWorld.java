@@ -93,11 +93,25 @@ public class GameWorld {
             if (entity.isMovable()) {
                 cs.resolve(entity, lastX, lastY, level.getObstacles());
             }
+            if(entity instanceof Bear b){
+                if(b.getDirX()!=0 && b.getX()==lastX){
+                    b.setBlockedX(true);
+                }else{
+                    b.setBlockedX(false);
+                }
+                if(b.getDirY()!=0 && b.getY()==lastY){
+                    b.setBlockedY(true);
+                }else{
+                    b.setBlockedY(false);
+                }
+            }
         }
         player.getAxe().update(dt);
-        player.setTarget(AutoTargeting.findNearest(player,level.getTrees(),player.getAxe().getRange()));
-        player.getSword().update(dt);
         player.setTarget(AutoTargeting.findNearest(player, bears, player.getSword().getRange()));
+        player.getSword().update(dt);
+        if(player.getTarget() == null){
+            player.setTarget(AutoTargeting.findNearest(player,level.getTrees(),player.getAxe().getRange()));
+        }
         if(player.getTarget() != null){
             if(player.getTarget() instanceof Bear b){
                 player.getSword().attack(b);

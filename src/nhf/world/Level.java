@@ -40,6 +40,7 @@ public class Level {
         machines = new ArrayList<>();
         machines.add(new Machine(BASE_X+25,BASE_Y+25,150,75,ItemType.RAW_MEAT,ItemType.GROUND_MEAT,10,10,new Zone(BASE_X+25,BASE_Y+25+75,60,30),new Zone(BASE_X+25+90,BASE_Y+25+75,60,30),Color.gray));
         machines.add(new Machine(BASE_X+25+150+50,BASE_Y+25, 150, 75,ItemType.GROUND_MEAT,ItemType.COOKED_MEAT,10,10,new Zone(BASE_X+25+150+50,BASE_Y+25+75,60,30), new Zone(BASE_X+25+150+50+90,BASE_Y+25+75,60,30),Color.DARK_GRAY));
+        machines.add(new Machine(BASE_X+25+300+100,BASE_Y+25,150,75,ItemType.WOOD, ItemType.PLANK,10,10,new Zone(BASE_X+25+300+100,BASE_Y+25+75,60,30),new Zone(BASE_X+25+300+100+90,BASE_Y+25+75,60,30),new Color(231,207,180)));
         random = new Random(seed);
         obstacles = new ArrayList<>();
         obstacles.addAll(fences);
