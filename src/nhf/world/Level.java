@@ -97,7 +97,7 @@ public class Level {
         return walls;
     }
 
-    public Counter geCount(){
+    public Counter getCounter(){
         return counter;
     }
     private void addVerticalFence(double x, double y1, double y2){

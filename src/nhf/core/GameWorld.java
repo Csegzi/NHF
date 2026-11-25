@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+import org.junit.jupiter.engine.config.CachingJupiterConfiguration;
+
 import nhf.entity.Player;
 import nhf.item.ItemDrop;
 import nhf.item.ItemType;
@@ -13,6 +15,7 @@ import nhf.world.CollisionSystem;
 import nhf.world.Level;
 import nhf.world.Spawner;
 import nhf.world.Tree;
+import nhf.ai.CustomerQueue;
 import nhf.combat.AutoTargeting;
 import nhf.entity.Bear;
 import nhf.entity.Customer;
@@ -28,9 +31,10 @@ public class GameWorld {
     private List<Bear> bears;
     private List<ItemDrop> drops;
     private Spawner spawner;
+    private CustomerQueue customerQueue;
 
     public GameWorld() {
-        player = new Player(455, 270, 25, 50);
+        player = new Player(Level.BASE_WIDTH/2-12.5,Level.BASE_HEIGHT/2-25, 25, 50);
         pending = new ArrayList<>();
         entities = new ArrayList<>();
         entities.add(player);
@@ -42,7 +46,8 @@ public class GameWorld {
         camera.snapTo(player.getCenterX(), player.getCenterY());
         bears = new ArrayList<>();
         drops = new ArrayList<>();
-        entities.add(new Customer(Level.BASE_X+30, Level.BASE_Y+90, 0+30+200, 0+90, null, 3));
+        customerQueue = new CustomerQueue(level.getCounter());
+
     }
 
     public void addEntity(Entity e){
@@ -142,7 +147,18 @@ public class GameWorld {
                 }
             }
         }
-
+        if(level.getCounter().getSellZone().Overlaps(player)){
+            ItemType wanted = customerQueue.getDeque().peekFirst().getWanted();
+            level.getCounter().addStock(player.getBackpack().count(wanted));
+            player.getBackpack().remove(wanted,player.getBackpack().count(wanted));
+        }
+        if(level.getCounter().getMoneyZone().Overlaps(player)){
+            player.addMoney(level.getCounter().takeMoney());
+        }
+        Customer newCustomer = customerQueue.update(dt);
+        if(newCustomer!=null){
+            addEntity(newCustomer);
+        }
         for(ItemDrop d : drops){
             if(!d.isRemoved() && Entity.isOverlapped(d, player)){
                 if(player.getBackpack().add(d.getType())){
