@@ -27,7 +27,7 @@ public class CustomerQueue {
     public CustomerQueue(Counter counter){
         deque = new ArrayDeque<>();
         maxLength = 6;
-        spawnInterval = 0;
+        spawnInterval = 0.8;
         buyTime = 0.2;
         buyTimer=0;
         random = new Random();
@@ -42,11 +42,12 @@ public class CustomerQueue {
 
     public Customer update(double dt){
         if(spawnInterval <= spawnTimer && deque.size()!=maxLength){
-            Customer cust = new Customer(DOOR_X,QUEUE_Y,ItemType.COOKED_MEAT,random.nextInt(5, 10));
+            Customer cust = new Customer(DOOR_X,QUEUE_Y,ItemType.COOKED_MEAT,random.nextInt(1,4));
             deque.addLast(cust);
             spawnTimer -= spawnInterval;
             return cust;
         }
+        spawnTimer+=dt;
         int i = 0;
         for(Customer c : deque){
             c.setGoal(firstX-gap*i, QUEUE_Y);
@@ -59,18 +60,17 @@ public class CustomerQueue {
             if(buyTime <= buyTimer){
                 counter.takeStock(1);
                 deque.peekFirst().setRemaining(deque.peekFirst().getRemaining()-1);
-                counter.addMoney(deque.peekFirst().getWanted().getPrice());
                 buyTimer -= buyTime;
             }
         }else{
             buyTimer=0;
         }
         if(deque.peekFirst().getRemaining()==0){
+            counter.addMoney(deque.peekFirst().getWanted().getPrice()*deque.peekFirst().getMax());
             deque.peekFirst().setStatus(Customer.Status.LEAVING_UP);
             deque.peekFirst().setGoal(firstX, LEAVE_Y);
             deque.pollFirst();
         }
-        spawnTimer+=dt;
         buyTimer+=dt;
         return null;
     }

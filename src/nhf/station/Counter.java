@@ -45,14 +45,11 @@ public class Counter extends Entity {
         return money;
     }
 
-    public int addStock(int amount){
+    public void addStock(int amount){
         if((stock+amount)>=maxStock){
-            int accepted = maxStock-stock;
             stock=maxStock;
-            return accepted;
         }else{
             stock+=amount;
-            return amount;
         }
     }
 

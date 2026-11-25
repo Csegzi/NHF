@@ -40,6 +40,10 @@ public class Customer extends Entity {
         return remaining;
     }
 
+    public int getMax(){
+        return max;
+    }
+
     public void setRemaining(int amount){
         remaining = amount;
     }
@@ -82,7 +86,7 @@ public class Customer extends Entity {
     public void render(Graphics2D g){
         g.setColor(Color.MAGENTA);
         g.fillRect((int)x, (int)y, (int)width, (int)height);
-        if(status == Status.QUEUEING && hasArrived()){
+        if(status == Status.QUEUEING){
             g.setFont(new Font("Arial", Font.BOLD, 26));
             int rn = max-remaining;
             g.setColor(Color.BLACK);

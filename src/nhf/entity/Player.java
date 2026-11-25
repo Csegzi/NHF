@@ -159,7 +159,7 @@ public class Player extends Entity {
             }
             offset+=4;
         }
-        for(int i=0;i<money;i++){
+        for(int i=0;i<money;i+=5){
             g.setColor(Color.GREEN);
             if(facingRight){
                 ItemDrop.draw(g, x-25, getCenterY()-offset);
