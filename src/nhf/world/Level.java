@@ -8,17 +8,20 @@ import java.util.Random;
 import nhf.entity.Entity;
 import nhf.item.ItemType;
 import nhf.station.Machine;
+import nhf.station.Counter;
 
 public class Level {
-    public static final double BASE_X = 150;
-    public static final double BASE_Y = 150;
+    public static final double BASE_X = 0;
+    public static final double BASE_Y = 0;
     public static final double BASE_WIDTH = 600;
     public static final double BASE_HEIGHT = 450;
     private static final double GATE_Y = BASE_Y + (BASE_HEIGHT-100)/2;
     private double width, height;
     private List<Fence> fences;
+    private List<Wall> walls;
     private List<Region> regions;
     private List<Machine> machines;
+    private Counter counter;
     private List<Tree> trees;
     private Random random;
     private List<Entity> obstacles;
@@ -27,10 +30,11 @@ public class Level {
         width = 2400;
         height = 1600;
         fences = new ArrayList<>();
-        addHorizontalFence(BASE_X, BASE_X+BASE_WIDTH, BASE_Y);
-        addVerticalFence(BASE_X, BASE_Y+25, BASE_Y+BASE_HEIGHT-25);
+        walls = new ArrayList<>();
+        addHorizontalWall(BASE_X, BASE_X+BASE_WIDTH-25-200, BASE_Y+150);
+        addVerticalFence(BASE_X, BASE_Y+175, BASE_Y+BASE_HEIGHT-25);
         addHorizontalFence(BASE_X, BASE_X+BASE_WIDTH, BASE_Y+BASE_HEIGHT-25);
-        addVerticalFence(BASE_X+BASE_WIDTH-25, BASE_Y+25, GATE_Y);
+        addVerticalFence(BASE_X+BASE_WIDTH-25, BASE_Y, GATE_Y);
         addVerticalFence(BASE_X+BASE_WIDTH-25, GATE_Y+100, BASE_Y+BASE_HEIGHT-25);
         regions = new ArrayList<>();
         regions.add(new Region("default", 0, 0, 1200, 800, false));
@@ -38,13 +42,16 @@ public class Level {
         regions.add(new Region("east",1200,0,1200,800,true));
         regions.add(new Region("southeast", 1200, 800, 1200, 800, true));
         machines = new ArrayList<>();
-        machines.add(new Machine(BASE_X+25,BASE_Y+25,150,75,ItemType.RAW_MEAT,ItemType.GROUND_MEAT,10,10,new Zone(BASE_X+25,BASE_Y+25+75,60,30),new Zone(BASE_X+25+90,BASE_Y+25+75,60,30),Color.gray));
-        machines.add(new Machine(BASE_X+25+150+50,BASE_Y+25, 150, 75,ItemType.GROUND_MEAT,ItemType.COOKED_MEAT,10,10,new Zone(BASE_X+25+150+50,BASE_Y+25+75,60,30), new Zone(BASE_X+25+150+50+90,BASE_Y+25+75,60,30),Color.DARK_GRAY));
-        machines.add(new Machine(BASE_X+25+300+100,BASE_Y+25,150,75,ItemType.WOOD, ItemType.PLANK,10,10,new Zone(BASE_X+25+300+100,BASE_Y+25+75,60,30),new Zone(BASE_X+25+300+100+90,BASE_Y+25+75,60,30),new Color(231,207,180)));
+        machines.add(new Machine(BASE_X+25,BASE_Y+BASE_HEIGHT-75-25,150,75,ItemType.RAW_MEAT,ItemType.GROUND_MEAT,10,10,new Zone(BASE_X+25,BASE_Y+BASE_HEIGHT-75-30-25,60,30),new Zone(BASE_X+25+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),Color.gray));
+        machines.add(new Machine(BASE_X+25+150+50,BASE_Y+BASE_HEIGHT-75-25, 150, 75,ItemType.GROUND_MEAT,ItemType.COOKED_MEAT,10,10,new Zone(BASE_X+25+150+50,BASE_Y+BASE_HEIGHT-75-30-25,60,30), new Zone(BASE_X+25+150+50+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),Color.DARK_GRAY));
+        machines.add(new Machine(BASE_X+25+300+100,BASE_Y+BASE_HEIGHT-75-25,150,75,ItemType.WOOD, ItemType.PLANK,10,10,new Zone(BASE_X+25+300+100,BASE_Y+BASE_HEIGHT-75-30-25,60,30),new Zone(BASE_X+25+300+100+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),new Color(231,207,180)));
+        counter = new Counter(BASE_X+BASE_WIDTH-25-275,BASE_Y,75,150,100,new Zone(BASE_X+BASE_WIDTH-25-200,BASE_Y,30,60),new Zone(BASE_X+BASE_WIDTH-25-200,BASE_Y+90,30,60),Color.CYAN);
         random = new Random(seed);
         obstacles = new ArrayList<>();
         obstacles.addAll(fences);
+        obstacles.addAll(walls);
         obstacles.addAll(machines);
+        obstacles.add(counter);
         trees = new ArrayList<>();
         for(int i = 0; i<40;i++){
             Tree newtree = new Tree(0,0);
@@ -85,6 +92,14 @@ public class Level {
     public List<Tree> getTrees(){
         return trees;
     }
+
+    public List<Wall> getWalls(){
+        return walls;
+    }
+
+    public Counter geCount(){
+        return counter;
+    }
     private void addVerticalFence(double x, double y1, double y2){
         for(double i = y1; i<y2; i+=100){
             fences.add(new Fence(x,i,25,Math.min(100,y2-i)));
@@ -93,6 +108,11 @@ public class Level {
     private void addHorizontalFence(double x1, double x2, double y){
         for(double i = x1;i<x2;i+=100){
             fences.add(new Fence(i,y,Math.min(100,x2-i),25));
+        }
+    }
+    private void addHorizontalWall(double x1, double x2, double y){
+        for(double i = x1; i<x2; i+=100){
+            walls.add(new Wall(i,y,Math.min(100,x2-i),25));
         }
     }
 }

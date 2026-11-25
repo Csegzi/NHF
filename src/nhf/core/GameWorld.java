@@ -15,6 +15,7 @@ import nhf.world.Spawner;
 import nhf.world.Tree;
 import nhf.combat.AutoTargeting;
 import nhf.entity.Bear;
+import nhf.entity.Customer;
 import nhf.entity.Entity;
 
 public class GameWorld {
@@ -35,14 +36,13 @@ public class GameWorld {
         entities.add(player);
         level = new Level(1000);
         spawner = new Spawner(level, new Random());
-        entities.addAll(level.getFences());
-        entities.addAll(level.getMachines());
-        entities.addAll(level.getTrees());
+        entities.addAll(level.getObstacles());
         cs = new CollisionSystem(level);
         camera = new Camera(level);
         camera.snapTo(player.getCenterX(), player.getCenterY());
         bears = new ArrayList<>();
         drops = new ArrayList<>();
+        entities.add(new Customer(Level.BASE_X+30, Level.BASE_Y+90, 0+30+200, 0+90, null, 3));
     }
 
     public void addEntity(Entity e){

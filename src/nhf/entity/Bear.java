@@ -1,7 +1,5 @@
 package nhf.entity;
 
-import static org.junit.jupiter.api.Assertions.fail;
-
 import java.awt.Color;
 import java.awt.Graphics2D;
 
@@ -16,6 +14,8 @@ public class Bear extends Entity implements Damageable {
 
     private boolean xblock = false;
     private boolean yblock = false;
+    private double dodgeX=0;
+    private double dodgeY=0;
     private double v = 70;
     private Health hp;
     private double dirX;
@@ -90,16 +90,36 @@ public class Bear extends Entity implements Damageable {
             dirX=0;
             dirY=0;
         }else{
+            double dx= target.getCenterX()-this.getCenterX();
+            double dy= target.getCenterY()-this.getCenterY();
             if(Entity.distanceBetween(this, target)<=claws.getRange()){
                 claws.attack(target);
             }else{
+                setDirection(dx, dy);
                 if(xblock){
-                    dirY=1;
+                    if(dodgeY==0){
+                        if(dy>=0){
+                            dodgeY=1;
+                        }else{
+                            dodgeY=-1;
+                        }
+                    }
+                    setDirection(Math.signum(dx), dodgeY);
+                }else{
+                    dodgeY=0;
                 }
                 if(yblock){
-                    dirX=1;
+                    if(dodgeX==0){
+                        if(dx>=0){
+                            dodgeX=1;
+                        }else{
+                            dodgeX=-1;
+                        }
+                    }
+                    setDirection(dodgeX,Math.signum(dy));
+                }else{
+                    dodgeX=0;
                 }
-                setDirection(target.getCenterX()-this.getCenterX(), target.getCenterY()-this.getCenterY());
                 x=x+dirX*v*dt;
                 y=y+dirY*v*dt;
             }

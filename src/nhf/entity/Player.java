@@ -20,6 +20,7 @@ public class Player extends Entity {
     private Weapon sword;
     private Weapon axe;
     private Backpack backpack = new Backpack();
+    private int money;
 
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
@@ -55,6 +56,22 @@ public class Player extends Entity {
 
     public Entity getTarget(){
         return target;
+    }
+
+    public int getMoney(){
+        return money;
+    }
+
+    public void addMoney(int amount){
+        money+=amount;
+    }
+
+    public boolean spendMoney(int amount){
+        if(amount<=money){
+            money-=amount;
+            return true;
+        }
+        return false;
     }
 
     public <T extends Entity&Damageable> void setTarget(T e){
