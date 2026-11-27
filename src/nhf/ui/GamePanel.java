@@ -12,6 +12,7 @@ import nhf.combat.Damageable;
 import nhf.core.Camera;
 import nhf.core.GameWorld;
 import nhf.entity.Entity;
+import nhf.upgrade.UpgradeZone;
 import nhf.world.Region;
 
 public class GamePanel extends JPanel {
@@ -51,6 +52,12 @@ public class GamePanel extends JPanel {
             if(region.isLocked()){
                 g2.setColor(new Color(124,106,108));
                 g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
+            }
+        }
+        for(UpgradeZone zone : world.getLevel().getUpgradeZones()){
+            if(!zone.isCompleted()){
+                zone.render(g2);
+                
             }
         }
         g2.dispose();

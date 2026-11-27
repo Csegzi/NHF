@@ -66,6 +66,10 @@ public class Player extends Entity {
         return sword;
     }
 
+    public void setSword(Weapon sword){
+        this.sword =sword;
+    }
+
     public Weapon getAxe(){
         return axe;
     }
@@ -151,6 +155,14 @@ public class Player extends Entity {
 
     public int getAxeLevel(){
         return axeLevel;
+    }
+
+    public List<WeaponLevel> getSwordList(){
+        return swordlist;
+    }
+
+    public List<WeaponLevel> getAxeList(){
+        return axelist;
     }
 
     @Override

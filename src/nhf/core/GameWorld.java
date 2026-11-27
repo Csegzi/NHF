@@ -19,6 +19,7 @@ import nhf.world.Spawner;
 import nhf.world.Tree;
 import nhf.ai.CustomerQueue;
 import nhf.combat.AutoTargeting;
+import nhf.combat.WeaponLevel;
 import nhf.entity.Bear;
 import nhf.entity.Customer;
 import nhf.entity.Entity;
@@ -115,11 +116,13 @@ public class GameWorld {
                 }
             }
         }
-        player.getAxe().update(dt);
-        player.setTarget(AutoTargeting.findNearest(player, bears, player.getSword().getRange()));
-        player.getSword().update(dt);
-        if(player.getTarget() == null){
-            player.setTarget(AutoTargeting.findNearest(player,level.getTrees(),player.getAxe().getRange()));
+        if(player.getAxe()!=null){
+            player.getAxe().update(dt);
+            player.setTarget(AutoTargeting.findNearest(player, bears, player.getSword().getRange()));
+            player.getSword().update(dt);
+            if(player.getTarget() == null){
+                player.setTarget(AutoTargeting.findNearest(player,level.getTrees(),player.getAxe().getRange()));
+            }
         }
         if(player.getTarget() != null){
             if(player.getTarget() instanceof Bear b){
@@ -153,7 +156,7 @@ public class GameWorld {
                 }
             }
         }
-        if(level.getCounter().getSellZone().Overlaps(player)){
+        if(level.getCounter().getSellZone().Overlaps(player) && customerQueue != null){
             ItemType wanted = customerQueue.getDeque().peekFirst().getWanted();
             level.getCounter().addStock(player.getBackpack().count(wanted));
             player.getBackpack().remove(wanted,player.getBackpack().count(wanted));
@@ -169,7 +172,7 @@ public class GameWorld {
         for(UpgradeZone z : upgradeZones){
             if(z.getZone().Overlaps(player) && !z.isCompleted()){
                 z.addPayTimer(dt);
-                if(z.getPayTimer() == z.getPayInterval()){
+                if(z.getPayTimer() >= z.getPayInterval()){
                     z.addPayTimer(-z.getPayInterval());
                     if(z.getType() != UpgradeType.REPAIR_FENCE){
                         buyUpgrade(z);
@@ -186,15 +189,27 @@ public class GameWorld {
                 switch(z.getType()){
                     case SWORD:{
                         player.setSwordLevel(player.getSwordLevel()+1);
+                        WeaponLevel level = player.getSwordList().get(player.getAxeLevel());
+                        player.setSword(level.getWeapon());
+                        z.reset(level.getPrice(), 0);
+                        if(player.getAxeList().indexOf(level) == player.getAxeList().size()-1){
+                            z.complete();
+                        }
                         break;
                     }
                     case AXE:{
                         player.setAxeLevel(player.getAxeLevel()+1);
+                        WeaponLevel level = player.getAxeList().get(player.getAxeLevel());
+                        player.setAxe(level.getWeapon());
+                        z.reset(level.getPrice(), 0);
+                        if(player.getAxeList().indexOf(level) == player.getAxeList().size()-1){
+                            z.complete();
+                        }
                         break;
                     }
                     case UNLOCK_REGION:{
                         for(Region r : level.getRegions()){
-                            if(r.getId() == z.getRegionId()){
+                            if(r.getId().equals(z.getRegionId())){
                                 r.setLocked(false);
                                 z.complete();
                             }
@@ -207,6 +222,7 @@ public class GameWorld {
                                 f.getHealth().heal(f.getHealth().getMax());
                             }
                         }
+                        z.reset(z.getMoneyCost(), z.getPlankCost());
                     }
                 }
             }
@@ -250,6 +266,9 @@ public class GameWorld {
             if(Entity.isOverlapped(b,f)){
                 return false;
             }
+        }
+        if(Entity.isOverlapped(player, f)){
+            return false;
         }
         return true;
     }

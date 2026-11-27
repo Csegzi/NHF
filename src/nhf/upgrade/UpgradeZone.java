@@ -1,6 +1,11 @@
 package nhf.upgrade;
 
+import nhf.item.ItemDrop;
+import nhf.item.ItemType;
 import nhf.world.Zone;
+
+import java.awt.Color;
+import java.awt.Graphics2D;
 
 public class UpgradeZone{
     private Zone zone;
@@ -21,6 +26,14 @@ public class UpgradeZone{
         this.plankCost = plankCost;
         payInterval = 0.3;
         completed = false;
+    }
+
+    public int getMoneyCost(){
+        return moneyCost;
+    }
+
+    public int getPlankCost(){
+        return plankCost;
     }
 
     public Zone getZone(){
@@ -45,7 +58,7 @@ public class UpgradeZone{
     }
 
     public boolean isPaid(){
-        return moneyCost == moneyPaid && plankCost == plankPaid;
+        return moneyCost <= moneyPaid && plankCost <= plankPaid;
     }
 
     public int moneyNeeded(){
@@ -84,13 +97,19 @@ public class UpgradeZone{
         return regionID;
     }
 
-    public void pay(double money, double plank){
-        moneyPaid = Math.min(moneyPaid+=money,moneyCost);
-        plankPaid = Math.min(plankPaid+=plank,plankCost);
-    }
-
     public void reset(int newMoneyCost, int newPlankCost){
         moneyCost = newMoneyCost;
         plankCost = newPlankCost;
+        moneyPaid=0;
+        plankPaid=0;
+    }
+
+    public void render(Graphics2D g){
+        g.setColor(new Color(0,111,0,99));
+        g.fillRect((int)zone.getX(), (int)zone.getY(), (int)zone.getWidth(), (int)zone.getHeight());
+        g.setColor(Color.GREEN);
+        g.drawString(moneyPaid+"/"+moneyCost,(int)zone.getX(), (int)zone.getY()+20);
+        g.setColor(ItemDrop.PLANK_COLOR);
+        g.drawString(plankPaid+"/"+plankCost, (int)zone.getX(), (int)zone.getY()+60);
     }
 }
