@@ -8,6 +8,8 @@ import java.util.Random;
 import nhf.entity.Entity;
 import nhf.item.ItemType;
 import nhf.station.Machine;
+import nhf.upgrade.UpgradeType;
+import nhf.upgrade.UpgradeZone;
 import nhf.station.Counter;
 
 public class Level {
@@ -25,6 +27,7 @@ public class Level {
     private List<Tree> trees;
     private Random random;
     private List<Entity> obstacles;
+    private List<UpgradeZone> upgradeZones;
 
     public Level(long seed) {
         width = 2400;
@@ -63,6 +66,16 @@ public class Level {
                 }
             }
         }
+        upgradeZones = new ArrayList<>();
+        upgradeZones.add(new UpgradeZone(new Zone(BASE_X+BASE_WIDTH-85, BASE_Y+35, 50, 50), UpgradeType.SWORD, 0, 0));
+        upgradeZones.add(new UpgradeZone(new Zone(BASE_X + BASE_WIDTH-85, BASE_Y+105,50,50), UpgradeType.AXE, 0,0));
+        upgradeZones.add(new UpgradeZone(new Zone(regions.get(0).getWidth()-50,regions.get(0).getHeight()/2-25,50,50), UpgradeType.UNLOCK_REGION, 400, 15));
+        upgradeZones.get(2).setRegionId("east");
+        upgradeZones.add(new UpgradeZone(new Zone(regions.get(0).getWidth()/2-25,regions.get(0).getHeight()-50,50,50), UpgradeType.UNLOCK_REGION, 500, 20));
+        upgradeZones.get(3).setRegionId("south");
+        upgradeZones.add(new UpgradeZone(new Zone(regions.get(1).getWidth()/2-25,regions.get(1).getHeight()-50, 50, 50), UpgradeType.UNLOCK_REGION, 600, 30));
+        upgradeZones.get(4).setRegionId("southeast");
+        upgradeZones.add(new UpgradeZone(new Zone(BASE_X+25, BASE_Y+200, 50, 50),UpgradeType.REPAIR_FENCE, 50, 10));
     }
 
     public double getWidth() {
@@ -100,6 +113,11 @@ public class Level {
     public Counter getCounter(){
         return counter;
     }
+
+    public List<UpgradeZone> getUpgradeZones(){
+        return upgradeZones;
+    }
+
     private void addVerticalFence(double x, double y1, double y2){
         for(double i = y1; i<y2; i+=100){
             fences.add(new Fence(x,i,25,Math.min(100,y2-i)));

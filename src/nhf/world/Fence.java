@@ -27,6 +27,8 @@ public class Fence extends Entity implements Damageable {
         return hp;
     }
 
+    
+
     @Override
     public void render(Graphics2D g) {
         if(hp.isDead()){

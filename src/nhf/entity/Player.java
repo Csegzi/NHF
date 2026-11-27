@@ -2,9 +2,12 @@ package nhf.entity;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.util.ArrayList;
+import java.util.List;
 
 import nhf.combat.Damageable;
 import nhf.combat.Weapon;
+import nhf.combat.WeaponLevel;
 import nhf.inventory.Backpack;
 import nhf.item.ItemDrop;
 import nhf.item.ItemType;
@@ -17,16 +20,33 @@ public class Player extends Entity {
     private double dirX = 0;
     private double dirY = 0;
     private Entity target;
+    private List<WeaponLevel> swordlist;
     private Weapon sword;
+    private int swordLevel;
+    private List<WeaponLevel> axelist;
     private Weapon axe;
+    private int axeLevel;
     private Backpack backpack = new Backpack();
     private int money;
 
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
-        sword = new Weapon(10, 50, 0.5);
-        //teszt kedveert kesobb null
-        axe = new Weapon(1, 5, 0.1);
+        swordlist = new ArrayList<>();
+        swordLevel = 0;
+        swordlist.add(new WeaponLevel(new Weapon(5, 50, 0.5), 100));
+        swordlist.add(new WeaponLevel(new Weapon(10, 50, 0.5), 200));
+        swordlist.add(new WeaponLevel(new Weapon(10, 50, 0.35), 500));
+        swordlist.add(new WeaponLevel(new Weapon(15, 50, 0.35), 750));
+        swordlist.add(new WeaponLevel(new Weapon(15, 50, 0.15), 0));
+        sword = swordlist.get(swordLevel).getWeapon();
+        axelist = new ArrayList<>();
+        axeLevel = 1;
+        axelist.add(new WeaponLevel(null, 100));
+        axelist.add(new WeaponLevel(new Weapon(0.5, 5, 0.1), 200));
+        axelist.add(new WeaponLevel(new Weapon(1, 5, 0.1), 300 ));
+        axelist.add(new WeaponLevel(new Weapon(2, 10, 0.1), 500));
+        axelist.add(new WeaponLevel(new Weapon(2, 10, 0.05), 700));
+        axe = axelist.get(axeLevel).getWeapon();
         facingRight = true;
     }
 
@@ -115,7 +135,22 @@ public class Player extends Entity {
         }else if(dirX>0){
             setFacingRight(true);
         }
+    }
 
+    public void setSwordLevel(int sl){
+        swordLevel = sl;
+    }
+
+    public void setAxeLevel(int al){
+        axeLevel = al;
+    }
+
+    public int getSwordLevel(){
+        return swordLevel;
+    }
+
+    public int getAxeLevel(){
+        return axeLevel;
     }
 
     @Override
