@@ -32,21 +32,19 @@ public class Player extends Entity {
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
         swordlist = new ArrayList<>();
-        setSwordLevel(0);
         swordlist.add(new WeaponLevel(new Weapon(5, 50, 0.5), 100));
         swordlist.add(new WeaponLevel(new Weapon(10, 50, 0.5), 200));
         swordlist.add(new WeaponLevel(new Weapon(10, 50, 0.35), 500));
         swordlist.add(new WeaponLevel(new Weapon(15, 50, 0.35), 750));
         swordlist.add(new WeaponLevel(new Weapon(15, 50, 0.15), 0));
-        sword = swordlist.get(swordLevel).getWeapon();
+        setSwordLevel(0);
         axelist = new ArrayList<>();
-        setAxeLevel(1);
         axelist.add(new WeaponLevel(null, 100));
         axelist.add(new WeaponLevel(new Weapon(0.5, 5, 0.1), 200));
         axelist.add(new WeaponLevel(new Weapon(1, 5, 0.1), 300 ));
         axelist.add(new WeaponLevel(new Weapon(2, 10, 0.1), 500));
         axelist.add(new WeaponLevel(new Weapon(2, 10, 0.05), 700));
-        axe = axelist.get(axeLevel).getWeapon();
+        setAxeLevel(1);
         facingRight = true;
     }
 
@@ -146,14 +144,15 @@ public class Player extends Entity {
     }
 
     public void setSwordLevel(int sl){
-        swordLevel = Math.max(Math.min(sl,5),0);
-        sword = swordlist.get(sl).getWeapon();
+        swordLevel = Math.max(Math.min(sl,4),0);
+        sword = swordlist.get(swordLevel).getWeapon();
     }
 
     public void setAxeLevel(int al){
-        axeLevel = Math.max(Math.min(al,5),0);
+        axeLevel = Math.max(Math.min(al,4),0);
         if(axeLevel!=0){
-            axe = swordlist.get(al).getWeapon();
+            axe = axelist.get(axeLevel).getWeapon();
+            return;
         }
         axe = null;
     }

@@ -56,7 +56,10 @@ public class GameFrame extends JFrame {
         newgame.addActionListener(e->newGame());
         JMenuItem save = new JMenuItem("Mentés");
         save.addActionListener(e->saveGame());
+        pauseItem = new JMenuItem("Szünet");
         pauseItem.addActionListener(e->togglePause());
+        JMenuItem challanges = new JMenuItem("Küldetések");
+        challanges.setEnabled(false);
         JMenuItem exit = new JMenuItem("Kilépés");
         exit.addActionListener(e->exitGame());
 
@@ -64,7 +67,7 @@ public class GameFrame extends JFrame {
         game.add(save);
         game.add(loadMenu);
         game.add(pauseItem);
-        game.add(new JMenuItem("Küldetések"));
+        game.add(challanges);
         game.add(exit);
         bar.add(game);
         rebuildLoadMenu();
@@ -83,7 +86,7 @@ public class GameFrame extends JFrame {
     }
 
     private boolean saveGame(){
-        if(saveDir==null){
+        if(!saveDir.exists()){
             saveDir.mkdirs();
         }
         File file= new File(saveDir,System.currentTimeMillis()+".json");
@@ -107,7 +110,6 @@ public class GameFrame extends JFrame {
 
     private void rebuildLoadMenu(){
         List<File> jsons = listFiles();
-        jsons.sort(Comparator.comparingLong(File::lastModified).reversed());
         for(File f : jsons){
             String datum = new SimpleDateFormat("yyyy.MM.dd. HH:mm:ss").format(new Date(f.lastModified()));
             JMenuItem item = new JMenuItem(datum);
@@ -148,6 +150,7 @@ public class GameFrame extends JFrame {
         File[] files = saveDir.listFiles();
         if(files == null || saveDir == null){
             loadMenu.setEnabled(false);
+            return null;
         }
         loadMenu.setEnabled(true);
         List<File> jsons = new ArrayList<>();
@@ -164,11 +167,11 @@ public class GameFrame extends JFrame {
         if(!pause){
             loop.stop();
             pause = true;
-            pauseItem.setName("Folyatás");
+            pauseItem.setText("Folytatás");
         }else{
             loop.start();
             pause = false;
-            pauseItem.setName("Szünet");
+            pauseItem.setText("Szünet");
         }
     }
 
@@ -191,9 +194,11 @@ public class GameFrame extends JFrame {
                 if(saveGame()){
                     System.exit(0);
                 }
+                break;
             }
             case JOptionPane.NO_OPTION:{
                 System.exit(0);
+                break;
             }
             default:{}    
         }
