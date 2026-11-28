@@ -1,5 +1,8 @@
 package nhf.ui;
 
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.IOException;
 import java.util.Date;
@@ -40,6 +43,13 @@ public class GameFrame extends JFrame {
         input.install(panel);
         loop = new GameLoop(world, panel::repaint, input);
         this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter(){
+            @Override 
+            public void windowClosing(WindowEvent e){
+                exitGame();
+            }
+        });
+
         this.setJMenuBar(createMenuBar());
         this.add(panel);
         this.pack();
@@ -148,12 +158,12 @@ public class GameFrame extends JFrame {
     private List<File> listFiles(){
         loadMenu.removeAll();
         File[] files = saveDir.listFiles();
-        if(files == null || saveDir == null){
+        List<File> jsons = new ArrayList<>();
+        if(files == null){
             loadMenu.setEnabled(false);
-            return null;
+            return jsons;
         }
         loadMenu.setEnabled(true);
-        List<File> jsons = new ArrayList<>();
         for(File f : files){
             if(f.getName().endsWith(".json")){
                 jsons.add(f);
