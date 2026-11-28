@@ -20,12 +20,12 @@ public class Player extends Entity {
     private double dirX = 0;
     private double dirY = 0;
     private Entity target;
-    private static List<WeaponLevel> swordlist;
+    private List<WeaponLevel> swordlist;
     private Weapon sword;
-    private static int swordLevel;
-    private static List<WeaponLevel> axelist;
+    private int swordLevel;
+    private List<WeaponLevel> axelist;
     private Weapon axe;
-    private static int axeLevel;
+    private int axeLevel;
     private Backpack backpack = new Backpack();
     private int money;
 
@@ -84,6 +84,10 @@ public class Player extends Entity {
 
     public int getMoney(){
         return money;
+    }
+
+    public void setMoney(int money){
+        this.money = money;
     }
 
     public void addMoney(int amount){
@@ -149,19 +153,19 @@ public class Player extends Entity {
         axeLevel = al;
     }
 
-    public static int getSwordLevel(){
+    public int getSwordLevel(){
         return swordLevel;
     }
 
-    public static int getAxeLevel(){
+    public int getAxeLevel(){
         return axeLevel;
     }
 
-    public static List<WeaponLevel> getSwordList(){
+    public List<WeaponLevel> getSwordList(){
         return swordlist;
     }
 
-    public static List<WeaponLevel> getAxeList(){
+    public List<WeaponLevel> getAxeList(){
         return axelist;
     }
 

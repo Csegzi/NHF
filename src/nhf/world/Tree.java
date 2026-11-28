@@ -21,6 +21,14 @@ public class Tree extends Entity implements Damageable{
         regrowTime=60;
     }
 
+    public double getRegrowTimer(){
+        return regrowTimer;
+    }
+
+    public void setRegrowTimer(double time){
+        regrowTimer = time;
+    }
+
     @Override
     public boolean isSolid(){
         return true;

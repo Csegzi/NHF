@@ -36,6 +36,14 @@ public class UpgradeZone{
         return plankCost;
     }
 
+    public int getMoneyPaid(){
+        return moneyPaid;
+    }
+
+    public int getPlankPaid(){
+        return plankPaid;
+    }
+
     public Zone getZone(){
         return zone;
     }
@@ -47,6 +55,11 @@ public class UpgradeZone{
     public void setCost(int moneyCost, int plankCost){
         this.moneyCost = moneyCost;
         this.plankCost = plankCost;
+    }
+
+    public void setPaid(int moneyPaid, int plankPaid){
+        this.moneyPaid = moneyPaid;
+        this.plankPaid = plankPaid;
     }
 
     public void addMoneyPaid(int money){

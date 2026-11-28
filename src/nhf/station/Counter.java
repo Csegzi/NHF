@@ -25,6 +25,10 @@ public class Counter extends Entity {
         return stock;
     }
 
+    public void setStock(int stock){
+        this.stock = stock;
+    }
+
     public int getMaxStock(){
         return maxStock;
     }
@@ -43,6 +47,10 @@ public class Counter extends Entity {
 
     public int getMoney(){
         return money;
+    }
+
+    public void setMoney(int money){
+        this.money = money;
     }
 
     public void addStock(int amount){

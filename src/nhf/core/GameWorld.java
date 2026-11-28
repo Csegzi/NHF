@@ -2,12 +2,14 @@ package nhf.core;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
 
 import nhf.entity.Player;
 import nhf.item.ItemDrop;
 import nhf.item.ItemType;
+import nhf.save.SaveData;
 import nhf.station.Machine;
 import nhf.upgrade.UpgradeType;
 import nhf.upgrade.UpgradeZone;
@@ -17,6 +19,7 @@ import nhf.world.Level;
 import nhf.world.Region;
 import nhf.world.Spawner;
 import nhf.world.Tree;
+import nhf.world.Zone;
 import nhf.ai.CustomerQueue;
 import nhf.combat.AutoTargeting;
 import nhf.combat.WeaponLevel;
@@ -36,13 +39,15 @@ public class GameWorld {
     private Spawner spawner;
     private CustomerQueue customerQueue;
     private List<UpgradeZone> upgradeZones;
+    private long seed;
 
-    public GameWorld() {
+    public GameWorld(long seed) {
         player = new Player(Level.BASE_WIDTH/2-12.5,Level.BASE_HEIGHT/2-25, 25, 50);
         pending = new ArrayList<>();
         entities = new ArrayList<>();
         entities.add(player);
-        level = new Level(1000);
+        this.seed = seed;
+        level = new Level(seed);
         spawner = new Spawner(level, new Random());
         entities.addAll(level.getObstacles());
         cs = new CollisionSystem(level);
@@ -52,6 +57,8 @@ public class GameWorld {
         drops = new ArrayList<>();
         customerQueue = new CustomerQueue(level.getCounter());
         upgradeZones = level.getUpgradeZones();
+        upgradeZones.add(new UpgradeZone(new Zone(Level.BASE_X+Level.BASE_WIDTH-85, Level.BASE_Y+35, 50, 50), UpgradeType.SWORD, player.getSwordList().get(player.getSwordLevel()).getPrice(), 0));
+        upgradeZones.add(new UpgradeZone(new Zone(Level.BASE_X + Level.BASE_WIDTH-85, Level.BASE_Y+105,50,50), UpgradeType.AXE, player.getAxeList().get(player.getAxeLevel()).getPrice(),0));
 
     }
 
@@ -89,6 +96,14 @@ public class GameWorld {
 
     public Level getLevel() {
         return level;
+    }
+
+    public List<Bear> getBears(){
+        return bears;
+    }
+
+    public List<ItemDrop> getItemDrops(){
+        return drops;
     }
 
     public void update(double dt) {
@@ -271,5 +286,119 @@ public class GameWorld {
             return false;
         }
         return true;
+    }
+
+    public SaveData toSaveData(){
+        SaveData data = new SaveData();
+        data.seed = this.seed;
+        data.x = player.getX();
+        data.y = player.getY();
+        data.playerMoney = player.getMoney();
+        data.swordLevel = player.getSwordLevel();
+        data.axeLevel = player.getAxeLevel();
+        data.backpack = new ArrayList<>();
+        for(ItemType i : player.getBackpack().getItems()){
+            data.backpack.add(i);
+        }
+        data.fencesHp = new ArrayList<>();
+        for(Fence f : level.getFences()){
+            data.fencesHp.add(f.getHealth().getCurrent());
+        }
+        data.treesHp = new ArrayList<>();
+        data.regrowTimers = new ArrayList<>();
+        for(Tree t : level.getTrees()){
+            data.treesHp.add(t.getHealth().getCurrent());
+            data.regrowTimers.add(t.getRegrowTimer());
+        }
+        data.inputCount = new ArrayList<>();
+        data.outputCount = new ArrayList<>();
+        data.progress = new ArrayList<>();
+        for(Machine m : level.getMachines()){
+            data.inputCount.add(m.getInputCount());
+            data.outputCount.add(m.getOutputCount());
+            data.progress.add(m.getProgress());
+        }
+        data.counterMoney = level.getCounter().getMoney();
+        data.stock = level.getCounter().getStock();
+        data.isLocked = new HashMap<>();
+        for(Region r : level.getRegions()){
+            data.isLocked.put(r.getId(), r.isLocked());
+        }
+        data.moneyCosts = new ArrayList<>();
+        data.plankCosts = new ArrayList<>();
+        data.moneyPaid = new ArrayList<>();
+        data.plankPaid = new ArrayList<>();
+        data.completed = new ArrayList<>();
+        for(UpgradeZone z : upgradeZones){
+            data.moneyCosts.add(z.getMoneyCost());
+            data.plankCosts.add(z.getPlankCost());
+            data.moneyPaid.add(z.getMoneyPaid());
+            data.plankPaid.add(z.getPlankPaid());
+            data.completed.add(z.isCompleted());
+        }
+        data.xBears = new ArrayList<>();
+        data.yBears = new ArrayList<>();
+        data.hps = new ArrayList<>();
+        for(Bear b : bears){
+            data.xBears.add(b.getX());
+            data.yBears.add(b.getY());
+            data.hps.add(b.getHealth().getCurrent());
+        }
+        data.xItems = new ArrayList<>();
+        data.yItems = new ArrayList<>();
+        data.itemtypes = new ArrayList<>();
+        for(ItemDrop i : drops){
+            data.xItems.add(i.getX());
+            data.yItems.add(i.getY());
+            data.itemtypes.add(i.getType());
+        }
+        return data;
+    }
+
+    public static GameWorld fromSaveData(SaveData data){
+        GameWorld gw = new GameWorld(data.seed);
+        gw.getPlayer().setX(data.x);
+        gw.getPlayer().setY(data.y);
+        gw.getPlayer().setAxeLevel(data.axeLevel);
+        gw.getPlayer().setSwordLevel(data.swordLevel);
+        gw.getPlayer().setMoney(data.playerMoney);
+        for(ItemType i : data.backpack){
+            gw.getPlayer().getBackpack().add(i);
+        }
+        for(int i =0;i<data.fencesHp.size();i++){
+            gw.getLevel().getFences().get(i).getHealth().setCurrent(data.fencesHp.get(i));
+        }
+        for(int i =0;i<data.treesHp.size();i++){
+            gw.getLevel().getTrees().get(i).getHealth().setCurrent(data.fencesHp.get(i));
+            gw.getLevel().getTrees().get(i).setRegrowTimer(data.regrowTimers.get(i));
+        }
+        for(int i=0;i<data.inputCount.size();i++){
+            gw.getLevel().getMachines().get(i).setInputCount(data.inputCount.get(i));
+            gw.getLevel().getMachines().get(i).setOutputCount(data.outputCount.get(i));
+            gw.getLevel().getMachines().get(i).setProgress(data.progress.get(i));
+        }
+        gw.getLevel().getCounter().setStock(data.stock);
+        gw.getLevel().getCounter().setMoney(data.counterMoney);
+        for(int i =0;i<data.isLocked.size();i++){
+            gw.getLevel().getRegions().get(i).setLocked(data.isLocked.get(gw.getLevel().getRegions().get(i).getId()));
+        }
+        for(int i=0;i<data.moneyCosts.size();i++){
+            gw.getLevel().getUpgradeZones().get(i).setCost(data.moneyCosts.get(i), data.plankCosts.get(i));
+            gw.getLevel().getUpgradeZones().get(i).setPaid(data.moneyPaid.get(i), data.plankPaid.get(i));
+            if(data.completed.get(i)){
+                gw.getLevel().getUpgradeZones().get(i).complete();
+            }
+        }
+        for(int i =0;i<data.xBears.size();i++){
+            gw.getBears().get(i).setX(data.xBears.get(i));
+            gw.getBears().get(i).setY(data.yBears.get(i));
+            gw.getBears().get(i).getHealth().setCurrent(data.hps.get(i));
+        }
+        for(int i =0;i<data.xItems.size();i++){
+            gw.getItemDrops().get(i).setX(data.xItems.get(i));
+            gw.getItemDrops().get(i).setY(data.yItems.get(i));
+            gw.getItemDrops().get(i).setType(data.itemtypes.get(i));
+        }
+        return gw;
     }
 }

@@ -25,6 +25,11 @@ public class Health {
     public double getCurrent() {
         return current;
     }
+
+    public void setCurrent(double c){
+        current = c;
+    }
+    
     public double getMax(){
         return max;
     }

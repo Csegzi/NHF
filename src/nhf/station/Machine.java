@@ -34,6 +34,10 @@ public class Machine extends Entity {
         return progress;
     }
 
+    public void setProgress(double prog){
+        progress = prog;
+    }
+
     public ItemType getInputType(){
         return input;
     }
@@ -50,8 +54,16 @@ public class Machine extends Entity {
         return inputCount;
     }
 
+    public void setInputCount(int count){
+        inputCount = count;
+    }
+
     public int getOutputCount(){
         return outputCount;
+    }
+
+    public void setOutputCount(int count){
+        outputCount = count;
     }
 
     public void decreaseOutputCount(){
