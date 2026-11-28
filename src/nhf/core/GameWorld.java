@@ -205,7 +205,6 @@ public class GameWorld {
                     case SWORD:{
                         player.setSwordLevel(player.getSwordLevel()+1);
                         WeaponLevel level = player.getSwordList().get(player.getSwordLevel());
-                        player.setSword(level.getWeapon());
                         z.reset(level.getPrice(), 0);
                         if(player.getSwordList().indexOf(level) == player.getSwordList().size()-1){
                             z.complete();
@@ -369,7 +368,7 @@ public class GameWorld {
             gw.getLevel().getFences().get(i).getHealth().setCurrent(data.fencesHp.get(i));
         }
         for(int i =0;i<data.treesHp.size();i++){
-            gw.getLevel().getTrees().get(i).getHealth().setCurrent(data.fencesHp.get(i));
+            gw.getLevel().getTrees().get(i).getHealth().setCurrent(data.treesHp.get(i));
             gw.getLevel().getTrees().get(i).setRegrowTimer(data.regrowTimers.get(i));
         }
         for(int i=0;i<data.inputCount.size();i++){
@@ -390,15 +389,14 @@ public class GameWorld {
             }
         }
         for(int i =0;i<data.xBears.size();i++){
-            gw.getBears().get(i).setX(data.xBears.get(i));
-            gw.getBears().get(i).setY(data.yBears.get(i));
-            gw.getBears().get(i).getHealth().setCurrent(data.hps.get(i));
+            Bear b = new Bear(data.xBears.get(i), data.yBears.get(i));
+            b.getHealth().setCurrent(data.hps.get(i));
+            gw.addEntity(b);
         }
         for(int i =0;i<data.xItems.size();i++){
-            gw.getItemDrops().get(i).setX(data.xItems.get(i));
-            gw.getItemDrops().get(i).setY(data.yItems.get(i));
-            gw.getItemDrops().get(i).setType(data.itemtypes.get(i));
+            gw.addEntity(new ItemDrop(data.xItems.get(i), data.yItems.get(i), data.itemtypes.get(i)));
         }
+        gw.flushPending();
         return gw;
     }
 }

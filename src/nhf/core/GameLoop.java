@@ -44,4 +44,8 @@ public class GameLoop {
     public boolean isRunning() {
         return timer.isRunning();
     }
+
+    public void setGameWorld(GameWorld gw){
+        world = gw;
+    }
 }

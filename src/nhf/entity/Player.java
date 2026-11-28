@@ -32,7 +32,7 @@ public class Player extends Entity {
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
         swordlist = new ArrayList<>();
-        swordLevel = 0;
+        setSwordLevel(0);
         swordlist.add(new WeaponLevel(new Weapon(5, 50, 0.5), 100));
         swordlist.add(new WeaponLevel(new Weapon(10, 50, 0.5), 200));
         swordlist.add(new WeaponLevel(new Weapon(10, 50, 0.35), 500));
@@ -40,7 +40,7 @@ public class Player extends Entity {
         swordlist.add(new WeaponLevel(new Weapon(15, 50, 0.15), 0));
         sword = swordlist.get(swordLevel).getWeapon();
         axelist = new ArrayList<>();
-        axeLevel = 1;
+        setAxeLevel(1);
         axelist.add(new WeaponLevel(null, 100));
         axelist.add(new WeaponLevel(new Weapon(0.5, 5, 0.1), 200));
         axelist.add(new WeaponLevel(new Weapon(1, 5, 0.1), 300 ));
@@ -146,11 +146,16 @@ public class Player extends Entity {
     }
 
     public void setSwordLevel(int sl){
-        swordLevel = sl;
+        swordLevel = Math.max(Math.min(sl,5),0);
+        sword = swordlist.get(sl).getWeapon();
     }
 
     public void setAxeLevel(int al){
-        axeLevel = al;
+        axeLevel = Math.max(Math.min(al,5),0);
+        if(axeLevel!=0){
+            axe = swordlist.get(al).getWeapon();
+        }
+        axe = null;
     }
 
     public int getSwordLevel(){

@@ -16,7 +16,7 @@ public class ItemDrop extends Entity {
     public static final Color WOOD_COLOR = new Color(96,59,42);
     public static final Color PLANK_COLOR = new Color(186,140,99);
 
-    private ItemType type;
+    private final ItemType type;
 
     public ItemDrop(double x, double y, ItemType i){
         super(x,y,ITEM_WIDTH,ITEM_HEIGHT);
@@ -35,10 +35,6 @@ public class ItemDrop extends Entity {
 
     public ItemType getType(){
         return type;
-    }
-
-    public void setType(ItemType i){
-        type = i;
     }
 
     @Override 

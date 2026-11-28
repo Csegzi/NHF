@@ -62,4 +62,8 @@ public class GamePanel extends JPanel {
         }
         g2.dispose();
     }
+
+    public void setGameWorld(GameWorld gw){
+        world = gw;
+    }
 }
