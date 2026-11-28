@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Random;
 
 import nhf.entity.Entity;
+import nhf.entity.Player;
 import nhf.item.ItemType;
 import nhf.station.Machine;
 import nhf.upgrade.UpgradeType;
@@ -67,8 +68,8 @@ public class Level {
             }
         }
         upgradeZones = new ArrayList<>();
-        upgradeZones.add(new UpgradeZone(new Zone(BASE_X+BASE_WIDTH-85, BASE_Y+35, 50, 50), UpgradeType.SWORD, 0, 0));
-        upgradeZones.add(new UpgradeZone(new Zone(BASE_X + BASE_WIDTH-85, BASE_Y+105,50,50), UpgradeType.AXE, 0,0));
+        upgradeZones.add(new UpgradeZone(new Zone(BASE_X+BASE_WIDTH-85, BASE_Y+35, 50, 50), UpgradeType.SWORD, Player.getSwordList().get(Player.getSwordLevel()).getPrice(), 0));
+        upgradeZones.add(new UpgradeZone(new Zone(BASE_X + BASE_WIDTH-85, BASE_Y+105,50,50), UpgradeType.AXE, Player.getAxeList().get(Player.getAxeLevel()).getPrice(),0));
         upgradeZones.add(new UpgradeZone(new Zone(regions.get(0).getWidth()-50,regions.get(0).getHeight()/2-25,50,50), UpgradeType.UNLOCK_REGION, 400, 15));
         upgradeZones.get(2).setRegionId("east");
         upgradeZones.add(new UpgradeZone(new Zone(regions.get(0).getWidth()/2-25,regions.get(0).getHeight()-50,50,50), UpgradeType.UNLOCK_REGION, 500, 20));

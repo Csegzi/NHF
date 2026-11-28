@@ -116,10 +116,10 @@ public class GameWorld {
                 }
             }
         }
+        player.setTarget(AutoTargeting.findNearest(player, bears, player.getSword().getRange()));
+        player.getSword().update(dt);
         if(player.getAxe()!=null){
             player.getAxe().update(dt);
-            player.setTarget(AutoTargeting.findNearest(player, bears, player.getSword().getRange()));
-            player.getSword().update(dt);
             if(player.getTarget() == null){
                 player.setTarget(AutoTargeting.findNearest(player,level.getTrees(),player.getAxe().getRange()));
             }
@@ -156,7 +156,7 @@ public class GameWorld {
                 }
             }
         }
-        if(level.getCounter().getSellZone().Overlaps(player) && customerQueue != null){
+        if(level.getCounter().getSellZone().Overlaps(player) && customerQueue.getDeque().peekFirst() != null){
             ItemType wanted = customerQueue.getDeque().peekFirst().getWanted();
             level.getCounter().addStock(player.getBackpack().count(wanted));
             player.getBackpack().remove(wanted,player.getBackpack().count(wanted));
@@ -185,14 +185,14 @@ public class GameWorld {
             }else{
                 z.addPayTimer(-z.getPayTimer());
             }
-            if(z.isPaid()){
+            if(z.isPaid() && !z.isCompleted()){
                 switch(z.getType()){
                     case SWORD:{
                         player.setSwordLevel(player.getSwordLevel()+1);
-                        WeaponLevel level = player.getSwordList().get(player.getAxeLevel());
+                        WeaponLevel level = player.getSwordList().get(player.getSwordLevel());
                         player.setSword(level.getWeapon());
                         z.reset(level.getPrice(), 0);
-                        if(player.getAxeList().indexOf(level) == player.getAxeList().size()-1){
+                        if(player.getSwordList().indexOf(level) == player.getSwordList().size()-1){
                             z.complete();
                         }
                         break;
