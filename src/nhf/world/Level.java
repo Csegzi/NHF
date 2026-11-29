@@ -19,7 +19,7 @@ public class Level {
     public static final double BASE_WIDTH = 600;
     public static final double BASE_HEIGHT = 450;
     private static final double GATE_Y = BASE_Y + (BASE_HEIGHT-100)/2;
-    public static List<Zone> banned;
+    public List<Zone> banned;
     private double width, height;
     private List<Fence> fences;
     private List<Wall> walls;
@@ -76,9 +76,10 @@ public class Level {
             UpgradeZone u = new UpgradeZone(t.getX()+t.getWidth(), t.getY()+t.getHeight(),UpgradeType.TOWER, 5, 2);
             u.setTowerIndex(k++);
             upgradeZones.add(u);
-            banned.add(new Zone(t.getX(), t.getY(), t.getWidth(), t.getHeight()));
+            banned.add(new Zone(t.getX(), t.getY(), t.getWidth(), t.getHeight()));            
+        }
+        for(UpgradeZone u : upgradeZones){
             banned.add(u.getZone());
-            
         }
         trees = new ArrayList<>();
         for(int i = 0; i<40;i++){

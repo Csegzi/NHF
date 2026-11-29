@@ -16,8 +16,8 @@ public class Placement {
                 return false;
         }
         for(Zone i : banned){
-            if(Entity.isOverlappedX(candidate.getX(),candidate.getWidth(),i.getX()-gap,i.getWidth()+gap)){
-                if(Entity.isOverlappedY(candidate.getY(), candidate.getHeight(), i.getY()-gap, i.getHeight()+gap)){
+            if(Entity.isOverlappedX(candidate.getX(),candidate.getWidth(),i.getX()-gap,i.getWidth()+2*gap)){
+                if(Entity.isOverlappedY(candidate.getY(), candidate.getHeight(), i.getY()-gap, i.getHeight()+2*gap)){
                     return false;
                 }
             }
