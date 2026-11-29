@@ -40,12 +40,6 @@ public class GamePanel extends JPanel {
                 g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
             }
         }
-        for(Region region : regions){
-            if(region.isLocked()){
-                g2.setColor(new Color(124,106,108));
-                g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
-            }
-        }
         for(UpgradeZone zone : world.getLevel().getUpgradeZones()){
             if(!zone.isCompleted()){
                 zone.render(g2);
@@ -60,6 +54,12 @@ public class GamePanel extends JPanel {
                 g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15, (int)(Damageable.BAR_WIDTH*d.getHealth().getRatio()), (int)Damageable.BAR_HEIGHT);
             }
             entity.render(g2);
+        }
+        for(Region region : regions){
+            if(region.isLocked()){
+                g2.setColor(new Color(124,106,108));
+                g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
+            }
         }
         g.setColor(Color.GRAY);
         g.fillRect((int)Camera.VIEW_WIDTH/2-100, (int)Camera.VIEW_HEIGHT-35, 200, 25);

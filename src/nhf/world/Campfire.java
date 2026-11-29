@@ -25,8 +25,9 @@ public class Campfire extends Entity{
         return healZone;
     }
 
-    public void setBuilt(boolean b){
-        built = b;
+    public void setBuilt(){
+        built = true;
+        healZone.setActive(true);
     }
 
     @Override

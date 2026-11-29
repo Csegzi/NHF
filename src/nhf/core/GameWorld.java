@@ -45,7 +45,7 @@ public class GameWorld {
     private long seed;
 
     public GameWorld(long seed) {
-        player = new Player(Level.BASE_X+Level.BASE_WIDTH/2-12.5,Level.BASE_X+Level.BASE_HEIGHT/2+5, 25, 50);
+        player = new Player(Level.BASE_X+Level.BASE_WIDTH/2-12.5,Level.BASE_Y+Level.BASE_HEIGHT/2+5, 25, 50);
         pending = new ArrayList<>();
         entities = new ArrayList<>();
         entities.add(player);
@@ -274,8 +274,7 @@ public class GameWorld {
                     }
                     case CAMPFIRE_BUILD:{
                         if(canRebuild(level.getCampfire())){
-                            level.getCampfire().setBuilt(true);
-                            level.getCampfire().getHealZone().setActive(true);
+                            level.getCampfire().setBuilt();
                             z.complete();
                         }
                         break;
@@ -471,7 +470,9 @@ public class GameWorld {
                 }
             }
         }
-        gw.getLevel().getCampfire().setBuilt(data.campfireBuilt);
+        if(data.campfireBuilt){
+            gw.getLevel().getCampfire().setBuilt();
+        }
         gw.flushPending();
         return gw;
     }
