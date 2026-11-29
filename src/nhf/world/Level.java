@@ -19,7 +19,7 @@ public class Level {
     public static final double BASE_WIDTH = 600;
     public static final double BASE_HEIGHT = 450;
     private static final double GATE_Y = BASE_Y + (BASE_HEIGHT-100)/2;
-    public List<Zone> banned;
+    private List<Zone> banned;
     private double width, height;
     private List<Fence> fences;
     private List<Wall> walls;
@@ -75,7 +75,7 @@ public class Level {
         upgradeZones.add(new UpgradeZone(BASE_X+25, BASE_Y+200, UpgradeType.REPAIR_FENCE, 50, 10));
         int k=0;
         for(Tower t : towers){
-            UpgradeZone u = new UpgradeZone(t.getX()+t.getWidth(), t.getY()+t.getHeight(),UpgradeType.TOWER, 5, 2);
+            UpgradeZone u = new UpgradeZone(t.getCenterX()-UpgradeZone.UPGRADEZONE_WIDTH/2, t.getCenterY()-UpgradeZone.UPGRADEZONE_HEIGTH/2,UpgradeType.TOWER, 5, 2);
             u.setTowerIndex(k++);
             upgradeZones.add(u);
             banned.add(new Zone(t.getX(), t.getY(), t.getWidth(), t.getHeight()));            
@@ -99,9 +99,11 @@ public class Level {
         HealZone furnicezone=new HealZone(furnace.getX()-15, furnace.getY()-50, furnace.getWidth()+30, furnace.getHeight()+50, 10);
         furnicezone.setActive(true);
         healZones.add(furnicezone);
-        HealZone campfirezone = new HealZone((BASE_X+BASE_WIDTH-Campfire.CAMPFIRE_WIDTH)/2-75,  (BASE_Y+BASE_HEIGHT-Campfire.CAMPFIRE_HEIGHT)/2-50, 200, 150, 20);
-        campfire = new Campfire(campfirezone.getX()+75, campfirezone.getY()+50,campfirezone);
+        HealZone campfirezone = new HealZone((BASE_X+BASE_WIDTH-Campfire.CAMPFIRE_WIDTH)/2-75, BASE_Y+175, 200, 150, 20);
+        campfire = new Campfire(campfirezone.getX()+75, campfirezone.getY(),campfirezone);
         healZones.add(campfirezone);
+        upgradeZones.add(new UpgradeZone(campfire.getX(), campfire.getY(), UpgradeType.CAMPFIRE_BUILD, 0, 1));
+        obstacles.add(campfire);
     }
 
     public double getWidth() {

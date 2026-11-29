@@ -8,8 +8,8 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 
 public class UpgradeZone{
-    private static final double UPGRADEZONE_WIDTH = 50;
-    private static final double UPGRADEZONE_HEIGTH = 50;
+    public static final double UPGRADEZONE_WIDTH = 50;
+    public static final double UPGRADEZONE_HEIGTH = 50;
     private Zone zone;
     private UpgradeType type;
     private int moneyCost;

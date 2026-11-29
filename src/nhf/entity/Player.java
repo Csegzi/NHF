@@ -48,6 +48,7 @@ public class Player extends Entity implements Damageable{
         axelist.add(new WeaponLevel(new Weapon(2, 10, 0.05), 700));
         setAxeLevel(1);
         facingRight = true;
+        hp = new Health(100, 100);
     }
 
     public double getDirX() {

@@ -13,6 +13,7 @@ public class SaveData {
     public double x,y;
     public int playerMoney, swordLevel, axeLevel;
     public List<ItemType> backpack;
+    public double playerhp;
     //fences
     public List<Double> fencesHp;
     //trees
@@ -42,5 +43,7 @@ public class SaveData {
     public List<ItemType> itemtypes;
     //towers
     public List<Boolean> towersBuilt;
+    //campfire
+    public boolean campfireBuilt;
 
 }

@@ -60,4 +60,8 @@ public class Backpack {
         return removed;
     }
 
+    public void clear(){
+        items.clear();
+    }
+
 }

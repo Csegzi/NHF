@@ -12,6 +12,7 @@ import nhf.combat.Damageable;
 import nhf.core.Camera;
 import nhf.core.GameWorld;
 import nhf.entity.Entity;
+import nhf.entity.Player;
 import nhf.upgrade.UpgradeZone;
 import nhf.world.Region;
 
@@ -39,15 +40,6 @@ public class GamePanel extends JPanel {
                 g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
             }
         }
-        for (Entity entity : entities) {
-            if(entity instanceof Damageable d && !d.getHealth().isDead() && d.getHealth().getRatio()!=1){
-                g2.setColor(Color.GRAY);
-                g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15 , (int)Damageable.BAR_WIDTH, (int)Damageable.BAR_HEIGHT);
-                g2.setColor(Color.GREEN);
-                g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15, (int)(Damageable.BAR_WIDTH*d.getHealth().getRatio()), (int)Damageable.BAR_HEIGHT);
-            }
-            entity.render(g2);
-        }
         for(Region region : regions){
             if(region.isLocked()){
                 g2.setColor(new Color(124,106,108));
@@ -60,6 +52,19 @@ public class GamePanel extends JPanel {
                 
             }
         }
+        for (Entity entity : entities) {
+            if(entity instanceof Damageable d && !d.getHealth().isDead() && d.getHealth().getRatio()!=1 && !(entity instanceof Player)){
+                g2.setColor(Color.GRAY);
+                g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15 , (int)Damageable.BAR_WIDTH, (int)Damageable.BAR_HEIGHT);
+                g2.setColor(Color.GREEN);
+                g2.fillRect((int)(entity.getX()+(entity.getWidth()-Damageable.BAR_WIDTH)/2),(int)entity.getY()-15, (int)(Damageable.BAR_WIDTH*d.getHealth().getRatio()), (int)Damageable.BAR_HEIGHT);
+            }
+            entity.render(g2);
+        }
+        g.setColor(Color.GRAY);
+        g.fillRect((int)Camera.VIEW_WIDTH/2-100, (int)Camera.VIEW_HEIGHT-35, 200, 25);
+        g.setColor(Color.RED);
+        g.fillRect((int)Camera.VIEW_WIDTH/2-100,(int)Camera.VIEW_HEIGHT-35 ,(int)(200*world.getPlayer().getHealth().getRatio()), 25);
         g2.dispose();
     }
 

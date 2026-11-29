@@ -45,7 +45,7 @@ public class GameWorld {
     private long seed;
 
     public GameWorld(long seed) {
-        player = new Player(Level.BASE_WIDTH/2-12.5,Level.BASE_HEIGHT/2-25, 25, 50);
+        player = new Player(Level.BASE_X+Level.BASE_WIDTH/2-12.5,Level.BASE_X+Level.BASE_HEIGHT/2+5, 25, 50);
         pending = new ArrayList<>();
         entities = new ArrayList<>();
         entities.add(player);
@@ -176,6 +176,10 @@ public class GameWorld {
             }
         }
 
+        if(player.getHealth().isDead()){
+            respawnPlayer();
+        }
+
         Bear newbear = spawner.update(dt, bears.size(), player);
         if(newbear!=null){
             addEntity(newbear);
@@ -269,9 +273,11 @@ public class GameWorld {
                         break;
                     }
                     case CAMPFIRE_BUILD:{
-                        level.getCampfire().setBuilt(true);
-                        level.getCampfire().getHealZone().setActive(true);
-                        z.complete();
+                        if(canRebuild(level.getCampfire())){
+                            level.getCampfire().setBuilt(true);
+                            level.getCampfire().getHealZone().setActive(true);
+                            z.complete();
+                        }
                         break;
                     }
                 }
@@ -296,6 +302,16 @@ public class GameWorld {
     private void killBear(Bear b){
         b.setRemoved(true);
         addEntity(new ItemDrop(b.getCenterX()-ItemDrop.ITEM_WIDTH/2, b.getCenterY()-ItemDrop.ITEM_HEIGHT/2, ItemType.RAW_MEAT ));
+    }
+
+    private void respawnPlayer(){
+        for(ItemType i : player.getBackpack().getItems()){
+            addEntity(new ItemDrop(player.getCenterX(), player.getCenterY(), i));
+        }
+        player.getBackpack().clear();
+        player.setX(Level.BASE_X+Level.BASE_WIDTH/2-12.5);
+        player.setY(Level.BASE_Y+Level.BASE_HEIGHT/2+5);
+        player.getHealth().setCurrent(player.getHealth().getMax());
     }
 
     private void buyUpgrade(UpgradeZone z){
@@ -344,6 +360,7 @@ public class GameWorld {
         for(ItemType i : player.getBackpack().getItems()){
             data.backpack.add(i);
         }
+        data.playerhp=player.getHealth().getCurrent();
         data.fencesHp = new ArrayList<>();
         for(Fence f : level.getFences()){
             data.fencesHp.add(f.getHealth().getCurrent());
@@ -400,6 +417,7 @@ public class GameWorld {
         for(Tower t : level.getTowers()){
             data.towersBuilt.add(t.isSolid());
         }
+        data.campfireBuilt = level.getCampfire().isSolid();
         return data;
     }
 
@@ -413,6 +431,7 @@ public class GameWorld {
         for(ItemType i : data.backpack){
             gw.getPlayer().getBackpack().add(i);
         }
+        gw.getPlayer().getHealth().setCurrent(data.playerhp);
         for(int i =0;i<data.fencesHp.size();i++){
             gw.getLevel().getFences().get(i).getHealth().setCurrent(data.fencesHp.get(i));
         }
@@ -452,6 +471,7 @@ public class GameWorld {
                 }
             }
         }
+        gw.getLevel().getCampfire().setBuilt(data.campfireBuilt);
         gw.flushPending();
         return gw;
     }
