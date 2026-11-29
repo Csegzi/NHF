@@ -9,10 +9,19 @@ public class QuestManager {
     private int currentIdx;
 
     public QuestManager(){
+        currentIdx=0;
         quests = new ArrayList<>();
         quests.add(new Quest(QuestType.KILL_BEARS,90,8));
         quests.add(new Quest(QuestType.SELL_MEAT, 90, 7));
         quests.add(new Quest(QuestType.CHOP_TREES, 90, 3));
+        getCurrent().start();
+    }
+
+    public void next(){
+        currentIdx++;
+        if(currentIdx<quests.size()){
+            getCurrent().start();
+        }
     }
 
     public Quest getCurrent(){
@@ -27,7 +36,10 @@ public class QuestManager {
     }
 
     public boolean update(double dt){
-        if(getCurrent().isCompleted()){
+        getCurrent().update(dt);
+        if(getCurrent().isFailed()){
+            next();
+        }else if(getCurrent().isCompleted()){
             currentIdx++;
             return true;
         }

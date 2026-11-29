@@ -7,7 +7,7 @@ public class Quest {
     private final int target;
     private int current;
     private State state;
-    private enum State{
+    public enum State{
         WAITING,ACTIVE,COMPLETED,FAILED;
     }
 

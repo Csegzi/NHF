@@ -307,6 +307,7 @@ public class GameWorld {
         }
         if(questManager.update(dt)){
             player.addLevel();
+            questManager.next();
         }
 
         flushPending();

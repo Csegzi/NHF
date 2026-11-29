@@ -91,6 +91,10 @@ public class Counter extends Entity {
         return soldThisFrame;
     }
 
+    public void clearSoldThisFrame(){
+        soldThisFrame = 0;
+    }
+
     public void update(double dt){
     }
 

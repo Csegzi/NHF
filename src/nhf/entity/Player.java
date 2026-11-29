@@ -135,9 +135,9 @@ public class Player extends Entity implements Damageable{
 
     public void addLevel(){
         level++;
-        hp.setMax(hp.getMax()*1.33);
+        hp.addMax((level-1)*20);
         hp.heal(hp.getMax());
-        backpack.setCapacity((int)Math.round(backpack.getCapacity()*1.5));
+        backpack.setCapacity(backpack.getCapacity()+5);
     }
 
     public void setDirection(double dX, double dY) {

@@ -33,7 +33,7 @@ public class Health {
     public double getMax(){
         return max;
     }
-    public void setMax(double addition){
+    public void addMax(double addition){
         max += addition;
     }
 }

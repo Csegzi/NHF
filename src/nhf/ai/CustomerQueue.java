@@ -45,6 +45,7 @@ public class CustomerQueue {
     }
 
     public Customer update(double dt){
+        counter.clearSoldThisFrame();
         if(spawnInterval <= spawnTimer && deque.size()!=maxLength){
             Customer cust = new Customer(DOOR_X,QUEUE_Y,ItemType.COOKED_MEAT,random.nextInt(1,4));
             deque.addLast(cust);
