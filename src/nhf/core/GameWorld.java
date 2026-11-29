@@ -254,6 +254,7 @@ public class GameWorld {
                             }
                         }
                         z.reset(z.getMoneyCost(), z.getPlankCost());
+                        break;
                     }
                     case TOWER:{
                         Tower t = level.getTowers().get(z.getTowerIndex());
@@ -261,6 +262,7 @@ public class GameWorld {
                             t.build();
                             z.complete();
                         }
+                        break;
                     }
                 }
             }
@@ -380,6 +382,7 @@ public class GameWorld {
             data.yItems.add(i.getY());
             data.itemtypes.add(i.getType());
         }
+        data.towersBuilt = new ArrayList<>();
         for(Tower t : level.getTowers()){
             data.towersBuilt.add(t.isSolid());
         }

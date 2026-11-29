@@ -79,8 +79,12 @@ public class Level {
         upgradeZones.add(new UpgradeZone(regions.get(1).getX()+regions.get(1).getWidth()/2-25,regions.get(1).getY()+regions.get(1).getHeight()-50, UpgradeType.UNLOCK_REGION, 600, 30));
         upgradeZones.get(2).setRegionId("southeast");
         upgradeZones.add(new UpgradeZone(BASE_X+25, BASE_Y+200, UpgradeType.REPAIR_FENCE, 50, 10));
+        int i=0;
         for(Tower t : towers){
-            upgradeZones.add(new UpgradeZone(t.getX()+t.getWidth(), t.getY()+t.getHeight(),UpgradeType.TOWER, 5, 2));
+            UpgradeZone u = new UpgradeZone(t.getX()+t.getWidth(), t.getY()+t.getHeight(),UpgradeType.TOWER, 5, 2);
+            u.setTowerIndex(i++);
+            upgradeZones.add(u);
+            
         }
     }
 

@@ -9,10 +9,10 @@ import nhf.entity.Entity;
 
 public class Projectile extends Entity{
     public static final double PROJ_WIDTH = 8;
-    public static final double PROJ_HEIGHT = 2;
+    public static final double PROJ_HEIGHT = 8;
     private Bear target;
     private double damage;
-    private double v;
+    private double v = 400;
 
     public Projectile(double x, double y, double dmg, Bear t){
         super(x,y,PROJ_WIDTH,PROJ_HEIGHT);
@@ -28,14 +28,15 @@ public class Projectile extends Entity{
     public void update(double dt){
         if(target.isRemoved() || target.getHealth().isDead()){
             this.setRemoved(true);
+            return;
         }
-        double distance = Entity.distanceBetween(this, target);
+        double distance = Math.sqrt(Math.pow(this.getCenterX(),2)+Math.pow(target.getCenterX(), 2));
         if(distance<=v*dt){
             target.getHealth().damage(damage);
             this.setRemoved(true);
         }else{
-            double dirX = xDistanceBetween(this, target)/distance;
-            double dirY = yDistanceBetween(this, target)/distance;
+            double dirX = (target.getCenterX()-this.getCenterX())/distance;
+            double dirY = (target.getCenterX()-this.getCenterX())/distance;
             y = y+dirY*dt*v;
             x = x+dirX*dt*v;
         }

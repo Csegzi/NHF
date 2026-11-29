@@ -2,7 +2,6 @@ package nhf.world;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Point;
 
 import nhf.entity.Entity;
 import nhf.entity.Bear;
