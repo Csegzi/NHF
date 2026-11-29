@@ -23,6 +23,10 @@ public class Backpack {
         return capacity;
     }
 
+    public void setCapacity(int cap){
+        capacity = cap;
+    }
+
     public List<ItemType> getItems(){
         return Collections.unmodifiableList(items);
     }

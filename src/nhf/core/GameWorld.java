@@ -9,6 +9,8 @@ import java.util.Random;
 import nhf.entity.Player;
 import nhf.item.ItemDrop;
 import nhf.item.ItemType;
+import nhf.quest.QuestManager;
+import nhf.quest.QuestType;
 import nhf.save.SaveData;
 import nhf.station.Machine;
 import nhf.upgrade.UpgradeType;
@@ -43,6 +45,7 @@ public class GameWorld {
     private CustomerQueue customerQueue;
     private List<UpgradeZone> upgradeZones;
     private long seed;
+    private QuestManager questManager;
 
     public GameWorld(long seed) {
         player = new Player(Level.BASE_X+Level.BASE_WIDTH/2-12.5,Level.BASE_Y+Level.BASE_HEIGHT/2+5, 25, 50);
@@ -62,7 +65,7 @@ public class GameWorld {
         upgradeZones = level.getUpgradeZones();
         upgradeZones.add(new UpgradeZone(Level.BASE_X+Level.BASE_WIDTH-85, Level.BASE_Y+35, UpgradeType.SWORD, player.getSwordList().get(player.getSwordLevel()).getPrice(), 0));
         upgradeZones.add(new UpgradeZone(Level.BASE_X + Level.BASE_WIDTH-85, Level.BASE_Y+105, UpgradeType.AXE, player.getAxeList().get(player.getAxeLevel()).getPrice(),0));
-
+        questManager = new QuestManager();
     }
 
     public void addEntity(Entity e){
@@ -109,6 +112,10 @@ public class GameWorld {
         return drops;
     }
 
+    public QuestManager getQuestManager(){
+        return questManager;
+    }
+
     public void update(double dt) {
         double diagonal = Math.sqrt(Math.pow(level.getWidth(),2)+Math.pow(level.getHeight(), 2));
         for (Entity entity : entities) {
@@ -153,6 +160,7 @@ public class GameWorld {
                     player.getAxe().attack(t);
                     if(t.getHealth().isDead()){
                         addEntity(new ItemDrop(player.getCenterX(), player.getY()+10, ItemType.WOOD));
+                        questManager.onEvent(QuestType.CHOP_TREES);
                     }
                 }
             }
@@ -173,6 +181,7 @@ public class GameWorld {
         for(Bear b : bears){
             if(b.getHealth().isDead() && !b.isRemoved()){
                 killBear(b);
+                questManager.onEvent(QuestType.KILL_BEARS);
             }
         }
 
@@ -207,6 +216,9 @@ public class GameWorld {
         Customer newCustomer = customerQueue.update(dt);
         if(newCustomer!=null){
             addEntity(newCustomer);
+        }
+        for(int i =0;i<customerQueue.getCounter().getSoldThisFrame();i++){
+            questManager.onEvent(QuestType.SELL_MEAT);
         }
 
         for(UpgradeZone z : upgradeZones){
@@ -292,6 +304,9 @@ public class GameWorld {
         }
         for(HealZone z : level.getHealZones()){
             z.heal(dt, player);
+        }
+        if(questManager.update(dt)){
+            player.addLevel();
         }
 
         flushPending();

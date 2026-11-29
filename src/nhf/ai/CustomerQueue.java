@@ -40,6 +40,10 @@ public class CustomerQueue {
         return deque;
     }
 
+    public Counter getCounter(){
+        return counter;
+    }
+
     public Customer update(double dt){
         if(spawnInterval <= spawnTimer && deque.size()!=maxLength){
             Customer cust = new Customer(DOOR_X,QUEUE_Y,ItemType.COOKED_MEAT,random.nextInt(1,4));
@@ -59,6 +63,7 @@ public class CustomerQueue {
         if(deque.peekFirst().hasArrived() && counter.getStock()!=0){
             if(buyTime <= buyTimer){
                 counter.takeStock(1);
+                counter.addSoldThisFrame();
                 deque.peekFirst().setRemaining(deque.peekFirst().getRemaining()-1);
                 buyTimer -= buyTime;
             }

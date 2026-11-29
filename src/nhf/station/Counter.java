@@ -12,6 +12,7 @@ public class Counter extends Entity {
     private Zone sellZone;
     private Zone moneyZone;
     private Color color;
+    private int soldThisFrame;
     
     public Counter(double x, double y, double width, double height, int maxStock, Zone sz, Zone mz,Color color){
         super(x,y,width,height);
@@ -80,6 +81,14 @@ public class Counter extends Entity {
         int take = money;
         money = 0;
         return take;
+    }
+
+    public void addSoldThisFrame(){
+        soldThisFrame++;
+    }
+
+    public int getSoldThisFrame(){
+        return soldThisFrame;
     }
 
     public void update(double dt){

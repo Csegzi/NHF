@@ -14,9 +14,7 @@ import nhf.item.ItemDrop;
 import nhf.item.ItemType;
 
 public class Player extends Entity implements Damageable{
-    // sebesseg
     private double v = 200;
-    // irany
     private boolean facingRight;
     private double dirX = 0;
     private double dirY = 0;
@@ -30,6 +28,7 @@ public class Player extends Entity implements Damageable{
     private Backpack backpack = new Backpack();
     private int money;
     private Health hp;
+    private int level;
 
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
@@ -49,6 +48,7 @@ public class Player extends Entity implements Damageable{
         setAxeLevel(1);
         facingRight = true;
         hp = new Health(100, 100);
+        level = 1;
     }
 
     public double getDirX() {
@@ -127,6 +127,17 @@ public class Player extends Entity implements Damageable{
     @Override 
     public boolean isSolid(){
         return false;
+    }
+
+    public int getLevel(){
+        return level;
+    }
+
+    public void addLevel(){
+        level++;
+        hp.setMax(hp.getMax()*1.33);
+        hp.heal(hp.getMax());
+        backpack.setCapacity((int)Math.round(backpack.getCapacity()*1.5));
     }
 
     public void setDirection(double dX, double dY) {

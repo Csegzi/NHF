@@ -13,6 +13,7 @@ import nhf.core.Camera;
 import nhf.core.GameWorld;
 import nhf.entity.Entity;
 import nhf.entity.Player;
+import nhf.quest.Quest;
 import nhf.upgrade.UpgradeZone;
 import nhf.world.Region;
 
@@ -62,9 +63,35 @@ public class GamePanel extends JPanel {
             }
         }
         g.setColor(Color.GRAY);
-        g.fillRect((int)Camera.VIEW_WIDTH/2-100, (int)Camera.VIEW_HEIGHT-35, 200, 25);
+        g.fillRect((int)HUD.HEALTH_BAR_X, (int)HUD.HEALTH_BAR_Y, (int)HUD.HEALTH_BAR_WIDTH, (int)HUD.HEALTH_BAR_HEIGHT);
         g.setColor(Color.RED);
-        g.fillRect((int)Camera.VIEW_WIDTH/2-100,(int)Camera.VIEW_HEIGHT-35 ,(int)(200*world.getPlayer().getHealth().getRatio()), 25);
+        g.fillRect((int)HUD.HEALTH_BAR_X,(int)HUD.HEALTH_BAR_Y ,(int)(HUD.HEALTH_BAR_WIDTH*world.getPlayer().getHealth().getRatio()), (int)HUD.HEALTH_BAR_HEIGHT);
+
+        g.setColor(new Color(255,239,222));
+        g.fillRect((int)HUD.CHALLANGE_X, (int)HUD.CHALLANGE_Y, (int)HUD.CHALLANGE_WIDTH, (int)HUD.CHALLANGE_HEIGHT);
+        g.setColor(Color.BLACK);
+        String description = new String();
+        Quest current = world.getQuestManager().getCurrent();
+        if(current == null){
+            description = "Minden elérhető küldetést teljesítettél!";
+        }else{
+            switch(current.getType()){
+                case KILL_BEARS:{
+                    description = "Megölt medvék: "+current.getCurrent()+"/"+current.getTarget();
+                    break;
+                }
+                case CHOP_TREES:{
+                    description = "Kivágott fák: "+current.getCurrent()+"/"+current.getTarget();
+                    break;
+                }
+                case SELL_MEAT:{
+                    description = "Eladott húsok: "+current.getCurrent()+"/"+current.getTarget();
+                    break;
+                }
+            }
+            g.drawString(String.format("%02d:%02d", (int)Math.ceil(current.getTimeLeft()/60), (int)Math.ceil(current.getTimeLeft()%60)),(int) HUD.CHALLANGE_X-10,(int) HUD.CHALLANGE_Y+g.getFontMetrics().getAscent());
+        }
+        g.drawString(description, (int)HUD.CHALLANGE_X-10, (int)(HUD.CHALLANGE_Y-47.5));
         g2.dispose();
     }
 
