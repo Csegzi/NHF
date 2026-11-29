@@ -29,6 +29,7 @@ public class Level {
     private Random random;
     private List<Entity> obstacles;
     private List<UpgradeZone> upgradeZones;
+    private List<Tower> towers;
 
     public Level(long seed) {
         width = 2400;
@@ -50,12 +51,15 @@ public class Level {
         machines.add(new Machine(BASE_X+25+150+50,BASE_Y+BASE_HEIGHT-75-25, 150, 75,ItemType.GROUND_MEAT,ItemType.COOKED_MEAT,10,10,new Zone(BASE_X+25+150+50,BASE_Y+BASE_HEIGHT-75-30-25,60,30), new Zone(BASE_X+25+150+50+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),Color.DARK_GRAY));
         machines.add(new Machine(BASE_X+25+300+100,BASE_Y+BASE_HEIGHT-75-25,150,75,ItemType.WOOD, ItemType.PLANK,10,10,new Zone(BASE_X+25+300+100,BASE_Y+BASE_HEIGHT-75-30-25,60,30),new Zone(BASE_X+25+300+100+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),new Color(231,207,180)));
         counter = new Counter(BASE_X+BASE_WIDTH-25-275,BASE_Y,75,150,100,new Zone(BASE_X+BASE_WIDTH-25-200,BASE_Y,30,60),new Zone(BASE_X+BASE_WIDTH-25-200,BASE_Y+90,30,60),Color.CYAN);
+        towers = new ArrayList<>();
+        towers.add(new Tower(BASE_X+(BASE_WIDTH)/2-37.5, BASE_Y+BASE_HEIGHT+100, 75, 75));
         random = new Random(seed);
         obstacles = new ArrayList<>();
         obstacles.addAll(fences);
         obstacles.addAll(walls);
         obstacles.addAll(machines);
         obstacles.add(counter);
+        obstacles.addAll(towers);
         trees = new ArrayList<>();
         for(int i = 0; i<40;i++){
             Tree newtree = new Tree(0,0);
@@ -68,13 +72,16 @@ public class Level {
             }
         }
         upgradeZones = new ArrayList<>();
-        upgradeZones.add(new UpgradeZone(new Zone(regions.get(0).getWidth()-50,regions.get(0).getHeight()/2-25,50,50), UpgradeType.UNLOCK_REGION, 400, 15));
+        upgradeZones.add(new UpgradeZone(regions.get(0).getX()+regions.get(0).getWidth()-50,regions.get(0).getY()+regions.get(0).getHeight()/2-25, UpgradeType.UNLOCK_REGION, 400, 15));
         upgradeZones.get(0).setRegionId("east");
-        upgradeZones.add(new UpgradeZone(new Zone(regions.get(0).getWidth()/2-25,regions.get(0).getHeight()-50,50,50), UpgradeType.UNLOCK_REGION, 500, 20));
+        upgradeZones.add(new UpgradeZone(regions.get(0).getX()+regions.get(0).getWidth()/2-25,regions.get(0).getY()+regions.get(0).getHeight()-50, UpgradeType.UNLOCK_REGION, 500, 20));
         upgradeZones.get(1).setRegionId("south");
-        upgradeZones.add(new UpgradeZone(new Zone(regions.get(0).getWidth()+regions.get(1).getWidth()/2-25,regions.get(1).getHeight()-50, 50, 50), UpgradeType.UNLOCK_REGION, 600, 30));
+        upgradeZones.add(new UpgradeZone(regions.get(1).getX()+regions.get(1).getWidth()/2-25,regions.get(1).getY()+regions.get(1).getHeight()-50, UpgradeType.UNLOCK_REGION, 600, 30));
         upgradeZones.get(2).setRegionId("southeast");
-        upgradeZones.add(new UpgradeZone(new Zone(BASE_X+25, BASE_Y+200, 50, 50),UpgradeType.REPAIR_FENCE, 50, 10));
+        upgradeZones.add(new UpgradeZone(BASE_X+25, BASE_Y+200, UpgradeType.REPAIR_FENCE, 50, 10));
+        for(Tower t : towers){
+            upgradeZones.add(new UpgradeZone(t.getX()+t.getWidth(), t.getY()+t.getHeight(),UpgradeType.TOWER, 5, 2));
+        }
     }
 
     public double getWidth() {
@@ -111,6 +118,10 @@ public class Level {
 
     public Counter getCounter(){
         return counter;
+    }
+
+    public List<Tower> getTowers(){
+        return towers;
     }
 
     public List<UpgradeZone> getUpgradeZones(){

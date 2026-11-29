@@ -1,5 +1,5 @@
 package nhf.upgrade;
 
 public enum UpgradeType {
-    SWORD,AXE,UNLOCK_REGION,REPAIR_FENCE
+    SWORD,AXE,UNLOCK_REGION,REPAIR_FENCE,TOWER
 }

@@ -40,5 +40,7 @@ public class SaveData {
     public List<Double> xItems;
     public List<Double> yItems;
     public List<ItemType> itemtypes;
+    //towers
+    public List<Boolean> towersBuilt;
 
 }

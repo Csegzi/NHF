@@ -8,6 +8,8 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 
 public class UpgradeZone{
+    private static final double UPGRADEZONE_WIDTH = 50;
+    private static final double UPGRADEZONE_HEIGTH = 50;
     private Zone zone;
     private UpgradeType type;
     private int moneyCost;
@@ -17,10 +19,11 @@ public class UpgradeZone{
     private boolean completed = false;
     private double payInterval;
     private double payTimer;
+    private int towerIndex;
     private String regionID;
 
-    public UpgradeZone(Zone zone,UpgradeType type, int moneyCost, int plankCost){
-        this.zone = zone;
+    public UpgradeZone(double x, double y,UpgradeType type, int moneyCost, int plankCost){
+        zone = new Zone(x, y, UPGRADEZONE_WIDTH, UPGRADEZONE_HEIGTH);
         this.type = type;
         this.moneyCost = moneyCost;
         this.plankCost = plankCost;
@@ -100,6 +103,14 @@ public class UpgradeZone{
 
     public double getPayInterval(){
         return payInterval;
+    }
+
+    public void setTowerIndex(int i){
+        towerIndex = i;
+    }
+
+    public int getTowerIndex(){
+        return towerIndex;
     }
 
     public void setRegionId(String s){

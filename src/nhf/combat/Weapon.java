@@ -36,12 +36,19 @@ public class Weapon {
         return cooldownLeft<=0;
     }
 
-    public boolean attack(Damageable target){
-        if(!canAttack()){
-            return false;
+    public boolean tryFire(){
+        if(canAttack()){
+            cooldownLeft = cooldown;
+            return true;
         }
-        target.getHealth().damage(damage);
-        cooldownLeft = cooldown;
-        return true;
+        return false;
+    }
+
+    public boolean attack(Damageable target){
+        if(tryFire()){
+            target.getHealth().damage(damage);
+            return true;
+        }
+        return false;
     }
 }

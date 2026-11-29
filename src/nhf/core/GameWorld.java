@@ -18,6 +18,7 @@ import nhf.world.Fence;
 import nhf.world.Level;
 import nhf.world.Region;
 import nhf.world.Spawner;
+import nhf.world.Tower;
 import nhf.world.Tree;
 import nhf.world.Zone;
 import nhf.ai.CustomerQueue;
@@ -26,6 +27,7 @@ import nhf.combat.WeaponLevel;
 import nhf.entity.Bear;
 import nhf.entity.Customer;
 import nhf.entity.Entity;
+import nhf.combat.Projectile;
 
 public class GameWorld {
     private Player player;
@@ -57,8 +59,8 @@ public class GameWorld {
         drops = new ArrayList<>();
         customerQueue = new CustomerQueue(level.getCounter());
         upgradeZones = level.getUpgradeZones();
-        upgradeZones.add(new UpgradeZone(new Zone(Level.BASE_X+Level.BASE_WIDTH-85, Level.BASE_Y+35, 50, 50), UpgradeType.SWORD, player.getSwordList().get(player.getSwordLevel()).getPrice(), 0));
-        upgradeZones.add(new UpgradeZone(new Zone(Level.BASE_X + Level.BASE_WIDTH-85, Level.BASE_Y+105,50,50), UpgradeType.AXE, player.getAxeList().get(player.getAxeLevel()).getPrice(),0));
+        upgradeZones.add(new UpgradeZone(Level.BASE_X+Level.BASE_WIDTH-85, Level.BASE_Y+35, UpgradeType.SWORD, player.getSwordList().get(player.getSwordLevel()).getPrice(), 0));
+        upgradeZones.add(new UpgradeZone(Level.BASE_X + Level.BASE_WIDTH-85, Level.BASE_Y+105, UpgradeType.AXE, player.getAxeList().get(player.getAxeLevel()).getPrice(),0));
 
     }
 
@@ -142,10 +144,6 @@ public class GameWorld {
         if(player.getTarget() != null){
             if(player.getTarget() instanceof Bear b){
                 player.getSword().attack(b);
-                if(b.getHealth().isDead()){
-                    player.getTarget().setRemoved(true);
-                    addEntity(new ItemDrop(player.getTarget().getCenterX()-ItemDrop.ITEM_WIDTH/2, player.getTarget().getCenterY()-ItemDrop.ITEM_HEIGHT/2, ItemType.RAW_MEAT ));
-                }
             }else if(player.getTarget() instanceof Tree t){
                 if(player.getAxe() != null){
                     player.getAxe().attack(t);
@@ -155,6 +153,25 @@ public class GameWorld {
                 }
             }
         }
+        for(Tower t : level.getTowers()){
+            if(!t.isSolid()){
+                continue;
+            }else{
+                Bear b = AutoTargeting.findNearest(t, bears, t.getWeapon().getRange());
+                if(b != null){
+                    Projectile p = t.shoot(b);
+                    if(p!=null){
+                        addEntity(p);
+                    }
+                }
+            }
+        }
+        for(Bear b : bears){
+            if(b.getHealth().isDead() && !b.isRemoved()){
+                killBear(b);
+            }
+        }
+
         Bear newbear = spawner.update(dt, bears.size(), player);
         if(newbear!=null){
             addEntity(newbear);
@@ -238,6 +255,13 @@ public class GameWorld {
                         }
                         z.reset(z.getMoneyCost(), z.getPlankCost());
                     }
+                    case TOWER:{
+                        Tower t = level.getTowers().get(z.getTowerIndex());
+                        if(canRebuild(t)){
+                            t.build();
+                            z.complete();
+                        }
+                    }
                 }
             }
         } 
@@ -251,6 +275,11 @@ public class GameWorld {
         }
         flushPending();
         camera.update(dt, player.getCenterX(), player.getCenterY());
+    }
+
+    private void killBear(Bear b){
+        b.setRemoved(true);
+        addEntity(new ItemDrop(b.getCenterX()-ItemDrop.ITEM_WIDTH/2, b.getCenterY()-ItemDrop.ITEM_HEIGHT/2, ItemType.RAW_MEAT ));
     }
 
     private void buyUpgrade(UpgradeZone z){
@@ -275,13 +304,13 @@ public class GameWorld {
         return false;
     }
 
-    private boolean canRebuild(Fence f){
+    private boolean canRebuild(Entity e){
         for(Bear b : bears){
-            if(Entity.isOverlapped(b,f)){
+            if(Entity.isOverlapped(b,e)){
                 return false;
             }
         }
-        if(Entity.isOverlapped(player, f)){
+        if(Entity.isOverlapped(player, e)){
             return false;
         }
         return true;
@@ -351,6 +380,9 @@ public class GameWorld {
             data.yItems.add(i.getY());
             data.itemtypes.add(i.getType());
         }
+        for(Tower t : level.getTowers()){
+            data.towersBuilt.add(t.isSolid());
+        }
         return data;
     }
 
@@ -396,7 +428,15 @@ public class GameWorld {
         for(int i =0;i<data.xItems.size();i++){
             gw.addEntity(new ItemDrop(data.xItems.get(i), data.yItems.get(i), data.itemtypes.get(i)));
         }
+        if(data.towersBuilt!=null){
+            for(int i =0;i<data.towersBuilt.size();i++){
+                if(data.towersBuilt.get(i)){
+                    gw.getLevel().getTowers().get(i).build();
+                }
+            }
+        }
         gw.flushPending();
         return gw;
     }
 }
+
