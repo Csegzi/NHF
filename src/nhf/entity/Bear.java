@@ -11,6 +11,7 @@ import nhf.world.Fence;
 public class Bear extends Entity implements Damageable {
     public static final double BEAR_WIDTH = 40;
     public static final double BEAR_HEIGHT = 80;
+    public static final double AGRO_DISTANCE = 200;
 
     private boolean xblock = false;
     private boolean yblock = false;
@@ -21,7 +22,7 @@ public class Bear extends Entity implements Damageable {
     private double dirX;
     private double dirY;
     private Weapon claws;
-    private Fence target;
+    private Entity target;
 
     public Bear(double x, double y){
         super(x,y,BEAR_WIDTH,BEAR_HEIGHT);
@@ -37,11 +38,11 @@ public class Bear extends Entity implements Damageable {
         return claws;
     }
 
-    public Fence getTarget(){
+    public Entity getTarget(){
         return target;
     }
 
-    public void setTarget(Fence f){
+    public <T extends Entity&Damageable> void setTarget(T f){
         target = f;
     }
 
@@ -93,7 +94,7 @@ public class Bear extends Entity implements Damageable {
             double dx= target.getCenterX()-this.getCenterX();
             double dy= target.getCenterY()-this.getCenterY();
             if(Entity.distanceBetween(this, target)<=claws.getRange()){
-                claws.attack(target);
+                claws.attack((Damageable)target);
             }else{
                 setDirection(dx, dy);
                 if(xblock){

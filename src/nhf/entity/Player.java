@@ -6,13 +6,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import nhf.combat.Damageable;
+import nhf.combat.Health;
 import nhf.combat.Weapon;
 import nhf.combat.WeaponLevel;
 import nhf.inventory.Backpack;
 import nhf.item.ItemDrop;
 import nhf.item.ItemType;
 
-public class Player extends Entity {
+public class Player extends Entity implements Damageable{
     // sebesseg
     private double v = 200;
     // irany
@@ -28,6 +29,7 @@ public class Player extends Entity {
     private int axeLevel;
     private Backpack backpack = new Backpack();
     private int money;
+    private Health hp;
 
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
@@ -171,6 +173,10 @@ public class Player extends Entity {
 
     public List<WeaponLevel> getAxeList(){
         return axelist;
+    }
+
+    public Health getHealth(){
+        return hp;
     }
 
     @Override

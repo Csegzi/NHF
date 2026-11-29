@@ -15,6 +15,7 @@ import nhf.upgrade.UpgradeType;
 import nhf.upgrade.UpgradeZone;
 import nhf.world.CollisionSystem;
 import nhf.world.Fence;
+import nhf.world.HealZone;
 import nhf.world.Level;
 import nhf.world.Region;
 import nhf.world.Spawner;
@@ -113,6 +114,9 @@ public class GameWorld {
         for (Entity entity : entities) {
             if(entity instanceof Bear b){
                 b.setTarget(AutoTargeting.findNearest(b,level.getFences(),diagonal));
+                if(Entity.distanceBetween(player, b)<=Bear.AGRO_DISTANCE && !player.getHealth().isDead()){
+                    b.setTarget(player);
+                }
             }
             double lastX = entity.getX();
             double lastY = entity.getY();
@@ -264,6 +268,12 @@ public class GameWorld {
                         }
                         break;
                     }
+                    case CAMPFIRE_BUILD:{
+                        level.getCampfire().setBuilt(true);
+                        level.getCampfire().getHealZone().setActive(true);
+                        z.complete();
+                        break;
+                    }
                 }
             }
         } 
@@ -275,6 +285,10 @@ public class GameWorld {
                 }
             }
         }
+        for(HealZone z : level.getHealZones()){
+            z.heal(dt, player);
+        }
+
         flushPending();
         camera.update(dt, player.getCenterX(), player.getCenterY());
     }

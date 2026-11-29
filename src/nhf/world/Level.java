@@ -31,6 +31,8 @@ public class Level {
     private List<Entity> obstacles;
     private List<UpgradeZone> upgradeZones;
     private List<Tower> towers;
+    private List<HealZone> healZones;
+    private Campfire campfire;
 
     public Level(long seed) {
         width = 2400;
@@ -86,12 +88,20 @@ public class Level {
             Tree newtree = new Tree(0,0);
             for(int j = 0;j<20;j++){
                 if(Placement.tryPlace(regions, newtree, obstacles, 100, random,banned)){
-                     trees.add(newtree);
-                     obstacles.add(newtree);
-                     break;
+                    trees.add(newtree);
+                    obstacles.add(newtree);
+                    break;
                 }
             }
         }
+        Machine furnace = machines.get(1);
+        healZones = new ArrayList<>();
+        HealZone furnicezone=new HealZone(furnace.getX()-15, furnace.getY()-50, furnace.getWidth()+30, furnace.getHeight()+50, 10);
+        furnicezone.setActive(true);
+        healZones.add(furnicezone);
+        HealZone campfirezone = new HealZone((BASE_X+BASE_WIDTH-Campfire.CAMPFIRE_WIDTH)/2-75,  (BASE_Y+BASE_HEIGHT-Campfire.CAMPFIRE_HEIGHT)/2-50, 200, 150, 20);
+        campfire = new Campfire(campfirezone.getX()+75, campfirezone.getY()+50,campfirezone);
+        healZones.add(campfirezone);
     }
 
     public double getWidth() {
@@ -136,6 +146,14 @@ public class Level {
 
     public List<UpgradeZone> getUpgradeZones(){
         return upgradeZones;
+    }
+
+    public Campfire getCampfire(){
+        return campfire;
+    }
+
+    public List<HealZone> getHealZones(){
+        return healZones;
     }
 
     private void addVerticalFence(double x, double y1, double y2){
