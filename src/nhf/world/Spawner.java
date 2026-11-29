@@ -36,8 +36,10 @@ public class Spawner {
             return null;
         }
         Bear currentbear = new Bear(0,0);
+        List<Zone> base = new ArrayList<>();
+        base.add(new Zone(Level.BASE_X,Level.BASE_Y,Level.BASE_WIDTH,Level.BASE_HEIGHT));
         for(int i = 0; i<maxTries;i++){
-            if(!Placement.tryPlace(openregions, currentbear, level.getObstacles(), 0, random)){
+            if(!Placement.tryPlace(openregions, currentbear, level.getObstacles(), 0, random,base)){
                 continue;
             }
             if(Entity.distanceBetween(e,currentbear)<minDistance){

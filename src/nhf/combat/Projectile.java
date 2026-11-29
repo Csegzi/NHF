@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 
 import nhf.entity.Bear;
-import nhf.world.Tower;
 import nhf.entity.Entity;
 
 public class Projectile extends Entity{
@@ -30,13 +29,13 @@ public class Projectile extends Entity{
             this.setRemoved(true);
             return;
         }
-        double distance = Math.sqrt(Math.pow(this.getCenterX(),2)+Math.pow(target.getCenterX(), 2));
+        double distance = Math.sqrt(Math.pow(target.getCenterX()-this.getCenterX(),2)+Math.pow(target.getCenterY()-this.getCenterY(), 2));
         if(distance<=v*dt){
             target.getHealth().damage(damage);
             this.setRemoved(true);
         }else{
             double dirX = (target.getCenterX()-this.getCenterX())/distance;
-            double dirY = (target.getCenterX()-this.getCenterX())/distance;
+            double dirY = (target.getCenterY()-this.getCenterY())/distance;
             y = y+dirY*dt*v;
             x = x+dirX*dt*v;
         }

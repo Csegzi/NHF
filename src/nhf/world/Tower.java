@@ -47,6 +47,10 @@ public class Tower extends Entity{
 
     public void render(Graphics2D g){
         g.setColor(Color.ORANGE);
-        g.fillRect((int)x, (int)y, (int)width, (int)height);
+        if(isSolid()){
+            g.fillRect((int)x, (int)y, (int)width, (int)height);
+        }else{
+            g.drawRect((int)x, (int)y, (int)width, (int)height);
+        }
     }
 }
