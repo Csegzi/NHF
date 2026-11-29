@@ -75,20 +75,7 @@ public class GamePanel extends JPanel {
         if(current == null){
             description = "Minden elérhető küldetést teljesítettél!";
         }else{
-            switch(current.getType()){
-                case KILL_BEARS:{
-                    description = "Megölt medvék: "+current.getCurrent()+"/"+current.getTarget();
-                    break;
-                }
-                case CHOP_TREES:{
-                    description = "Kivágott fák: "+current.getCurrent()+"/"+current.getTarget();
-                    break;
-                }
-                case SELL_MEAT:{
-                    description = "Eladott húsok: "+current.getCurrent()+"/"+current.getTarget();
-                    break;
-                }
-            }
+            description = current.getType().getDescription()+":"+current.getCurrent()+"/"+current.getTarget();
             g.drawString(String.format("%02d:%02d", (int)Math.ceil(current.getTimeLeft())/60, (int)Math.ceil(current.getTimeLeft())%60),(int) HUD.CHALLANGE_X-10,(int) HUD.CHALLANGE_Y+g.getFontMetrics().getAscent());
         }
         g.drawString(description, (int)HUD.CHALLANGE_X+10, (int)(HUD.CHALLANGE_Y+47.5));

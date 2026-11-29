@@ -12,15 +12,19 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 
 import nhf.core.GameLoop;
 import nhf.core.GameWorld;
 import nhf.input.InputHandler;
+import nhf.quest.Quest;
 import nhf.save.SaveData;
 import nhf.save.SaveManager;
 
@@ -69,7 +73,7 @@ public class GameFrame extends JFrame {
         pauseItem = new JMenuItem("Szünet");
         pauseItem.addActionListener(e->togglePause());
         JMenuItem challanges = new JMenuItem("Küldetések");
-        challanges.setEnabled(false);
+        challanges.addActionListener(e->showQuests());
         JMenuItem exit = new JMenuItem("Kilépés");
         exit.addActionListener(e->exitGame());
 
@@ -212,6 +216,29 @@ public class GameFrame extends JFrame {
             }
             default:{}    
         }
+    }
+
+    private void showQuests(){
+        List<Quest> list = world.getQuestManager().getQuests();
+        Object[][] data = new Object[list.size()][4];
+        for(int i = 0;i<list.size();i++){
+            Quest q = list.get(i);
+            data[i][0]=q.getType().getDescription();
+            data[i][1]=q.getCurrent()+"/"+q.getTarget();
+            data[i][2]=(int)q.getTime()+" mp";
+            data[i][3]=q.getState().getLabel();
+        }
+        String columns[] = {"Küldetés","Haladás","Idő","Állapot"};
+        JTable table = new JTable(data,columns);
+        table.setEnabled(false);
+        JScrollPane scrollpane = new JScrollPane(table);
+        JDialog window = new JDialog(this, "Küldetések",true);
+        window.add(scrollpane);
+        window.pack();
+        window.setLocationRelativeTo(this);
+        suspend();
+        window.setVisible(true);
+        resume();
     }
 
 }

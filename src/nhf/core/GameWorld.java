@@ -9,6 +9,7 @@ import java.util.Random;
 import nhf.entity.Player;
 import nhf.item.ItemDrop;
 import nhf.item.ItemType;
+import nhf.quest.Quest;
 import nhf.quest.QuestManager;
 import nhf.quest.QuestType;
 import nhf.save.SaveData;
@@ -376,6 +377,7 @@ public class GameWorld {
             data.backpack.add(i);
         }
         data.playerhp=player.getHealth().getCurrent();
+        data.level = player.getLevel();
         data.fencesHp = new ArrayList<>();
         for(Fence f : level.getFences()){
             data.fencesHp.add(f.getHealth().getCurrent());
@@ -433,6 +435,15 @@ public class GameWorld {
             data.towersBuilt.add(t.isSolid());
         }
         data.campfireBuilt = level.getCampfire().isSolid();
+        data.currentIdX = questManager.getCurrentIdx();
+        data.currents = new ArrayList<>();
+        data.timeLefts = new ArrayList<>();
+        data.states = new ArrayList<>();
+        for(Quest q : questManager.getQuests()){
+            data.currents.add(q.getCurrent());
+            data.timeLefts.add(q.getTimeLeft());
+            data.states.add(q.getState());
+        }
         return data;
     }
 
@@ -447,6 +458,9 @@ public class GameWorld {
             gw.getPlayer().getBackpack().add(i);
         }
         gw.getPlayer().getHealth().setCurrent(data.playerhp);
+        for(int i =1;i<data.level;i++){
+            gw.player.addLevel();
+        }
         for(int i =0;i<data.fencesHp.size();i++){
             gw.getLevel().getFences().get(i).getHealth().setCurrent(data.fencesHp.get(i));
         }
@@ -489,6 +503,12 @@ public class GameWorld {
         if(data.campfireBuilt){
             gw.getLevel().getCampfire().setBuilt();
         }
+        for(int i =0;i<data.states.size();i++){
+            gw.getQuestManager().getQuests().get(i).setCurrent(data.currents.get(i));
+            gw.getQuestManager().getQuests().get(i).setTimeLeft(data.timeLefts.get(i));
+            gw.getQuestManager().getQuests().get(i).setState(data.states.get(i));
+        }
+
         gw.flushPending();
         return gw;
     }

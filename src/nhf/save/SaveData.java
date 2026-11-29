@@ -5,6 +5,7 @@ import java.util.Map;
 
 import nhf.combat.Health;
 import nhf.item.ItemType;
+import nhf.quest.Quest;
 
 public class SaveData {
     //map
@@ -14,6 +15,7 @@ public class SaveData {
     public int playerMoney, swordLevel, axeLevel;
     public List<ItemType> backpack;
     public double playerhp;
+    public int level;
     //fences
     public List<Double> fencesHp;
     //trees
@@ -45,5 +47,9 @@ public class SaveData {
     public List<Boolean> towersBuilt;
     //campfire
     public boolean campfireBuilt;
-
+    //quests
+    public int currentIdX;
+    public List<Integer> currents;
+    public List<Double> timeLefts;
+    public List<Quest.State> states;
 }

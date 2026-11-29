@@ -24,6 +24,10 @@ public class QuestManager {
         }
     }
 
+    public int getCurrentIdx(){
+        return currentIdx;
+    }
+
     public Quest getCurrent(){
         if(quests.get(currentIdx)!=null){
             return quests.get(currentIdx);
