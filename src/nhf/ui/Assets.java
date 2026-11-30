@@ -1,6 +1,7 @@
 package nhf.ui;
 
 import java.awt.image.BufferedImage;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
@@ -11,8 +12,9 @@ import javax.imageio.ImageIO;
 
 public class Assets {
     private static final File DIR = new File("assets");
-    public static BufferedImage PLAYER, PLAYER_WALK_0, PLAYER_WALK_1, PLAYER_WALK_2, PLAYER_WALK_3, PLAYER_ATTACK, BEAR, BEAR_LEFT, TREE, STUMP, CAMPFIRE, DOG, CUSTOMER, VENDOR, FENCE_H, FENCE_V, FENCE_RUIN_H,FENCE_RUIN_V, WALL, FURNACE, SAWMILL, GROUNDER, TOWER, COUNTER, RAW_MEAT, GROUND_MEAT, COOKED_MEAT, MONEY, WOOD, PLANK = null;
-    public static List<BufferedImage> movement = new ArrayList<>();
+    public static BufferedImage BEAR, BEAR_LEFT, TREE, STUMP, CAMPFIRE, DOG, CUSTOMER, VENDOR, FENCE_H, FENCE_V, FENCE_RUIN_H,FENCE_RUIN_V, WALL, FURNACE, SAWMILL, GROUNDER, TOWER, COUNTER, RAW_MEAT, GROUND_MEAT, COOKED_MEAT, MONEY, WOOD, PLANK = null;
+    public static BufferedImage [][] PLAYER = new BufferedImage[5][6];
+    public static String[] name = {"idle","walk0","walk1","walk2","walk3","attack"};
     private Assets(){}
 
     public static BufferedImage read(String name){
@@ -28,12 +30,11 @@ public class Assets {
     }
 
     public static void load(){
-        PLAYER = read("player_a0_idle.png");
-        movement.add(PLAYER_WALK_0 = read("player_a0_walk0.png"));
-        movement.add(PLAYER_WALK_1 = read("player_a0_walk1.png"));
-        movement.add(PLAYER_WALK_2 = read("player_a0_walk2.png"));
-        movement.add(PLAYER_WALK_3 = read("player_a0_walk3.png"));
-        PLAYER_ATTACK = read("player_a0_attack.png");
+        for(int i=0;i<5;i++){
+            for(int j =0;j<6;j++){
+                PLAYER[i][j] = read("player_a"+i+"_"+name[j]+".png");
+            }
+        }
         BEAR = read("bear.png");
         BEAR_LEFT = read("bear_left.png");
         TREE = read("tree.png");

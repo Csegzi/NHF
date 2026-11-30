@@ -67,6 +67,7 @@ public class GameWorld {
         drops = new ArrayList<>();
         customerQueue = new CustomerQueue(level.getCounter());
         upgradeZones = level.getUpgradeZones();
+        upgradeZones.add(new UpgradeZone(level.getVendor().getX()+level.getVendor().getWidth()+10, 0, UpgradeType.BUY_ARMOR, player.getArmorList().get(player.getArmorLevel()).getPrice(), 0));
         upgradeZones.add(new UpgradeZone(Level.BASE_X+Level.BASE_WIDTH-85, Level.BASE_Y+35, UpgradeType.SWORD, player.getSwordList().get(player.getSwordLevel()).getPrice(), 0));
         upgradeZones.add(new UpgradeZone(Level.BASE_X + Level.BASE_WIDTH-85, Level.BASE_Y+105, UpgradeType.AXE, player.getAxeList().get(player.getAxeLevel()).getPrice(),0));
         questManager = new QuestManager();

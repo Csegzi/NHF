@@ -77,7 +77,6 @@ public class Level {
         upgradeZones.get(2).setRegionId("southeast");
         upgradeZones.add(new UpgradeZone(BASE_X+25, BASE_Y+200, UpgradeType.REPAIR_FENCE, 50, 10));
         upgradeZones.add(new UpgradeZone(vendor.getX()-60, 0, UpgradeType.BUY_DOG, 5, 0));
-        upgradeZones.add(new UpgradeZone(vendor.getX()+vendor.getWidth()+10, 0, UpgradeType.BUY_ARMOR, 10, 0));
         int k=0;
         for(Tower t : towers){
             UpgradeZone u = new UpgradeZone(t.getCenterX()-UpgradeZone.UPGRADEZONE_WIDTH/2, t.getCenterY()-UpgradeZone.UPGRADEZONE_HEIGTH/2,UpgradeType.TOWER, 5, 2);

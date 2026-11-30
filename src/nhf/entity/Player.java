@@ -60,10 +60,10 @@ public class Player extends Entity implements Damageable{
         level = 1;
         armorLevel = 0;
         armorlist = new ArrayList<>();
-        armorlist.add(new ArmorLevel(0, 150));
-        armorlist.add(new ArmorLevel(20, 250));
-        armorlist.add(new ArmorLevel(40, 350));
-        armorlist.add(new ArmorLevel(60, 500));
+        armorlist.add(new ArmorLevel(0, 5));
+        armorlist.add(new ArmorLevel(20, 5));
+        armorlist.add(new ArmorLevel(40, 5));
+        armorlist.add(new ArmorLevel(60, 5));
         armorlist.add(new ArmorLevel(80, 0));
         dog = null;
     }
@@ -191,6 +191,7 @@ public class Player extends Entity implements Damageable{
     public void setArmorLevel(int armlevel){
         armorLevel = Math.max(Math.min(armlevel,4),0);
         getHealth().setProtection(armorlist.get(armorLevel).getProtection());
+
     }
 
     public int getSwordLevel(){
@@ -253,28 +254,17 @@ public class Player extends Entity implements Damageable{
             drawX = x+width;
             drawWidth = -width;
         }
-        if(attackTimer>0){
-            if(Assets.PLAYER_ATTACK == null){
-                    g.setColor(Color.BLUE);
-                    g.fillRect((int) x, (int) y, (int) width, (int) height);
-                }else{
-                    g.drawImage(Assets.PLAYER_ATTACK, (int)drawX, (int)y,(int)drawWidth,(int)height,null);
-            }
-        }
-        if(animTimer>0){
-            if(Assets.movement == null){
-                g.setColor(Color.BLUE);
-                g.fillRect((int) x, (int) y, (int) width, (int) height);
-            }else{
-                int idx = (int)(animTimer/frameTime)%4;
-                g.drawImage(Assets.movement.get(idx), (int)drawX, (int)y,(int)drawWidth,(int)height,null);
-            }
+        if(Assets.PLAYER == null){
+            g.setColor(Color.BLUE);
+            g.fillRect((int) x, (int) y, (int) width, (int) height);
         }else{
-            if(Assets.PLAYER == null){
-                g.setColor(Color.BLUE);
-                g.fillRect((int) x, (int) y, (int) width, (int) height);
+            if(attackTimer>0){
+                g.drawImage(Assets.PLAYER[armorLevel][0], (int)drawX, (int)y,(int)drawWidth,(int)height,null);
+            }else if(animTimer>0){
+                int idx = (int)(animTimer/frameTime)%4;
+                g.drawImage(Assets.PLAYER[armorLevel][idx], (int)drawX, (int)y,(int)drawWidth,(int)height,null);
             }else{
-                g.drawImage(Assets.PLAYER, (int)drawX, (int)y,(int)drawWidth,(int)height,null);
+                g.drawImage(Assets.PLAYER[armorLevel][5], (int)drawX, (int)y,(int)drawWidth,(int)height,null);
             }
         }
         int offset = 0;
