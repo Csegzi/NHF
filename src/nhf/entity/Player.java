@@ -262,7 +262,7 @@ public class Player extends Entity implements Damageable{
                 g.drawImage(Assets.PLAYER[armorLevel][5], (int)drawX, (int)y,(int)drawWidth,(int)height,null);
             }else if(animTimer>0){
                 int idx = (int)(animTimer/frameTime)%4;
-                g.drawImage(Assets.PLAYER[armorLevel][idx], (int)drawX, (int)y,(int)drawWidth,(int)height,null);
+                g.drawImage(Assets.PLAYER[armorLevel][1+idx], (int)drawX, (int)y,(int)drawWidth,(int)height,null);
             }else{
                 g.drawImage(Assets.PLAYER[armorLevel][0], (int)drawX, (int)y,(int)drawWidth,(int)height,null);
             }
