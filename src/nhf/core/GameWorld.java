@@ -308,7 +308,6 @@ public class GameWorld {
         }
         if(questManager.update(dt)){
             player.addLevel();
-            questManager.next();
         }
 
         flushPending();
@@ -457,10 +456,10 @@ public class GameWorld {
         for(ItemType i : data.backpack){
             gw.getPlayer().getBackpack().add(i);
         }
-        gw.getPlayer().getHealth().setCurrent(data.playerhp);
         for(int i =1;i<data.level;i++){
             gw.player.addLevel();
         }
+        gw.getPlayer().getHealth().setCurrent(data.playerhp);
         for(int i =0;i<data.fencesHp.size();i++){
             gw.getLevel().getFences().get(i).getHealth().setCurrent(data.fencesHp.get(i));
         }
@@ -503,6 +502,8 @@ public class GameWorld {
         if(data.campfireBuilt){
             gw.getLevel().getCampfire().setBuilt();
         }
+
+        gw.getQuestManager().setCurrentIdx(data.currentIdX);
         for(int i =0;i<data.states.size();i++){
             gw.getQuestManager().getQuests().get(i).setCurrent(data.currents.get(i));
             gw.getQuestManager().getQuests().get(i).setTimeLeft(data.timeLefts.get(i));

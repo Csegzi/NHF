@@ -28,24 +28,32 @@ public class QuestManager {
         return currentIdx;
     }
 
+    public void setCurrentIdx(int i){
+        currentIdx = i;
+    }
+
     public Quest getCurrent(){
-        if(quests.get(currentIdx)!=null){
-            return quests.get(currentIdx);
+        if(currentIdx>=quests.size()){
+            return null;
         }
-        return null;
+        return quests.get(currentIdx);
     }
 
     public void onEvent(QuestType t){
-        quests.get(currentIdx).onEvent(t);
+        if(getCurrent()!=null){
+            getCurrent().onEvent(t);
+        }
     }
 
     public boolean update(double dt){
-        getCurrent().update(dt);
-        if(getCurrent().isFailed()){
-            next();
-        }else if(getCurrent().isCompleted()){
-            currentIdx++;
-            return true;
+        if(getCurrent()!=null){
+            getCurrent().update(dt);
+            if(getCurrent().isFailed()){
+                next();
+            }else if(getCurrent().isCompleted()){
+                currentIdx++;
+                return true;
+            }
         }
         return false;
     }

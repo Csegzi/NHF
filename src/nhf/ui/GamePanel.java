@@ -75,8 +75,8 @@ public class GamePanel extends JPanel {
         if(current == null){
             description = "Minden elérhető küldetést teljesítettél!";
         }else{
-            description = current.getType().getDescription()+":"+current.getCurrent()+"/"+current.getTarget();
-            g.drawString(String.format("%02d:%02d", (int)Math.ceil(current.getTimeLeft())/60, (int)Math.ceil(current.getTimeLeft())%60),(int) HUD.CHALLANGE_X-10,(int) HUD.CHALLANGE_Y+g.getFontMetrics().getAscent());
+            description = current.getType().getDescription()+": "+current.getCurrent()+"/"+current.getTarget();
+            g.drawString(String.format("%02d:%02d", (int)Math.ceil(current.getTimeLeft())/60, (int)Math.ceil(current.getTimeLeft())%60),(int) HUD.CHALLANGE_X+10,(int) HUD.CHALLANGE_Y+g.getFontMetrics().getAscent());
         }
         g.drawString(description, (int)HUD.CHALLANGE_X+10, (int)(HUD.CHALLANGE_Y+47.5));
         g2.dispose();
