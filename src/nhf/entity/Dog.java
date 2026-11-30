@@ -5,24 +5,16 @@ import java.awt.Graphics2D;
 
 import nhf.combat.Weapon;
 
-public class Dog extends Entity {
+public class Dog extends Creature {
     public static final double DOG_WDITH = 30;
     public static final double DOG_HEIGHT = 18; 
     private Weapon bite;
-    private double v;
     private Bear target;
-    private double dirX;
-    private double dirY;
-    private boolean xblock = false;
-    private boolean yblock = false;
-    private double dodgeX=0;
-    private double dodgeY=0;
     private Player player;
 
     public Dog(double x, double y,Player p){
-        super(x,y,DOG_WDITH, DOG_HEIGHT);  
+        super(x,y,DOG_WDITH, DOG_HEIGHT,180);  
         bite = new Weapon(10, 20, 0.5);
-        v=180;
         target = null;
         player = p;
     }
@@ -37,23 +29,6 @@ public class Dog extends Entity {
 
     public Player getPlayer(){
         return player;
-    }
-
-    public void setDirection(double dX, double dY) {
-        double ilength = Math.sqrt(dX * dX + dY * dY);
-        if (ilength != 0) {
-            // normalizacio, iranyvektor hosssza 1
-            dirX = dX / ilength;
-            dirY = dY / ilength;
-        } else {
-            dirX = 0;
-            dirY = 0;
-        }
-    }
-
-    @Override 
-    public boolean isMovable(){
-        return true;
     }
 
     @Override 

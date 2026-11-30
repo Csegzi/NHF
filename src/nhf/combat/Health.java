@@ -13,7 +13,7 @@ public class Health {
     }
 
     public void damage(double dmg){
-        current = Math.max(current - (dmg*(100/(100-protection))),0);
+        current = Math.max(current - (dmg*((double)(100-protection)/100.0)),0);
     }
     public void heal(double heal){
         current = Math.min(current+heal,max);

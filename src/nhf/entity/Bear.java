@@ -8,24 +8,17 @@ import nhf.combat.Health;
 import nhf.combat.Weapon;
 import nhf.world.Fence;
 
-public class Bear extends Entity implements Damageable {
+public class Bear extends Creature implements Damageable {
     public static final double BEAR_WIDTH = 40;
     public static final double BEAR_HEIGHT = 80;
     public static final double AGRO_DISTANCE = 200;
 
-    private boolean xblock = false;
-    private boolean yblock = false;
-    private double dodgeX=0;
-    private double dodgeY=0;
-    private double v = 70;
     private Health hp;
-    private double dirX;
-    private double dirY;
     private Weapon claws;
     private Entity target;
 
     public Bear(double x, double y){
-        super(x,y,BEAR_WIDTH,BEAR_HEIGHT);
+        super(x,y,BEAR_WIDTH,BEAR_HEIGHT,80);
         hp = new Health(50,50);
         claws = new Weapon(5, 5, 1);
     }
@@ -60,11 +53,6 @@ public class Bear extends Entity implements Damageable {
 
     public void setBlockedY(boolean y){
         yblock = y;
-    }
-
-    @Override
-    public boolean isMovable(){
-        return true;
     }
 
     @Override 

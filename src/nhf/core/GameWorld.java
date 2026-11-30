@@ -30,6 +30,7 @@ import nhf.combat.ArmorLevel;
 import nhf.combat.AutoTargeting;
 import nhf.combat.WeaponLevel;
 import nhf.entity.Bear;
+import nhf.entity.Creature;
 import nhf.entity.Customer;
 import nhf.entity.Dog;
 import nhf.entity.Entity;
@@ -121,6 +122,9 @@ public class GameWorld {
     }
 
     public void update(double dt) {
+        if(player.getDog() != null){
+            player.getDog().setTarget(AutoTargeting.findNearest(player, bears, 300));
+        }
         double diagonal = Math.sqrt(Math.pow(level.getWidth(),2)+Math.pow(level.getHeight(), 2));
         for (Entity entity : entities) {
             if(entity instanceof Bear b){
@@ -135,7 +139,7 @@ public class GameWorld {
             if (entity.isMovable()) {
                 cs.resolve(entity, lastX, lastY, level.getObstacles());
             }
-            if(entity instanceof Bear b){
+            if(entity instanceof Creature b){
                 if(b.getDirX()!=0 && b.getX()==lastX){
                     b.setBlockedX(true);
                 }else{
@@ -170,10 +174,6 @@ public class GameWorld {
             }
         }
 
-        if(player.getDog() != null){
-            player.getDog().setTarget(AutoTargeting.findNearest(player, bears, 300));
-            player.getDog().update(dt);
-        }
 
         for(Tower t : level.getTowers()){
             if(!t.isSolid()){
@@ -311,9 +311,10 @@ public class GameWorld {
                         break;
                     }
                     case BUY_DOG:{
-                        player.setDog(new Dog(player.getX()-Dog.DOG_WDITH, player.getHeight(), player));
+                        player.setDog(new Dog(player.getX(), player.getY(), player));
                         z.complete();
                         addEntity(player.getDog());
+                        break;
                     }
                 }
             }
