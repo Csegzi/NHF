@@ -545,6 +545,7 @@ public class GameWorld {
 
         if(data.dogX != null){
             gw.getPlayer().setDog(new Dog(data.dogX, data.dogY, gw.getPlayer()));
+            gw.addEntity(gw.getPlayer().getDog());
         }
 
         gw.flushPending();

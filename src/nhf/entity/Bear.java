@@ -44,18 +44,6 @@ public class Bear extends Creature implements Damageable {
         return false;
     }
 
-    public void setDirection(double dX, double dY) {
-        double ilength = Math.sqrt(dX * dX + dY * dY);
-        if (ilength != 0) {
-            // normalizacio, iranyvektor hosssza 1
-            dirX = dX / ilength;
-            dirY = dY / ilength;
-        } else {
-            dirX = 0;
-            dirY = 0;
-        }
-    }
-
     @Override
     public void update(double dt){
         claws.update(dt);
