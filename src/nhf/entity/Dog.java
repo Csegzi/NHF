@@ -55,33 +55,7 @@ public class Dog extends Creature {
                 dy= player.getCenterY()-this.getCenterY();
             }
         }
-        setDirection(dx, dy);
-        if(xblock){
-            if(dodgeY==0){
-                if(dy>=0){
-                    dodgeY=1;
-                }else{
-                    dodgeY=-1;
-                }
-            }
-            setDirection(Math.signum(dx), dodgeY);
-        }else{
-            dodgeY=0;
-        }
-        if(yblock){
-            if(dodgeX==0){
-                if(dx>=0){
-                    dodgeX=1;
-                }else{
-                    dodgeX=-1;
-                }
-            }      
-        setDirection(dodgeX,Math.signum(dy));
-        }else{
-            dodgeX=0;
-        }
-        x=x+v*dt*dirX;
-        y=y+v*dt*dirY;
+        moveTowards(dx, dy, dt);
     }
 
     public void render(Graphics2D g){

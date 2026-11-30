@@ -395,6 +395,7 @@ public class GameWorld {
         data.playerMoney = player.getMoney();
         data.swordLevel = player.getSwordLevel();
         data.axeLevel = player.getAxeLevel();
+        data.armorLevel = player.getArmorLevel();
         data.backpack = new ArrayList<>();
         for(ItemType i : player.getBackpack().getItems()){
             data.backpack.add(i);
@@ -467,6 +468,13 @@ public class GameWorld {
             data.timeLefts.add(q.getTimeLeft());
             data.states.add(q.getState());
         }
+        if(player.getDog()!=null){
+            data.dogX=player.getDog().getX();
+            data.dogY=player.getDog().getY();
+        }else{
+            data.dogX = null;
+            data.dogY = null;
+        }
         return data;
     }
 
@@ -476,6 +484,7 @@ public class GameWorld {
         gw.getPlayer().setY(data.y);
         gw.getPlayer().setAxeLevel(data.axeLevel);
         gw.getPlayer().setSwordLevel(data.swordLevel);
+        gw.getPlayer().setArmorLevel(data.armorLevel);
         gw.getPlayer().setMoney(data.playerMoney);
         for(ItemType i : data.backpack){
             gw.getPlayer().getBackpack().add(i);
@@ -532,6 +541,10 @@ public class GameWorld {
             gw.getQuestManager().getQuests().get(i).setCurrent(data.currents.get(i));
             gw.getQuestManager().getQuests().get(i).setTimeLeft(data.timeLefts.get(i));
             gw.getQuestManager().getQuests().get(i).setState(data.states.get(i));
+        }
+
+        if(data.dogX != null){
+            gw.getPlayer().setDog(new Dog(data.dogX, data.dogY, gw.getPlayer()));
         }
 
         gw.flushPending();

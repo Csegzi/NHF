@@ -12,7 +12,7 @@ public class SaveData {
     public long seed;
     //player
     public double x,y;
-    public int playerMoney, swordLevel, axeLevel;
+    public int playerMoney, swordLevel, axeLevel, armorLevel;
     public List<ItemType> backpack;
     public double playerhp;
     public int level;
@@ -52,4 +52,7 @@ public class SaveData {
     public List<Integer> currents;
     public List<Double> timeLefts;
     public List<Quest.State> states;
+    //kutya
+    public Double dogX;
+    public Double dogY;
 }
