@@ -37,8 +37,12 @@ public class GamePanel extends JPanel {
         List<Region> regions = world.getLevel().getRegions();
         for(Region region : regions){
             if(!region.isLocked()){
-                g2.setColor(new Color(173, 216, 230));
-                g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
+                if(Assets.OPEN == null){
+                    g2.setColor(new Color(173, 216, 230));
+                    g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
+                }else{
+                    g2.drawImage(Assets.OPEN, (int)region.getX(), (int)region.getY(),(int)region.getWidth(),(int)region.getHeight(),null);
+                }
             }
         }
         for(UpgradeZone zone : world.getLevel().getUpgradeZones()){
@@ -58,8 +62,12 @@ public class GamePanel extends JPanel {
         }
         for(Region region : regions){
             if(region.isLocked()){
-                g2.setColor(new Color(124,106,108));
-                g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
+                if(Assets.LOCKED == null){
+                    g2.setColor(new Color(124,106,108));
+                    g2.fillRect((int) region.getX(), (int) region.getY(), (int) region.getWidth(), (int) region.getHeight());
+                }else{
+                    g2.drawImage(Assets.LOCKED, (int)region.getX(), (int)region.getY(),(int)region.getWidth(),(int)region.getHeight(),null);
+                }
             }
         }
         g.setColor(Color.GRAY);

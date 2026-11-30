@@ -12,7 +12,7 @@ import javax.imageio.ImageIO;
 
 public class Assets {
     private static final File DIR = new File("assets");
-    public static BufferedImage BEAR, BEAR_LEFT, TREE, STUMP, CAMPFIRE, DOG, CUSTOMER, VENDOR, FENCE_H, FENCE_V, FENCE_RUIN_H,FENCE_RUIN_V, WALL, FURNACE, SAWMILL, GROUNDER, TOWER, COUNTER, RAW_MEAT, GROUND_MEAT, COOKED_MEAT, MONEY, WOOD, PLANK = null;
+    public static BufferedImage BEAR, BEAR_LEFT, TREE, STUMP, CAMPFIRE, DOG, CUSTOMER, VENDOR, FENCE_H, FENCE_V, FENCE_RUIN_H,FENCE_RUIN_V, WALL, FURNACE, SAWMILL, GROUNDER, TOWER, COUNTER, RAW_MEAT, GROUND_MEAT, COOKED_MEAT, MONEY, WOOD, PLANK, OPEN,LOCKED = null;
     public static BufferedImage [][] PLAYER = new BufferedImage[5][6];
     public static String[] name = {"idle","walk0","walk1","walk2","walk3","attack"};
     private Assets(){}
@@ -59,5 +59,7 @@ public class Assets {
         MONEY = read("money.png");
         WOOD =read("wood.png");
         PLANK = read("plank.png");
+        OPEN = read("snow.png");
+        LOCKED = read("snow_locked.png");
     }
 }

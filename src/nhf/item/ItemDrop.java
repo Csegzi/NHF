@@ -8,8 +8,8 @@ import nhf.entity.Entity;
 import nhf.ui.Assets;
 
 public class ItemDrop extends Entity {
-    public static final double ITEM_WIDTH = 35;
-    public static final double ITEM_HEIGHT = 35;
+    public static final double ITEM_WIDTH = 20;
+    public static final double ITEM_HEIGHT = 20;
 
     public static final Color RAW_MEAT_COLOR = new Color(255,111,111);
     public static final Color GROUND_MEAT_COLOR = new Color(255,1,90);
