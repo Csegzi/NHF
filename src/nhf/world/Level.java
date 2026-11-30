@@ -69,7 +69,7 @@ public class Level {
         obstacles.add(counter);
         obstacles.addAll(towers);
         upgradeZones = new ArrayList<>();
-        upgradeZones.add(new UpgradeZone(regions.get(0).getX()+regions.get(0).getWidth()-50,regions.get(0).getY()+regions.get(0).getHeight()/2-25, UpgradeType.UNLOCK_REGION, 400, 15));
+        upgradeZones.add(new UpgradeZone(regions.get(0).getX()+regions.get(0).getWidth()-50,regions.get(0).getY()+regions.get(0).getHeight()/2-25, UpgradeType.UNLOCK_REGION, 10, 0));
         upgradeZones.get(0).setRegionId("east");
         upgradeZones.add(new UpgradeZone(regions.get(0).getX()+regions.get(0).getWidth()/2-25,regions.get(0).getY()+regions.get(0).getHeight()-50, UpgradeType.UNLOCK_REGION, 500, 20));
         upgradeZones.get(1).setRegionId("south");
