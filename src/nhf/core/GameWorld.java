@@ -26,10 +26,12 @@ import nhf.world.Tower;
 import nhf.world.Tree;
 import nhf.world.Zone;
 import nhf.ai.CustomerQueue;
+import nhf.combat.ArmorLevel;
 import nhf.combat.AutoTargeting;
 import nhf.combat.WeaponLevel;
 import nhf.entity.Bear;
 import nhf.entity.Customer;
+import nhf.entity.Dog;
 import nhf.entity.Entity;
 import nhf.combat.Projectile;
 
@@ -67,6 +69,7 @@ public class GameWorld {
         upgradeZones.add(new UpgradeZone(Level.BASE_X+Level.BASE_WIDTH-85, Level.BASE_Y+35, UpgradeType.SWORD, player.getSwordList().get(player.getSwordLevel()).getPrice(), 0));
         upgradeZones.add(new UpgradeZone(Level.BASE_X + Level.BASE_WIDTH-85, Level.BASE_Y+105, UpgradeType.AXE, player.getAxeList().get(player.getAxeLevel()).getPrice(),0));
         questManager = new QuestManager();
+        entities.add(level.getVendor());
     }
 
     public void addEntity(Entity e){
@@ -166,6 +169,12 @@ public class GameWorld {
                 }
             }
         }
+
+        if(player.getDog() != null){
+            player.getDog().setTarget(AutoTargeting.findNearest(player, bears, 300));
+            player.getDog().update(dt);
+        }
+
         for(Tower t : level.getTowers()){
             if(!t.isSolid()){
                 continue;
@@ -223,7 +232,7 @@ public class GameWorld {
         }
 
         for(UpgradeZone z : upgradeZones){
-            if(z.getZone().Overlaps(player) && !z.isCompleted()){
+            if(z.getZone().Overlaps(player) && !z.isCompleted() && z.getRequiredLevel()<=player.getLevel()){
                 z.addPayTimer(dt);
                 if(z.getPayTimer() >= z.getPayInterval()){
                     z.addPayTimer(-z.getPayInterval());
@@ -244,7 +253,7 @@ public class GameWorld {
                         player.setSwordLevel(player.getSwordLevel()+1);
                         WeaponLevel level = player.getSwordList().get(player.getSwordLevel());
                         z.reset(level.getPrice(), 0);
-                        if(player.getSwordList().indexOf(level) == player.getSwordList().size()-1){
+                        if(player.getSwordLevel() == player.getSwordList().size()-1){
                             z.complete();
                         }
                         break;
@@ -254,7 +263,7 @@ public class GameWorld {
                         WeaponLevel level = player.getAxeList().get(player.getAxeLevel());
                         player.setAxe(level.getWeapon());
                         z.reset(level.getPrice(), 0);
-                        if(player.getAxeList().indexOf(level) == player.getAxeList().size()-1){
+                        if(player.getAxeLevel() == player.getAxeList().size()-1){
                             z.complete();
                         }
                         break;
@@ -291,6 +300,20 @@ public class GameWorld {
                             z.complete();
                         }
                         break;
+                    }
+                    case BUY_ARMOR:{
+                        player.setArmorLevel(player.getArmorLevel()+1);
+                        ArmorLevel level = player.getArmorList().get(player.getArmorLevel());
+                        z.reset(level.getPrice(), 0);
+                        if(player.getArmorLevel() == player.getArmorList().size()-1){
+                            z.complete();
+                        }
+                        break;
+                    }
+                    case BUY_DOG:{
+                        player.setDog(new Dog(player.getX()-Dog.DOG_WDITH, player.getHeight(), player));
+                        z.complete();
+                        addEntity(player.getDog());
                     }
                 }
             }

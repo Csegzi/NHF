@@ -5,6 +5,7 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
+import nhf.combat.ArmorLevel;
 import nhf.combat.Damageable;
 import nhf.combat.Health;
 import nhf.combat.Weapon;
@@ -29,6 +30,9 @@ public class Player extends Entity implements Damageable{
     private int money;
     private Health hp;
     private int level;
+    private int armorLevel;
+    private List<ArmorLevel> armorlist;
+    private Dog dog;
 
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
@@ -44,11 +48,19 @@ public class Player extends Entity implements Damageable{
         axelist.add(new WeaponLevel(new Weapon(0.5, 5, 0.1), 200));
         axelist.add(new WeaponLevel(new Weapon(1, 5, 0.1), 300 ));
         axelist.add(new WeaponLevel(new Weapon(2, 10, 0.1), 500));
-        axelist.add(new WeaponLevel(new Weapon(2, 10, 0.05), 700));
+        axelist.add(new WeaponLevel(new Weapon(2, 10, 0.05), 0));
         setAxeLevel(1);
         facingRight = true;
         hp = new Health(100, 100);
         level = 1;
+        armorLevel = 0;
+        armorlist = new ArrayList<>();
+        armorlist.add(new ArmorLevel(0, 150));
+        armorlist.add(new ArmorLevel(20, 250));
+        armorlist.add(new ArmorLevel(40, 350));
+        armorlist.add(new ArmorLevel(60, 500));
+        armorlist.add(new ArmorLevel(80, 0));
+        dog = null;
     }
 
     public double getDirX() {
@@ -171,12 +183,21 @@ public class Player extends Entity implements Damageable{
         axe = null;
     }
 
+    public void setArmorLevel(int armlevel){
+        armorLevel = Math.max(Math.min(armlevel,4),0);
+        getHealth().setProtection(armorlist.get(armorLevel).getProtection());
+    }
+
     public int getSwordLevel(){
         return swordLevel;
     }
 
     public int getAxeLevel(){
         return axeLevel;
+    }
+
+    public int getArmorLevel(){
+        return armorLevel;
     }
 
     public List<WeaponLevel> getSwordList(){
@@ -187,8 +208,20 @@ public class Player extends Entity implements Damageable{
         return axelist;
     }
 
+    public List<ArmorLevel> getArmorList(){
+        return armorlist;
+    }
+
     public Health getHealth(){
         return hp;
+    }
+
+    public Dog getDog(){
+        return dog;
+    }
+
+    public void setDog(Dog d){
+        dog = d;
     }
 
     @Override

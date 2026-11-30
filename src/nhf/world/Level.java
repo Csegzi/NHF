@@ -7,6 +7,7 @@ import java.util.Random;
 
 import nhf.entity.Entity;
 import nhf.entity.Player;
+import nhf.entity.Vendor;
 import nhf.item.ItemType;
 import nhf.station.Machine;
 import nhf.upgrade.UpgradeType;
@@ -33,6 +34,7 @@ public class Level {
     private List<Tower> towers;
     private List<HealZone> healZones;
     private Campfire campfire;
+    private Vendor vendor;
 
     public Level(long seed) {
         width = 2400;
@@ -59,6 +61,7 @@ public class Level {
         towers = new ArrayList<>();
         towers.add(new Tower(BASE_X+(BASE_WIDTH)/2-37.5, BASE_Y+BASE_HEIGHT+100, 75, 75));
         random = new Random(seed);
+        vendor = new Vendor();
         obstacles = new ArrayList<>();
         obstacles.addAll(fences);
         obstacles.addAll(walls);
@@ -73,6 +76,8 @@ public class Level {
         upgradeZones.add(new UpgradeZone(regions.get(1).getX()+regions.get(1).getWidth()/2-25,regions.get(1).getY()+regions.get(1).getHeight()-50, UpgradeType.UNLOCK_REGION, 600, 30));
         upgradeZones.get(2).setRegionId("southeast");
         upgradeZones.add(new UpgradeZone(BASE_X+25, BASE_Y+200, UpgradeType.REPAIR_FENCE, 50, 10));
+        upgradeZones.add(new UpgradeZone(vendor.getX()-60, 0, UpgradeType.BUY_DOG, 5, 0));
+        upgradeZones.add(new UpgradeZone(vendor.getX()+vendor.getWidth()+10, 0, UpgradeType.BUY_ARMOR, 10, 0));
         int k=0;
         for(Tower t : towers){
             UpgradeZone u = new UpgradeZone(t.getCenterX()-UpgradeZone.UPGRADEZONE_WIDTH/2, t.getCenterY()-UpgradeZone.UPGRADEZONE_HEIGTH/2,UpgradeType.TOWER, 5, 2);
@@ -156,6 +161,10 @@ public class Level {
 
     public List<HealZone> getHealZones(){
         return healZones;
+    }
+
+    public Vendor getVendor(){
+        return vendor;
     }
 
     private void addVerticalFence(double x, double y1, double y2){

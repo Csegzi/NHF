@@ -21,6 +21,7 @@ public class UpgradeZone{
     private double payTimer;
     private int towerIndex;
     private String regionID;
+    private int requiredLevel = 0;
 
     public UpgradeZone(double x, double y,UpgradeType type, int moneyCost, int plankCost){
         zone = new Zone(x, y, UPGRADEZONE_WIDTH, UPGRADEZONE_HEIGTH);
@@ -119,6 +120,14 @@ public class UpgradeZone{
 
     public String getRegionId(){
         return regionID;
+    }
+
+    public int getRequiredLevel(){
+        return requiredLevel;
+    }
+
+    public void setRequiredLevel(int i){
+        requiredLevel = i;
     }
 
     public void reset(int newMoneyCost, int newPlankCost){

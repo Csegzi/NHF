@@ -42,7 +42,7 @@ public class GamePanel extends JPanel {
             }
         }
         for(UpgradeZone zone : world.getLevel().getUpgradeZones()){
-            if(!zone.isCompleted()){
+            if(!zone.isCompleted() && zone.getRequiredLevel()<=world.getPlayer().getLevel()){
                 zone.render(g2);
                 
             }
