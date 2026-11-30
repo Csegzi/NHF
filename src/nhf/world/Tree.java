@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 
 import nhf.entity.Entity;
+import nhf.ui.Assets;
 import nhf.combat.Damageable;
 import nhf.combat.Health;
 
@@ -49,11 +50,19 @@ public class Tree extends Entity implements Damageable{
     @Override
     public void render(Graphics2D g){
         if(hp.isDead()){
-            g.setColor(new Color(38,23,15));
-            g.fillRect((int)(x+(width/4)), (int)(y+(height/4)), (int)width/2, (int)height/2);
+            if(Assets.STUMP == null){
+                g.setColor(new Color(38,23,15));
+                g.fillRect((int)(x+(width/4)), (int)(y+(height/4)), (int)width/2, (int)height/2);
+            }else{
+                g.drawImage(Assets.STUMP, (int)x, (int)y,(int)width,(int)height,null);
+            }
         }else{
-            g.setColor(new Color(42,146,25));
-            g.fillRect((int)x, (int)y, (int)width, (int)height);
+            if(Assets.TREE == null){
+                g.setColor(new Color(42,146,25));
+                g.fillRect((int)x, (int)y, (int)width, (int)height);
+            }else{
+                g.drawImage(Assets.TREE, (int)x, (int)y,(int)width,(int)height,null);
+            }
         }
     }
 

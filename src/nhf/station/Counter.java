@@ -3,6 +3,7 @@ package nhf.station;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import nhf.entity.Entity;
+import nhf.ui.Assets;
 import nhf.world.Zone;
 
 public class Counter extends Entity {
@@ -99,8 +100,12 @@ public class Counter extends Entity {
     }
 
     public void render(Graphics2D g){
-        g.setColor(color);
-        g.fillRect((int)x,(int)y,(int)width,(int)height);
+        if(Assets.COUNTER == null){
+            g.setColor(color);
+            g.fillRect((int)x,(int)y,(int)width,(int)height);
+        }else{
+            g.drawImage(Assets.COUNTER, (int)x, (int)y,(int)width,(int)height,null);
+        }
         g.setColor(new Color(0,255,0,99));
         g.fillRect((int)sellZone.getX(),(int)sellZone.getY(),(int)sellZone.getWidth(),(int)sellZone.getHeight());
         g.fillRect((int)moneyZone.getX(),(int)moneyZone.getY(),(int)moneyZone.getWidth(),(int)moneyZone.getHeight());

@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 
 import nhf.entity.Entity;
+import nhf.ui.Assets;
 import nhf.entity.Bear;
 import nhf.combat.Projectile;
 import nhf.combat.Weapon;
@@ -48,7 +49,11 @@ public class Tower extends Entity{
     public void render(Graphics2D g){
         g.setColor(Color.ORANGE);
         if(isSolid()){
-            g.fillRect((int)x, (int)y, (int)width, (int)height);
+            if(Assets.TOWER == null){
+                g.fillRect((int)x, (int)y, (int)width, (int)height);
+            }else{
+                g.drawImage(Assets.TOWER, (int)x, (int)y,(int)width,(int)height,null);
+            }
         }else{
             g.drawRect((int)x, (int)y, (int)width, (int)height);
         }

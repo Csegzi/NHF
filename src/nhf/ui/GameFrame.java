@@ -40,6 +40,7 @@ public class GameFrame extends JFrame {
 
     public GameFrame() {
         super("NHF_Csegzi");
+        Assets.load();
         saveDir = new File("saves");
         world = new GameWorld(new Random().nextLong());
         panel = new GamePanel(world);

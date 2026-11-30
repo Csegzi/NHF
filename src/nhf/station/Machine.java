@@ -4,10 +4,11 @@ import nhf.entity.Entity;
 import java.awt.Graphics2D;
 import java.awt.Color;
 import nhf.item.ItemType;
+import nhf.ui.Assets;
 import nhf.world.Zone;
 
 public class Machine extends Entity {
-    private Color color;
+    private String type;
     private ItemType input;
     private ItemType output;
     private double workTime = 5;
@@ -19,7 +20,7 @@ public class Machine extends Entity {
     private Zone inputZone;
     private Zone outputZone;
 
-    public Machine(double x, double y, double w, double h, ItemType i, ItemType o, int mi, int mo, Zone iz, Zone oz, Color clr){
+    public Machine(double x, double y, double w, double h, ItemType i, ItemType o, int mi, int mo, Zone iz, Zone oz, String type){
         super(x,y,w,h);
         input = i;
         output = o;
@@ -27,7 +28,7 @@ public class Machine extends Entity {
         maxOutput = mo;
         inputZone = iz;
         outputZone = oz;
-        color = clr;
+        this.type = type;
     }
 
     public double getProgress(){
@@ -118,8 +119,34 @@ public class Machine extends Entity {
 
     @Override 
     public void render(Graphics2D g){
-        g.setColor(color);
-        g.fillRect((int)x,(int)y,(int)width,(int)height);
+        switch(type){
+            case "Grounder":{
+                if(Assets.GROUNDER == null){
+                    g.setColor(Color.GRAY);
+                    g.fillRect((int)x,(int)y,(int)width,(int)height);
+                }else{
+                    g.drawImage(Assets.GROUNDER, (int)x, (int)y,(int)width,(int)height,null);
+                }
+                break;
+            }
+            case "Furnace":{
+                if(Assets.FURNACE == null){
+                    g.setColor(Color.DARK_GRAY);
+                    g.fillRect((int)x,(int)y,(int)width,(int)height);
+                }else{
+                    g.drawImage(Assets.FURNACE, (int)x, (int)y,(int)width,(int)height,null);
+                }
+                break;
+            }
+            case "Sawmill":{
+                if(Assets.SAWMILL == null){
+                    g.setColor(Color.ORANGE);
+                    g.fillRect((int)x,(int)y,(int)width,(int)height);
+                }else{
+                    g.drawImage(Assets.SAWMILL, (int)x, (int)y,(int)width,(int)height,null);
+                }
+            }
+        }
         if(getProgressRatio()!=0){
             g.setColor(Color.GRAY);
             g.fillRect((int)(x+width+5),(int)y,5,(int)height);

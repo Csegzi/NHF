@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 
 import nhf.combat.Weapon;
+import nhf.ui.Assets;
 
 public class Dog extends Creature {
     public static final double DOG_WDITH = 30;
@@ -59,7 +60,11 @@ public class Dog extends Creature {
     }
 
     public void render(Graphics2D g){
-        g.setColor(Color.PINK);
-        g.fillRect((int)x, (int)y, (int)width, (int)height);
+        if(Assets.DOG == null){
+            g.setColor(Color.PINK);
+            g.fillRect((int)x, (int)y, (int)width, (int)height);
+        }else{
+            g.drawImage(Assets.DOG, (int)x, (int)y,(int)width,(int)height,null);
+        }
     }
 }

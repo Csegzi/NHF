@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 
 import nhf.entity.Entity;
+import nhf.ui.Assets;
 
 public class ItemDrop extends Entity {
     public static final double ITEM_WIDTH = 20;
@@ -42,35 +43,84 @@ public class ItemDrop extends Entity {
         //empty
     }
 
-    public static void draw(Graphics2D g, double x, double y){
-        g.fillRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
-        g.setColor(new Color(84,45,45));
-        g.setStroke(new BasicStroke(2));
-        g.drawRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
-    }
- 
-    public void render(Graphics2D g){
-        switch(type){
+    public static void draw(Graphics2D g, double x, double y, ItemType i){
+        switch(i){
             case RAW_MEAT:{
-                g.setColor(RAW_MEAT_COLOR);
+                if(Assets.RAW_MEAT == null){
+                    g.setColor(RAW_MEAT_COLOR);
+                    g.fillRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                    g.setColor(new Color(84,45,45));
+                    g.setStroke(new BasicStroke(2));
+                    g.drawRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                }else{
+                    g.drawImage(Assets.RAW_MEAT, (int)x, (int)y,(int)ItemDrop.ITEM_WIDTH,(int)ITEM_WIDTH,null);
+                }
                 break;
             }
             case WOOD:{
-                g.setColor(WOOD_COLOR);
+                if(Assets.WOOD == null){
+                    g.setColor(WOOD_COLOR);
+                    g.fillRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                    g.setColor(new Color(84,45,45));
+                    g.setStroke(new BasicStroke(2));
+                    g.drawRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                }else{
+                    g.drawImage(Assets.WOOD, (int)x, (int)y,(int)ITEM_WIDTH,(int)ITEM_HEIGHT,null);
+                }
                 break;
             }
             case GROUND_MEAT:{
-                g.setColor(GROUND_MEAT_COLOR);
+                if(Assets.GROUND_MEAT == null){
+                    g.setColor(GROUND_MEAT_COLOR);
+                    g.fillRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                    g.setColor(new Color(84,45,45));
+                    g.setStroke(new BasicStroke(2));
+                    g.drawRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                }else{
+                    g.drawImage(Assets.GROUND_MEAT, (int)x, (int)y,(int)ITEM_WIDTH,(int)ITEM_HEIGHT,null);
+                }
                 break;
             }
             case COOKED_MEAT:{
-                g.setColor(COOKED_MEAT_COLOR);
+                if(Assets.COOKED_MEAT == null){
+                    g.setColor(COOKED_MEAT_COLOR);
+                    g.fillRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                    g.setColor(new Color(84,45,45));
+                    g.setStroke(new BasicStroke(2));
+                    g.drawRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                }else{
+                    g.drawImage(Assets.COOKED_MEAT, (int)x, (int)y,(int)ITEM_WIDTH,(int)ITEM_HEIGHT,null);
+                }
                 break;
             }
             case PLANK:{
-                g.setColor(PLANK_COLOR);
+                if(Assets.PLANK == null){
+                    g.setColor(PLANK_COLOR);
+                    g.fillRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                    g.setColor(new Color(84,45,45));
+                    g.setStroke(new BasicStroke(2));
+                    g.drawRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                }else{
+                    g.drawImage(Assets.PLANK, (int)x, (int)y,(int)ITEM_WIDTH,(int)ITEM_HEIGHT,null);
+                }
+                break;
+            }
+            case MONEY:{
+                if(Assets.PLANK == null){
+                    g.setColor(Color.GREEN);
+                    g.fillRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                    g.setColor(new Color(84,45,45));
+                    g.setStroke(new BasicStroke(2));
+                    g.drawRect((int)x, (int)y, (int)ItemDrop.ITEM_WIDTH, (int)ItemDrop.ITEM_HEIGHT);
+                }else{
+                    g.drawImage(Assets.MONEY, (int)x, (int)y,(int)ITEM_WIDTH,(int)ITEM_HEIGHT,null);
+                }
+                break;
             }
         }
-        draw(g, x, y);
+    }
+ 
+    public void render(Graphics2D g){
+        draw(g,x,y,type);
     } 
 }

@@ -54,9 +54,9 @@ public class Level {
         banned = new ArrayList<>();
         banned.add(new Zone(BASE_X, BASE_Y, BASE_WIDTH, BASE_HEIGHT));
         machines = new ArrayList<>();
-        machines.add(new Machine(BASE_X+25,BASE_Y+BASE_HEIGHT-75-25,150,75,ItemType.RAW_MEAT,ItemType.GROUND_MEAT,10,10,new Zone(BASE_X+25,BASE_Y+BASE_HEIGHT-75-30-25,60,30),new Zone(BASE_X+25+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),Color.gray));
-        machines.add(new Machine(BASE_X+25+150+50,BASE_Y+BASE_HEIGHT-75-25, 150, 75,ItemType.GROUND_MEAT,ItemType.COOKED_MEAT,10,10,new Zone(BASE_X+25+150+50,BASE_Y+BASE_HEIGHT-75-30-25,60,30), new Zone(BASE_X+25+150+50+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),Color.DARK_GRAY));
-        machines.add(new Machine(BASE_X+25+300+100,BASE_Y+BASE_HEIGHT-75-25,150,75,ItemType.WOOD, ItemType.PLANK,10,10,new Zone(BASE_X+25+300+100,BASE_Y+BASE_HEIGHT-75-30-25,60,30),new Zone(BASE_X+25+300+100+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),new Color(231,207,180)));
+        machines.add(new Machine(BASE_X+25,BASE_Y+BASE_HEIGHT-75-25,150,75,ItemType.RAW_MEAT,ItemType.GROUND_MEAT,10,10,new Zone(BASE_X+25,BASE_Y+BASE_HEIGHT-75-30-25,60,30),new Zone(BASE_X+25+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),"Grounder"));
+        machines.add(new Machine(BASE_X+25+150+50,BASE_Y+BASE_HEIGHT-75-25, 150, 75,ItemType.GROUND_MEAT,ItemType.COOKED_MEAT,10,10,new Zone(BASE_X+25+150+50,BASE_Y+BASE_HEIGHT-75-30-25,60,30), new Zone(BASE_X+25+150+50+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),"Furnace"));
+        machines.add(new Machine(BASE_X+25+300+100,BASE_Y+BASE_HEIGHT-75-25,150,75,ItemType.WOOD, ItemType.PLANK,10,10,new Zone(BASE_X+25+300+100,BASE_Y+BASE_HEIGHT-75-30-25,60,30),new Zone(BASE_X+25+300+100+90,BASE_Y+BASE_HEIGHT-25-75-30,60,30),"Sawmill"));
         counter = new Counter(BASE_X+BASE_WIDTH-25-275,BASE_Y,75,150,100,new Zone(BASE_X+BASE_WIDTH-25-200,BASE_Y,30,60),new Zone(BASE_X+BASE_WIDTH-25-200,BASE_Y+90,30,60),Color.CYAN);
         towers = new ArrayList<>();
         towers.add(new Tower(BASE_X+(BASE_WIDTH)/2-37.5, BASE_Y+BASE_HEIGHT+100, 75, 75));

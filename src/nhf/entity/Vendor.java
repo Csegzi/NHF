@@ -1,5 +1,6 @@
 package nhf.entity;
 
+import nhf.ui.Assets;
 import nhf.world.Level;
 
 import java.awt.Color;
@@ -22,7 +23,11 @@ public class Vendor extends Entity {
 
     @Override 
     public void render(Graphics2D g){
-        g.setColor(Color.YELLOW);
-        g.fillRect((int)x, (int)y, (int)width, (int)height);
+        if(Assets.VENDOR == null){
+            g.setColor(Color.YELLOW);
+            g.fillRect((int)x, (int)y, (int)width, (int)height);
+        }else{
+            g.drawImage(Assets.VENDOR, (int)x, (int)y,(int)width,(int)height,null);
+        }
     }
 }

@@ -6,11 +6,12 @@ import java.awt.Graphics2D;
 import nhf.combat.Damageable;
 import nhf.combat.Health;
 import nhf.combat.Weapon;
+import nhf.ui.Assets;
 import nhf.world.Fence;
 
 public class Bear extends Creature implements Damageable {
-    public static final double BEAR_WIDTH = 40;
-    public static final double BEAR_HEIGHT = 80;
+    public static final double BEAR_WIDTH = 80;
+    public static final double BEAR_HEIGHT = 40;
     public static final double AGRO_DISTANCE = 200;
 
     private Health hp;
@@ -18,7 +19,7 @@ public class Bear extends Creature implements Damageable {
     private Entity target;
 
     public Bear(double x, double y){
-        super(x,y,BEAR_WIDTH,BEAR_HEIGHT,80);
+        super(x,y,BEAR_WIDTH,BEAR_HEIGHT,60);
         hp = new Health(50,50);
         claws = new Weapon(5, 5, 1);
     }
@@ -62,7 +63,11 @@ public class Bear extends Creature implements Damageable {
     }
     @Override 
     public void render(Graphics2D g){
-        g.setColor(Color.WHITE);
-        g.fillRect((int)x, (int)y, (int)width, (int)height);
+        if(Assets.BEAR==null){
+            g.setColor(Color.WHITE);
+            g.fillRect((int)x, (int)y, (int)width, (int)height);
+        }else{
+            g.drawImage(Assets.BEAR, (int)x, (int)y,(int)width,(int)height,null);
+        }
     }
 }

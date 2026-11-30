@@ -3,6 +3,7 @@ package nhf.world;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import nhf.entity.Entity;
+import nhf.ui.Assets;
 
 public class Campfire extends Entity{
     public static final double CAMPFIRE_WIDTH = 50;
@@ -39,7 +40,11 @@ public class Campfire extends Entity{
     public void render(Graphics2D g){
         g.setColor(Color.RED);
         if(built){
-            g.fillRect((int)x, (int)y, (int)width, (int)height);
+            if(Assets.CAMPFIRE == null){
+                g.fillRect((int)x, (int)y, (int)width, (int)height);
+            }else{
+                g.drawImage(Assets.CAMPFIRE, (int)x, (int)y,(int)width,(int)height,null);
+            }
         }else{
             g.drawRect((int)x, (int)y, (int)width, (int)height);
         }

@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 import nhf.item.ItemType;
+import nhf.ui.Assets;
 
 public class Customer extends Entity {
     private static final double CUSTOMER_WIDTH = 25;
@@ -84,8 +85,12 @@ public class Customer extends Entity {
     }
 
     public void render(Graphics2D g){
-        g.setColor(Color.MAGENTA);
-        g.fillRect((int)x, (int)y, (int)width, (int)height);
+        if(Assets.CUSTOMER == null){
+            g.setColor(Color.MAGENTA);
+            g.fillRect((int)x, (int)y, (int)width, (int)height);
+        }else{
+            g.drawImage(Assets.CUSTOMER, (int)x, (int)y,(int)width,(int)height,null);
+        }
         if(status == Status.QUEUEING){
             g.setFont(new Font("Arial", Font.BOLD, 26));
             int rn = max-remaining;

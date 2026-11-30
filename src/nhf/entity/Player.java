@@ -13,6 +13,7 @@ import nhf.combat.WeaponLevel;
 import nhf.inventory.Backpack;
 import nhf.item.ItemDrop;
 import nhf.item.ItemType;
+import nhf.ui.Assets;
 
 public class Player extends Entity implements Damageable{
     private double v = 200;
@@ -232,8 +233,12 @@ public class Player extends Entity implements Damageable{
 
     @Override
     public void render(Graphics2D g) {
-        g.setColor(Color.BLUE);
-        g.fillRect((int) x, (int) y, (int) width, (int) height);
+        if(Assets.PLAYER == null){
+            g.setColor(Color.BLUE);
+            g.fillRect((int) x, (int) y, (int) width, (int) height);
+        }else{
+            g.drawImage(Assets.PLAYER, (int)x, (int)y,(int)width,(int)height,null);
+        }
         int offset = 0;
         for(ItemType i : backpack.getItems()){
             switch(i){
@@ -259,18 +264,18 @@ public class Player extends Entity implements Damageable{
                 }
             }
             if(facingRight){
-                ItemDrop.draw(g, x-25, getCenterY()-offset);
+                ItemDrop.draw(g, x-25, getCenterY()-offset,i);
             }else{
-                ItemDrop.draw(g, x+width+5, getCenterY()-offset);
+                ItemDrop.draw(g, x+width+5, getCenterY()-offset,i);
             }
             offset+=4;
         }
         for(int i=0;i<money;i+=5){
             g.setColor(Color.GREEN);
             if(facingRight){
-                ItemDrop.draw(g, x-25, getCenterY()-offset);
+                ItemDrop.draw(g, x-25, getCenterY()-offset, ItemType.MONEY );
             }else{
-                ItemDrop.draw(g, x+width+5, getCenterY()-offset);
+                ItemDrop.draw(g, x+width+5, getCenterY()-offset,ItemType.MONEY);
             }
             offset+=4;
         }

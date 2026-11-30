@@ -3,6 +3,7 @@ package nhf.world;
 import nhf.combat.Damageable;
 import nhf.combat.Health;
 import nhf.entity.Entity;
+import nhf.ui.Assets;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -31,11 +32,38 @@ public class Fence extends Entity implements Damageable {
 
     @Override
     public void render(Graphics2D g) {
-        if(hp.isDead()){
-            g.setColor(new Color(53,47,38));
+        if(!hp.isDead()){
+            if(width>height){
+                if(Assets.FENCE_H == null){
+                    g.setColor(new Color(53,47,38));
+                    g.fillRect((int) x, (int) y, (int) width, (int) height);
+                }else{
+                    g.drawImage(Assets.FENCE_H, (int)x, (int)y,(int)width,(int)height,null);
+                }
+            }else{
+                if(Assets.FENCE_V == null){
+                    g.setColor(new Color(53,47,38));
+                    g.fillRect((int) x, (int) y, (int) width, (int) height);
+                }else{
+                    g.drawImage(Assets.FENCE_V, (int)x, (int)y,(int)width,(int)height,null);
+                }
+            }
         }else{
-            g.setColor(new Color(110, 35, 18));
+            if(width>height){
+                if(Assets.FENCE_RUIN_H == null){
+                    g.setColor(new Color(110, 35, 18));
+                    g.fillRect((int) x, (int) y, (int) width, (int) height);
+                }else{
+                    g.drawImage(Assets.FENCE_RUIN_H, (int)x, (int)y,(int)width,(int)height,null);
+                }
+            }else{
+                if(Assets.FENCE_RUIN_V == null){
+                    g.setColor(new Color(110, 35, 18));
+                    g.fillRect((int) x, (int) y, (int) width, (int) height);
+                }else{
+                    g.drawImage(Assets.FENCE_RUIN_V, (int)x, (int)y,(int)width,(int)height,null);
+                }
+            }
         }
-        g.fillRect((int) x, (int) y, (int) width, (int) height);
     }
 }
