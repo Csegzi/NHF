@@ -63,11 +63,21 @@ public class Bear extends Creature implements Damageable {
     }
     @Override 
     public void render(Graphics2D g){
-        if(Assets.BEAR==null){
-            g.setColor(Color.WHITE);
-            g.fillRect((int)x, (int)y, (int)width, (int)height);
+        if(dirX > 0){
+            if(Assets.BEAR==null){
+                g.setColor(Color.WHITE);
+                g.fillRect((int)x, (int)y, (int)width, (int)height);
+            }else{
+                g.drawImage(Assets.BEAR, (int)x, (int)y,(int)width,(int)height,null);
+            }
         }else{
-            g.drawImage(Assets.BEAR, (int)x, (int)y,(int)width,(int)height,null);
+            if(Assets.BEAR_LEFT == null){
+                g.setColor(Color.WHITE);
+                g.fillRect((int)x, (int)y, (int)width, (int)height);
+            }else{
+                g.drawImage(Assets.BEAR_LEFT, (int)x, (int)y,(int)width,(int)height,null);
+            }
         }
+
     }
 }

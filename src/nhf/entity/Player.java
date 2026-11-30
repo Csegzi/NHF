@@ -34,6 +34,10 @@ public class Player extends Entity implements Damageable{
     private int armorLevel;
     private List<ArmorLevel> armorlist;
     private Dog dog;
+    private double frameTime =0.12;
+    private double attackTime=0.15;
+    private double animTimer;
+    private double attackTimer;
 
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
@@ -225,19 +229,53 @@ public class Player extends Entity implements Damageable{
         dog = d;
     }
 
+    public void onAttack(){
+        attackTimer = attackTime;
+    }
+
     @Override
     public void update(double dt) {
         x = x + v * dirX * dt;
         y = y + v * dirY * dt;
+        if(dirX != 0 || dirY !=0){
+            animTimer+=dt;
+        }else{
+            animTimer =0;
+        }
+        attackTimer = Math.max(0,attackTimer-=dt);
     }
 
     @Override
     public void render(Graphics2D g) {
-        if(Assets.PLAYER == null){
-            g.setColor(Color.BLUE);
-            g.fillRect((int) x, (int) y, (int) width, (int) height);
+        double drawX =x;
+        double drawWidth = width;
+        if(!facingRight){
+            drawX = x+width;
+            drawWidth = -width;
+        }
+        if(attackTimer>0){
+            if(Assets.PLAYER_ATTACK == null){
+                    g.setColor(Color.BLUE);
+                    g.fillRect((int) x, (int) y, (int) width, (int) height);
+                }else{
+                    g.drawImage(Assets.PLAYER_ATTACK, (int)drawX, (int)y,(int)drawWidth,(int)height,null);
+            }
+        }
+        if(animTimer>0){
+            if(Assets.movement == null){
+                g.setColor(Color.BLUE);
+                g.fillRect((int) x, (int) y, (int) width, (int) height);
+            }else{
+                int idx = (int)(animTimer/frameTime)%4;
+                g.drawImage(Assets.movement.get(idx), (int)drawX, (int)y,(int)drawWidth,(int)height,null);
+            }
         }else{
-            g.drawImage(Assets.PLAYER, (int)x, (int)y,(int)width,(int)height,null);
+            if(Assets.PLAYER == null){
+                g.setColor(Color.BLUE);
+                g.fillRect((int) x, (int) y, (int) width, (int) height);
+            }else{
+                g.drawImage(Assets.PLAYER, (int)drawX, (int)y,(int)drawWidth,(int)height,null);
+            }
         }
         int offset = 0;
         for(ItemType i : backpack.getItems()){

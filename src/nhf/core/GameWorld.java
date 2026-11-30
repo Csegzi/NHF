@@ -162,7 +162,9 @@ public class GameWorld {
         }
         if(player.getTarget() != null){
             if(player.getTarget() instanceof Bear b){
-                player.getSword().attack(b);
+                if(player.getSword().attack(b)){
+                    player.onAttack();
+                }
             }else if(player.getTarget() instanceof Tree t){
                 if(player.getAxe() != null){
                     player.getAxe().attack(t);
