@@ -124,7 +124,7 @@ public class GameWorld {
 
     public void update(double dt) {
         if(player.getDog() != null){
-            player.getDog().setTarget(AutoTargeting.findNearest(player, bears, 300));
+            player.getDog().setTarget(AutoTargeting.findNearest(player, bears, 200));
         }
         double diagonal = Math.sqrt(Math.pow(level.getWidth(),2)+Math.pow(level.getHeight(), 2));
         for (Entity entity : entities) {

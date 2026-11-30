@@ -7,15 +7,15 @@ import nhf.combat.Weapon;
 import nhf.ui.Assets;
 
 public class Dog extends Creature {
-    public static final double DOG_WDITH = 30;
-    public static final double DOG_HEIGHT = 18; 
+    public static final double DOG_WDITH = 38;
+    public static final double DOG_HEIGHT = 24; 
     private Weapon bite;
     private Bear target;
     private Player player;
 
     public Dog(double x, double y,Player p){
-        super(x,y,DOG_WDITH, DOG_HEIGHT,180);  
-        bite = new Weapon(10, 20, 0.5);
+        super(x,y,DOG_WDITH, DOG_HEIGHT,150);  
+        bite = new Weapon(5, 20, 0.65);
         target = null;
         player = p;
     }
