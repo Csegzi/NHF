@@ -13,26 +13,18 @@ import nhf.core.GameWorld;
 
 public class SaveTest {
     @Test
-    public void sameAfterSave(){
+    public void sameAfterSave() throws IOException{
         GameWorld gw = new GameWorld(42);
         gw.getPlayer().addMoney(30);
         gw.getPlayer().setAxeLevel(2);
         gw.getLevel().getTrees().get(0).getHealth().damage(10);
         gw.getLevel().getRegions().get(1).setLocked(false);
         File file = new File("asd");
-        try{
-            file = File.createTempFile("nhf", ".json");
-            file.deleteOnExit();
-            SaveManager.save(gw.toSaveData(), file);
-        }catch(IOException e){
-            e.getMessage();
-        }
+        file = File.createTempFile("nhf", ".json");
+        file.deleteOnExit();
+        SaveManager.save(gw.toSaveData(), file);
         GameWorld world = new GameWorld(0);
-        try{
-            world = GameWorld.fromSaveData(SaveManager.load(file));
-        }catch(IOException e){
-            e.getMessage();
-        }
+        world = GameWorld.fromSaveData(SaveManager.load(file));
         assertEquals(world.getPlayer().getAxeLevel(),2);
         assertEquals(world.getPlayer().getMoney(), 30);
         assertEquals(world.getLevel().getTrees().get(0).getHealth().getCurrent(), gw.getLevel().getTrees().get(0).getHealth().getMax()-10,0.1);

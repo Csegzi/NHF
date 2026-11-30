@@ -2,7 +2,7 @@ package nhf.world;
 
 import static org.junit.Assert.assertEquals;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class LevelTest {
     @Test 
@@ -11,7 +11,7 @@ public class LevelTest {
         Level l1 = new Level(100);
         Level l2 = new Level(100);
         for(int i =0;i<l1.getTrees().size();i++){
-            if(l1.getTrees().get(i).getCenterX() != l2.getTrees().get(i).getCenterX() && l1.getTrees().get(i).getCenterY() != l2.getTrees().get(i).getCenterY()){
+            if(l1.getTrees().get(i).getCenterX() != l2.getTrees().get(i).getCenterX() || l1.getTrees().get(i).getCenterY() != l2.getTrees().get(i).getCenterY()){
                 different = true;
             }
         }
