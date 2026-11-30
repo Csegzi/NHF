@@ -4,7 +4,20 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * A {@link Player} osztály egységtesztjei: mozgás, pénzkezelés, fejlesztési szintek és szintlépés.
+ */
 public class PlayerTest {
+    /** Alapértelmezett konstruktor, a JUnit hozza létre a tesztosztály példányát. */
+    public PlayerTest() {
+    }
+
+    /**
+     * Ellenőrzi, hogy a játékos az irányvektort normalizálja, így átlósan sem gyorsabb.
+     * <p>
+     * Az {@code (1, 1)} irányban 1 másodperc alatt pontosan a sebességnek
+     * megfelelő 200 pixelt kell megtennie, nem ennek a gyök kettőszeresét.
+     */
     @Test
     public void testsIfNormalizationWorks(){
         Player p = new Player(0,0,50,100);
@@ -14,6 +27,12 @@ public class PlayerTest {
         assertEquals(200,s,0.001);
     }
 
+    /**
+     * Ellenőrzi, hogy a {@link Player#spendMoney(int)} csak fedezet esetén von le pénzt.
+     * <p>
+     * Fedezet hiányában {@code false} az eredmény, és a pénz nem változik; elég pénz
+     * esetén {@code true}, és az összeg levonódik.
+     */
     @Test 
     public void spendMoneyTest(){
         Player p = new Player(0,0,50,100);
@@ -28,6 +47,13 @@ public class PlayerTest {
 
     }
 
+    /**
+     * Ellenőrzi a kard- és fejszeszint beállítását, valamint a szintlépés jutalmait.
+     * <p>
+     * A harmadik kardszint sebzése 15, a nulladik fejszeszinten nincs fejsze.
+     * Szintlépéskor a hátizsák kapacitása 10-ről 15-re, a maximális életerő
+     * 100-ról 120-ra nő.
+     */
     @Test
     public void swordLevelWorks(){
         Player p = new Player(0, 0, 50, 100);

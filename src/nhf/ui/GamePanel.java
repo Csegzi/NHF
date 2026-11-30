@@ -17,15 +17,60 @@ import nhf.quest.Quest;
 import nhf.upgrade.UpgradeZone;
 import nhf.world.Region;
 
+/**
+ * A játékvilágot és a kezelőfelületet kirajzoló Swing panel.
+ *
+ * <p>A panel nem tárol saját játékállapotot, minden újrarajzoláskor a hozzá
+ * rendelt {@link GameWorld} aktuális állapotát rajzolja ki. Az újrarajzolást a
+ * {@link nhf.core.GameLoop} kéri minden ütemben a {@code repaint} hívásával.
+ */
 public class GamePanel extends JPanel {
+    /** A kirajzolandó játékvilág, amelyet új játék vagy betöltés után a {@link #setGameWorld(GameWorld)} cserél le. */
     private GameWorld world;
 
+    /**
+     * Létrehozza a panelt a megadott világhoz.
+     *
+     * <p>A panel ajánlott mérete a kamera nézetének mérete
+     * ({@link Camera#VIEW_WIDTH} × {@link Camera#VIEW_HEIGHT} képpont), így az ablak
+     * {@code pack()} hívása után pontosan a látható területet mutatja. A háttérszín
+     * világoskék, ez látszik ott, ahová semmi nem rajzol.
+     *
+     * @param world a kirajzolandó játékvilág
+     */
     public GamePanel(GameWorld world) {
         this.world = world;
         this.setPreferredSize(new Dimension((int)Camera.VIEW_WIDTH, (int)Camera.VIEW_HEIGHT));
         this.setBackground(new Color(173, 216, 230));
     }
 
+    /**
+     * Kirajzolja a játékvilág kamera által látható részét és a kezelőfelületet.
+     *
+     * <p>A világ elemei a grafikus környezet egy {@link Graphics2D} másolatára
+     * kerülnek, amelyet a kamera pozíciójával ellentétes irányba told el a metódus,
+     * így az elemek a saját világkoordinátáikkal rajzolhatók. A rajzolás sorrendje
+     * rétegeket alkot:
+     * <ol>
+     *   <li>a feloldott régiók háttere,</li>
+     *   <li>a még nem teljesített fejlesztési zónák, amelyek szintkövetelményét a
+     *       játékos már elérte,</li>
+     *   <li>az entitások, a sérült, de élő entitások fölött szürke-zöld
+     *       életerőcsíkkal (a játékos kivétel, az ő életereje a kezelőfelületen
+     *       látszik),</li>
+     *   <li>a zárolt régiók takarása, hogy a még meg nem nyitott területek
+     *       tartalma ne látsszon.</li>
+     * </ol>
+     *
+     * <p>Végül az eredeti, el nem tolt {@code g} környezetre kerül a kezelőfelület,
+     * a {@link HUD} konstansai szerint: alul középen a játékos életerőcsíkja, a jobb
+     * felső sarokban az aktuális küldetés leírása, haladása és hátralévő ideje
+     * {@code pp:mm} (perc:másodperc) formában. Ha minden küldetés lezárult, a
+     * küldetés helyén erről szóló üzenet jelenik meg. Ha egy háttérkép hiányzik
+     * ({@code null}), egyszínű téglalap helyettesíti.
+     *
+     * @param g a Swing által átadott grafikus környezet
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -90,6 +135,14 @@ public class GamePanel extends JPanel {
         g2.dispose();
     }
 
+    /**
+     * Lecseréli a kirajzolt játékvilágot.
+     *
+     * <p>Új játék indításakor és mentés betöltésekor hívódik, hogy a panel a
+     * következő újrarajzolástól az új világot mutassa.
+     *
+     * @param gw az új játékvilág
+     */
     public void setGameWorld(GameWorld gw){
         world = gw;
     }
