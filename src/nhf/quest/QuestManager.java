@@ -51,7 +51,7 @@ public class QuestManager {
             if(getCurrent().isFailed()){
                 next();
             }else if(getCurrent().isCompleted()){
-                currentIdx++;
+                next();
                 return true;
             }
         }
