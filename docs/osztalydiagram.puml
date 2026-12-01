@@ -1,0 +1,198 @@
+@startuml PolarTycoon
+' Polar Tycoon osztálydiagram (csak az osztályok, attribútumok és metódusok nélkül)
+hide members
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+package javax.swing {
+  class JFrame
+  class JPanel
+}
+
+package nhf {
+  class Main
+}
+
+package nhf.ui {
+  class GameFrame
+  class GamePanel
+  class HUD
+  class Assets
+}
+
+package nhf.input {
+  class InputHandler
+}
+
+package nhf.core {
+  class GameLoop
+  class Camera
+  class GameWorld
+}
+
+package nhf.save {
+  class SaveManager
+  class SaveData
+}
+
+package nhf.combat {
+  class AutoTargeting
+  interface Damageable
+  class Projectile
+  class Health
+  class Weapon
+  class WeaponLevel
+  class ArmorLevel
+}
+
+package nhf.quest {
+  class QuestManager
+  class Quest
+  enum QuestType
+  enum "Quest.State" as Quest_State
+}
+
+package nhf.entity {
+  abstract class Entity
+  class Vendor
+  class Customer
+  abstract class Creature
+  class Player
+  enum "Customer.Status" as Customer_Status
+  class Bear
+  class Dog
+}
+
+package nhf.world {
+  class Wall
+  class Campfire
+  class Tree
+  class Fence
+  class Tower
+  class CollisionSystem
+  class Spawner
+  class Placement
+  class Level
+  class Region
+  class Zone
+  class HealZone
+}
+
+package nhf.station {
+  class Machine
+  class Counter
+}
+
+package nhf.item {
+  class ItemDrop
+  enum ItemType
+}
+
+package nhf.upgrade {
+  class UpgradeZone
+  enum UpgradeType
+}
+
+package nhf.ai {
+  class CustomerQueue
+}
+
+package nhf.inventory {
+  class Backpack
+}
+
+JFrame <|-- GameFrame
+JPanel <|-- GamePanel
+Entity <|-- Wall
+Entity <|-- Vendor
+Entity <|-- Campfire
+Entity <|-- Machine
+Entity <|-- Counter
+Entity <|-- Customer
+Entity <|-- ItemDrop
+Entity <|-- Tree
+Entity <|-- Fence
+Entity <|-- Tower
+Entity <|-- Projectile
+Entity <|-- Creature
+Entity <|-- Player
+Creature <|-- Bear
+Creature <|-- Dog
+Zone <|-- HealZone
+Damageable <|.. Player
+Damageable <|.. Fence
+Damageable <|.. Tree
+Damageable <|.. Bear
+GameFrame *--> "1" GamePanel
+GameFrame *--> "1" GameLoop
+GameFrame *--> "1" InputHandler
+GameFrame *--> "1" GameWorld
+GameWorld *--> "1" Player
+GameWorld *--> "1" Level
+GameWorld *--> "1" Camera
+GameWorld *--> "1" CollisionSystem
+GameWorld *--> "1" Spawner
+GameWorld *--> "1" QuestManager
+GameWorld *--> "1" CustomerQueue
+QuestManager *--> "*" Quest
+Level *--> "*" Wall
+Level *--> "*" Fence
+Level *--> "*" Tree
+Level *--> "*" Tower
+Level *--> "*" Machine
+Level *--> "1" Vendor
+Level *--> "1" Campfire
+Level *--> "1" Counter
+Level *--> "*" Region
+Level *--> "*" UpgradeZone
+Level *--> "*" HealZone
+Level *--> "*" Zone
+Machine *--> "2" Zone
+Counter *--> "2" Zone
+UpgradeZone *--> "1" Zone
+CustomerQueue *--> "*" Customer
+Player *--> "1" Backpack
+Player *--> "1" Health
+Player *--> "1..2" Weapon
+Player *--> "*" WeaponLevel
+Player *--> "*" ArmorLevel
+Bear *--> "1" Health
+Bear *--> "1" Weapon
+Dog *--> "1" Weapon
+Tower *--> "1" Weapon
+Fence *--> "1" Health
+Tree *--> "1" Health
+WeaponLevel *--> "0..1" Weapon
+GamePanel --> "1" GameWorld
+GameLoop --> "1" GameWorld
+GameLoop --> "1" InputHandler
+GameWorld --> "*" Entity
+CollisionSystem --> "1" Level
+Spawner --> "1" Level
+CustomerQueue --> "1" Counter
+Campfire --> "1" HealZone
+Player --> "0..1" Dog
+Dog --> "0..1" Bear
+Dog --> "1" Player
+Projectile --> "1" Bear
+Machine --> "2" ItemType
+Customer --> "1" ItemType
+ItemDrop --> "1" ItemType
+Backpack --> "*" ItemType
+UpgradeZone --> "1" UpgradeType
+Quest --> "1" QuestType
+Customer +-- Customer_Status
+Quest +-- Quest_State
+Main ..> GameFrame
+GameFrame ..> SaveManager
+SaveManager ..> SaveData
+GameWorld ..> SaveData
+GamePanel ..> HUD
+GamePanel ..> Assets
+GameWorld ..> AutoTargeting
+AutoTargeting ..> Damageable
+Spawner ..> Placement
+Level ..> Placement
+Tower ..> Projectile
+@enduml
