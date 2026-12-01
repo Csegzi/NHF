@@ -190,11 +190,11 @@ public class GameFrame extends JFrame {
     }
 
     /**
-     * Újraépíti a {@code Betöltés} almenüt a mentési mappa tartalma alapján.
+     * Újraépíti a Betöltés almenüt a mentési mappa tartalma alapján.
      *
      * <p>Minden JSON mentéshez egy menüpontot ad, amelynek felirata a fájl utolsó
-     * módosításának ideje {@code yyyy.MM.dd. HH:mm:ss} formában, kiválasztása pedig
-     * az adott fájlt tölti be. A régi menüpontokat a {@link #listFiles()} törli.
+     * módosításának ideje yyyy.MM.dd. HH:mm:ss formában, kiválasztása pedig
+     * az adott fájlt tölti be. A régi menüpontokat a listFiles törli.
      */
     private void rebuildLoadMenu(){
         List<File> jsons = listFiles();
@@ -209,10 +209,10 @@ public class GameFrame extends JFrame {
     /**
      * Megerősítés után betölt egy mentést, és lecseréli vele az aktuális világot.
      *
-     * <p>A fájlt a {@link SaveManager#load(File)} olvassa be, a világot a
-     * {@link GameWorld#fromSaveData(SaveData)} építi fel újra a mentett seedből és
-     * állapotlistákból. Az olvasási hibán ({@link IOException}) kívül a
-     * {@link RuntimeException} kivételeket is elkapja, mert egy hiányos vagy a
+     * <p>A fájlt a load olvassa be, a világot a
+     * {fromSaveData(SaveData)} építi fel újra a mentett seedből és
+     * állapotlistákból. Az olvasási hibán IOException kívül a
+     * RuntimeException kivételeket is elkapja, mert egy hiányos vagy a
      * pályához nem illő mentés a világ felépítésekor futásidejű hibát okozhat.
      * Hiba esetén megjelenik az üzenet, és az aktuális játék változatlanul
      * folytatódik.
@@ -249,12 +249,12 @@ public class GameFrame extends JFrame {
     /**
      * Összegyűjti a mentési mappában található JSON fájlokat, a legújabbal kezdve.
      *
-     * <p>Mellékhatásként kiüríti a {@code Betöltés} almenüt, hogy a
-     * {@link #rebuildLoadMenu()} elölről tölthesse fel. Ha a mappa nem létezik vagy
+     * <p>Mellékhatásként kiüríti a Betöltés almenüt, hogy a
+     * rebuildLoadMenu elölről tölthesse fel. Ha a mappa nem létezik vagy
      * nem olvasható, az almenüt letiltja, és üres listát ad vissza, egyébként
      * engedélyezi.
      *
-     * @return a {@code .json} végű fájlok listája, utolsó módosítási idő szerint csökkenő sorrendben
+     * @return a .json végű fájlok listája, utolsó módosítási idő szerint csökkenő sorrendben
      */
     private List<File> listFiles(){
         loadMenu.removeAll();
@@ -277,8 +277,7 @@ public class GameFrame extends JFrame {
     /**
      * Szünetelteti vagy folytatja a játékot, és ennek megfelelően átírja a menüpont feliratát.
      *
-     * <p>Az állapotot a {@link #pause} mező tárolja, ezt veszi figyelembe a
-     * {@link #resume()} is.
+     * <p>Az állapotot a pause mező tárolja, ezt veszi figyelembe a resume is.
      */
     private void togglePause(){
         if(!pause){
@@ -295,7 +294,7 @@ public class GameFrame extends JFrame {
     /**
      * Ideiglenesen leállítja a játékciklust, például egy párbeszédablak idejére.
      *
-     * <p>A {@link #pause} mezőt nem módosítja, így a {@link #resume()} tudja, hogy
+     * <p>A pause mezőt nem módosítja, így a resume tudja, hogy
      * újra kell-e indítani a ciklust.
      */
     private void suspend(){
@@ -320,7 +319,7 @@ public class GameFrame extends JFrame {
      * <p>Igen válasz esetén ment, és csak sikeres mentés után lép ki, hogy hiba
      * esetén ne vesszen el az állás. Nem válasz esetén mentés nélkül kilép. Mégse
      * vagy a párbeszédablak bezárása esetén a játék folytatódik. Az ablak bezáró
-     * gombja és a {@code Kilépés} menüpont is ezt hívja.
+     * gombja és a Kilépés menüpont is ezt hívja.
      */
     private void exitGame(){
         suspend();
@@ -344,8 +343,8 @@ public class GameFrame extends JFrame {
     /**
      * Modális ablakban, táblázatban megjeleníti az összes küldetést.
      *
-     * <p>A {@link JTable} soronként egy küldetést mutat négy oszlopban: a leírást,
-     * a haladást {@code aktuális/cél} alakban, a teljesítésre adott teljes időt
+     * <p>A JTable soronként egy küldetést mutat négy oszlopban: a leírást,
+     * a haladást aktuális/cél alakban, a teljesítésre adott teljes időt
      * másodpercben és az állapotot. A táblázat nem szerkeszthető. Amíg az ablak
      * nyitva van, a játékciklus áll.
      */

@@ -12,8 +12,8 @@ import java.awt.Graphics2D;
  * A bázist körülvevő kerítés egy szakasza, amelyet a medvék megrongálhatnak.
  *
  * <p>A lerombolt kerítést nem törli a program a pályáról: a szakasz a listában marad,
- * csak nem szilárd többé ({@link #isSolid()} hamis), és rom képpel jelenik meg. Így egy
- * {@code REPAIR_FENCE} fejlesztéssel az életereje visszatölthető, és a mentés is index
+ * csak nem szilárd többé isSolid hamis, és rom képpel jelenik meg. Így egy
+ * REPAIR_FENCE fejlesztéssel az életereje visszatölthető, és a mentés is index
  * szerint tudja visszaállítani az egyes szakaszok életerejét.
  */
 public class Fence extends Entity implements Damageable {

@@ -13,9 +13,9 @@ import nhf.combat.Weapon;
  * Megépíthető védelmi torony, amely lövedékeket lő a közeli medvékre.
  *
  * <p>A torony a pálya létrehozásakor megépítetlen állapotban már létezik: ilyenkor nem
- * szilárd, nem lő, és csak a körvonala látszik. A megépítést egy {@code TOWER} típusú
- * fejlesztési zóna váltja ki a {@link #build()} hívásával. A megépítettség állapotát az
- * {@link #isSolid()} adja vissza, külön lekérdező metódus nincs.
+ * szilárd, nem lő, és csak a körvonala látszik. A megépítést egy TOWER típusú
+ * fejlesztési zóna váltja ki a build hívásával. A megépítettség állapotát az
+ * isSolid adja vissza, külön lekérdező metódus nincs.
  */
 public class Tower extends Entity{
     /**
@@ -90,7 +90,7 @@ public class Tower extends Entity{
      * vizsgálja, a célpontot a hívónak kell a hatótávon belül kiválasztania.
      *
      * @param target a megcélzott medve
-     * @return az új lövedék, vagy {@code null}, ha a torony nincs megépítve vagy még nem lőhet
+     * @return az új lövedék, vagy null, ha a torony nincs megépítve vagy még nem lőhet
      */
     public Projectile shoot(Bear target){
         if(!isSolid() || !weapon.tryFire()){
@@ -103,7 +103,7 @@ public class Tower extends Entity{
     /**
      * Kirajzolja a tornyot az állapotának megfelelően.
      *
-     * <p>Megépített állapotban a {@code TOWER} képet rajzolja ki, vagy ha az nem töltődött be,
+     * <p>Megépített állapotban a TOWER képet rajzolja ki, vagy ha az nem töltődött be,
      * egy narancssárga kitöltött téglalapot. Megépítetlen állapotban csak a narancssárga
      * körvonalat rajzolja ki, amely a leendő torony helyét jelzi.
      *

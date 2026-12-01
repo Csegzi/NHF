@@ -5,10 +5,10 @@ package nhf.combat;
  *
  * <p>Az aktuális szint ára az, amennyibe a következő szintre lépés kerül, ezért a
  * legmagasabb szint ára 0. A fejsze 0. szintjéhez nem tartozik fegyver
- * ({@code null}), mert a fejszét előbb meg kell vásárolni.
+ * null, mert a fejszét előbb meg kell vásárolni.
  */
 public class WeaponLevel {
-    /** A szinten használt fegyver; {@code null}, ha ezen a szinten nincs fegyver. */
+    /** A szinten használt fegyver; null, ha ezen a szinten nincs fegyver. */
     private Weapon weapon;
     /** A következő szint ára pénzben. */
     private int price;
@@ -16,7 +16,7 @@ public class WeaponLevel {
     /**
      * Létrehoz egy fegyverszintet.
      *
-     * @param w a szinten használt fegyver; lehet {@code null}
+     * @param w a szinten használt fegyver; lehet null
      * @param p a következő szint ára pénzben
      */
     public WeaponLevel(Weapon w, int p){
@@ -27,7 +27,7 @@ public class WeaponLevel {
     /**
      * Visszaadja a szinten használt fegyvert.
      *
-     * @return a fegyver, vagy {@code null}, ha ezen a szinten nincs fegyver
+     * @return a fegyver, vagy null, ha ezen a szinten nincs fegyver
      */
     public Weapon getWeapon(){
         return weapon;

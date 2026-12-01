@@ -19,16 +19,16 @@ public class AutoTargeting {
     /**
      * Megkeresi a jelöltek közül a hatótávon belüli legközelebbi élő célpontot.
      *
-     * <p>A halott és a világból már eltávolított jelöltek nem számítanak. A távolság
+     * A halott és a világból már eltávolított jelöltek nem számítanak. A távolság
      * a két befoglaló téglalap közötti rés
-     * ({@link Entity#distanceBetween(Entity, Entity)}), így az egymást érintő
+     * distanceBetween, így az egymást érintő
      * entitások távolsága 0. Azonos távolság esetén a lista későbbi eleme nyer.
      *
      * @param <T> a célpont típusa, amely entitás és sebezhető is
      * @param from az az entitás, amelytől a távolságot méri
-     * @param canditates a lehetséges célpontok listája; lehet {@code null}
+     * @param canditates a lehetséges célpontok listája; lehet
      * @param range a legnagyobb megengedett távolság pixelben, a határt is beleértve
-     * @return a legközelebbi megfelelő célpont, vagy {@code null}, ha nincs ilyen
+     * @return a legközelebbi megfelelő célpont, vagy, ha nincs ilyen
      */
     static public <T extends Entity&Damageable> T findNearest(Entity from, List<T> canditates, double range){
         if(canditates == null){

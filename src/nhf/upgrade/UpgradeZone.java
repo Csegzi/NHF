@@ -10,14 +10,14 @@ import java.awt.Graphics2D;
 /**
  * Fejlesztési zóna, amelyben a játékos részletekben, pénzzel és deszkával fizeti ki egy fejlesztés árát.
  *
- * <p>Amíg a játékos a zónában áll, a játékvilág {@link #getPayInterval()}
+ * Amíg a játékos a zónában áll, a játékvilág getPayInterval
  * másodpercenként egy kis részletet fizet be (5 pénzt és 1 deszkát, amíg az adott
- * fajtából van hiány). Ha a teljes ár ki van fizetve ({@link #isPaid()}), a
- * játékvilág végrehajtja a {@link #getType()} szerinti fejlesztést. A többszintű
- * fejlesztéseknél (kard, fejsze, páncél) a zóna a {@link #reset(int, int)}
+ * fajtából van hiány). Ha a teljes ár ki van fizetve isPaid, a
+ * játékvilág végrehajtja a getType szerinti fejlesztést. A többszintű
+ * fejlesztéseknél (kard, fejsze, páncél) a zóna a reset
  * hívással a következő szint árával indul újra, az utolsó szint után pedig a
- * {@link #complete()} hívással véglegesen lezárul. A zóna csak akkor használható,
- * ha a játékos szintje eléri a {@link #getRequiredLevel()} értéket.
+ * complete hívással véglegesen lezárul. A zóna csak akkor használható,
+ * ha a játékos szintje eléri a getRequiredLevel értéket.
  */
 public class UpgradeZone{
     /** A fejlesztési zónák szélessége pixelben. */
@@ -42,9 +42,9 @@ public class UpgradeZone{
     private double payInterval;
     /** Az utolsó befizetés óta a zónában töltött idő másodpercben. */
     private double payTimer;
-    /** A megépítendő torony indexe a pálya tornyainak listájában ({@link UpgradeType#TOWER} típusnál). */
+    /** A megépítendő torony indexe a pálya tornyainak listájában TOWER típusnál). */
     private int towerIndex;
-    /** A feloldandó terület azonosítója ({@link UpgradeType#UNLOCK_REGION} típusnál). */
+    /** A feloldandó terület azonosítója UNLOCK_REGION típusnál). */
     private String regionID;
     /** A zóna használatához szükséges legkisebb játékosszint; alapértéke 0. */
     private int requiredLevel = 0;
@@ -52,7 +52,7 @@ public class UpgradeZone{
     /**
      * Létrehoz egy fejlesztési zónát a megadott helyen és árral, befizetés nélkül.
      *
-     * <p>A zóna mérete {@link #UPGRADEZONE_WIDTH} x {@link #UPGRADEZONE_HEIGTH}
+     * A zóna mérete UPGRADEZONE_WIDTH x UPGRADEZONE_HEIGTH
      * pixel, a befizetési időköz 0,3 másodperc.
      *
      * @param x a zóna bal felső sarkának x koordinátája pixelben
@@ -272,7 +272,7 @@ public class UpgradeZone{
     /**
      * Visszaadja a zóna által feloldandó terület azonosítóját.
      *
-     * @return a terület azonosítója, vagy {@code null}, ha nincs beállítva
+     * @return a terület azonosítója, vagy null, ha nincs beállítva
      */
     public String getRegionId(){
         return regionID;
@@ -315,7 +315,7 @@ public class UpgradeZone{
     /**
      * Kirajzolja a zónát félig átlátszó zöld téglalapként, rajta a befizetett és a teljes árat.
      *
-     * <p>A pénz és a deszka állása egymás alatt, {@code befizetett/ár} alakban jelenik meg.
+     * <p>A pénz és a deszka állása egymás alatt, befizetett/ár alakban jelenik meg.
      *
      * @param g a rajzoláshoz használt grafikus kontextus
      */

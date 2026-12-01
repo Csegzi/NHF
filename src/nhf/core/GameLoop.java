@@ -5,28 +5,27 @@ import javax.swing.Timer;
 import nhf.input.InputHandler;
 
 /**
- * A játék fő ciklusa, amely rendszeres időközönként frissíti a világot és újrarajzolja a képet.
+ * A játék fő ciklusa, amely időközönként frissíti a világot és újrarajzolja a képet.
  *
- * <p>Saját szál helyett {@link Timer}-t használ, ezért minden lépés a Swing
- * eseménykezelő szálán (EDT) fut. Így a játékállapot és a rajzolás ugyanazon
+ * Saját szál helyett Timer-t használ, ezért minden lépés a Swing
+ * eseménykezelő szálán fut. Így a játékállapot és a rajzolás ugyanazon
  * a szálon történik, és nincs szükség szinkronizációra. A lépések között
- * eltelt időt a rendszer valós órájából méri, ezért a játék sebessége nem
- * függ attól, hogy az időzítő pontosan milyen gyakran hív.
+ * eltelt időt a rendszer valós órájából méri.
  */
 public class GameLoop {
-    /** A ciklust ütemező Swing időzítő, nagyjából 16 ezredmásodpercenként (körülbelül 60 FPS) hív. */
+    /** A ciklust ütemező Swing időzítő, nagyjából 16 ezredmásodpercenként hív. */
     private Timer timer;
     /** A frissítendő játékvilág, mentés betöltésekor lecserélhető. */
     private GameWorld world;
     /** A minden lépés végén meghívott újrarajzoló művelet. */
     private Runnable repainter;
-    /** Az előző lépés időpontja nanomásodpercben, a {@link System#nanoTime()} szerint. */
-    private long lastTick; // ns
+    /** Az előző lépés időpontja nanomásodpercben, a nanoTime szerint. */
+    private long lastTick;
     /**
      * Egy lépés maximális időtartama másodpercben.
      *
-     * <p>Ha két lépés között ennél több idő telik el (például az ablak
-     * blokkolása miatt), a lépés csak ekkora időt szimulál, hogy az entitások ne
+     * Ha két lépés között ennél több idő telik el (például az ablak
+     * blokkolása miatt, a lépés csak ekkora időt szimulál, hogy az entitások ne
      * ugorjanak nagyot, és ne menjenek át az akadályokon.
      */
     private double dtThreshold; // s
@@ -51,7 +50,7 @@ public class GameLoop {
     /**
      * Végrehajt egy lépést: kiszámolja az eltelt időt, frissíti a világot, majd újrarajzol.
      *
-     * <p>Az eltelt időt másodpercben számolja, és {@link #dtThreshold}
+     * Az eltelt időt másodpercben számolja, és dtThreshold
      * értékre korlátozza. A frissítés előtt a bemenetkezelő aktuális iránya
      * átkerül a játékosra.
      */
@@ -88,7 +87,7 @@ public class GameLoop {
     /**
      * Megadja, hogy a ciklus éppen fut-e.
      *
-     * @return {@code true}, ha az időzítő fut
+     * @return true, ha az időzítő fut
      */
     public boolean isRunning() {
         return timer.isRunning();

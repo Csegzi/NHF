@@ -15,12 +15,12 @@ import com.google.gson.JsonSyntaxException;
 /**
  * A mentések JSON fájlba írását és visszaolvasását végző segédosztály.
  *
- * <p>A szerializálást a Gson könyvtár végzi a {@link SaveData} publikus mezői
+ * <p>A szerializálást a Gson könyvtár végzi a SaveData publikus mezői
  * alapján, tagolt (pretty printing) formában. A fájlkezelés klasszikus
- * bájtfolyamokkal ({@link FileOutputStream}, {@link FileInputStream}) és
+ * bájtfolyamokkal FileOutputStream, FileInputStream és
  * UTF-8 kódolású író-, illetve olvasócsomagolással történik. A folyamokat
- * {@code try}/{@code finally} blokk zárja le hiba esetén is, betöltéskor pedig
- * egy {@code catch} ág a Gson szintaktikai hibáját {@link IOException}
+ * try/finally blokk zárja le hiba esetén is, betöltéskor pedig
+ * egy catch ág a Gson szintaktikai hibáját IOException
  * kivétellé alakítja, így a hívónak csak egyféle ellenőrzött kivételt kell
  * kezelnie.
  */
@@ -35,7 +35,7 @@ public class SaveManager {
     /**
      * JSON formátumban, UTF-8 kódolással kiírja a mentési adatokat a megadott fájlba.
      *
-     * <p>Ha a fájl már létezik, felülírja. Az írót a {@code finally} blokk akkor is
+     * <p>Ha a fájl már létezik, felülírja. Az írót a finally blokk akkor is
      * lezárja, ha az írás közben hiba történik.
      *
      * @param data a kiírandó mentési adatok
@@ -56,15 +56,13 @@ public class SaveManager {
      * Beolvas egy mentést a megadott, UTF-8 kódolású JSON fájlból.
      *
      * <p>A beolvasott adatok tartalmát nem ellenőrzi; azt, hogy a listák
-     * illeszkednek-e a pályához, a {@link nhf.core.GameWorld#fromSaveData(SaveData)}
-     * dönti el. Az olvasót a {@code finally} blokk minden esetben lezárja.
+     * illeszkednek-e a pályához, a fromSaveData
+     * dönti el. Az olvasót a finally blokk minden esetben lezárja.
      *
      * @param file a beolvasandó mentési fájl
-     * @return a fájlból visszaállított mentési adatok, soha nem {@code null}
-     * @throws IOException ha a fájl nem nyitható meg vagy nem olvasható, ha üres
-     *         ({@code "Read file is empty"} üzenettel), vagy ha nem érvényes JSON
-     *         ({@code "Json file damaged"} üzenettel, okként az eredeti Gson
-     *         kivétellel)
+     * @return a fájlból visszaállított mentési adatok, soha nem null}
+     * @throws IOException ha a fájl nem nyitható meg vagy nem olvasható, ha üres, 
+     * vagy ha nem érvényes JSON üzenettel, okként az eredeti Gson kivétellel
      */
     public static SaveData load(File file)throws IOException{
         FileInputStream fis = new FileInputStream(file);

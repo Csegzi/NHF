@@ -10,7 +10,7 @@ import nhf.world.Zone;
  * A pult, amelyen keresztül a játékos a vevőknek eladja az árut.
  *
  * <p>A játékos az eladási zónába lépve a pultra rakja a sor elején álló vevő
- * által kért árut, a vevők a {@link nhf.ai.CustomerQueue} vezérlésével innen
+ * által kért árut, a vevők a CustomerQueue vezérlésével innen
  * vásárolnak, a kifizetett pénz pedig a pulton gyűlik, amíg a játékos a
  * pénzzónába lépve fel nem veszi. A pult szilárd akadály.
  */
@@ -67,7 +67,7 @@ public class Counter extends Entity {
     /**
      * Beállítja a pulton lévő áruk számát; a mentés visszatöltésekor használja a játék.
      *
-     * <p>Az értéket nem korlátozza a {@link #getMaxStock()} értékére.
+     * <p>Az értéket nem korlátozza a getMaxStock értékére.
      *
      * @param stock az új készlet darabszáma
      */
@@ -132,7 +132,7 @@ public class Counter extends Entity {
     /**
      * Árut rak a pultra, legfeljebb a maximális készletig.
      *
-     * <p>A {@link #getMaxStock()} feletti mennyiség elvész, és a metódus nem jelzi,
+     * <p>A getMaxStock feletti mennyiség elvész, és a metódus nem jelzi,
      * hogy mennyi fért el.
      *
      * @param amount a pultra rakandó áruk száma
@@ -146,7 +146,7 @@ public class Counter extends Entity {
     }
 
     /**
-     * Levesz a pultról legfeljebb {@code max} darab árut.
+     * Levesz a pultról legfeljebb max darab árut.
      *
      * <p>Ha nincs elég készlet, a teljes maradékot adja ki, és a készlet nullára csökken.
      *

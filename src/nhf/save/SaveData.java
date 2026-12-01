@@ -13,19 +13,17 @@ import nhf.quest.Quest;
  * <p>Szándékosan csak publikus mezőket tartalmaz, metódusok nélkül, mert a Gson
  * reflexióval, közvetlenül a mezőkből készíti el a JSON-t, és betöltéskor
  * ugyanígy tölti vissza őket. Az objektumot a
- * {@link nhf.core.GameWorld#toSaveData()} tölti ki, és a
- * {@link nhf.core.GameWorld#fromSaveData(SaveData)} alkalmazza.
+ * toSaveData tölti ki, és a fromSaveData alkalmazza.
  *
  * <p>Maga a pálya nem kerül a mentésbe, csak a generálásához használt
- * {@link #seed}. Betöltéskor ebből a pálya ugyanúgy újragenerálódik, és csak a
+ * seed. Betöltéskor ebből a pálya ugyanúgy újragenerálódik, és csak a
  * változó állapotot kell visszaírni rá. Ezért az állapotlisták (kerítések, fák,
  * gépek, fejlesztési zónák, tornyok, küldetések) indexsorrendben követik a világ
- * megfelelő objektumait: a lista {@code i}-edik eleme a pálya {@code i}-edik
+ * megfelelő objektumait: a lista i-edik eleme a pálya i-edik
  * ilyen objektumához tartozik. Az összetartozó párhuzamos listák (például
- * {@link #xBears}, {@link #yBears} és {@link #hps}) azonos hosszúak. A medvék és
+ * xBears, yBears és hps azonos hosszúak. A medvék és
  * a földön lévő tárgyak nem a generált pálya részei, ezeket betöltéskor újonnan
- * hozza létre a világ. A régiók zároltsága kivétel, azt azonosító szerint tárolja
- * a {@link #isLocked} tábla.
+ * hozza létre a világ. A régiók zároltsága kivétel, azt azonosító szerint tárolja a isLocked tábla.
  */
 public class SaveData {
     /** Létrehoz egy üres mentési objektumot. A Gson betöltéskor ezzel hozza létre a példányt, majd kitölti a mezőit. */
@@ -71,7 +69,7 @@ public class SaveData {
     /** A pulton eladásra váró hús mennyisége és a pultnál összegyűlt, még fel nem vett pénz. */
     public int stock, counterMoney;
     //regions
-    /** A régiók zároltsága a régió azonosítója szerint; {@code true}, ha a régió még zárolt. */
+    /** A régiók zároltsága a régió azonosítója szerint; true, ha a régió még zárolt. */
     public Map<String,Boolean> isLocked;
     //updateZones
     /** A fejlesztési zónák pénzköltsége a pálya fejlesztési zónáinak sorrendjében. */
@@ -87,22 +85,22 @@ public class SaveData {
     //bears
     /** Az élő medvék x koordinátája képpontban. */
     public List<Double> xBears;
-    /** Az élő medvék y koordinátája képpontban, az {@link #xBears} sorrendjében. */
+    /** Az élő medvék y koordinátája képpontban, az xBears sorrendjében. */
     public List<Double> yBears;
-    /** Az élő medvék aktuális életereje, az {@link #xBears} sorrendjében. */
+    /** Az élő medvék aktuális életereje, az xBears sorrendjében. */
     public List<Double> hps;
     //ItemDrops
     /** A földön lévő tárgyak x koordinátája képpontban. */
     public List<Double> xItems;
-    /** A földön lévő tárgyak y koordinátája képpontban, az {@link #xItems} sorrendjében. */
+    /** A földön lévő tárgyak y koordinátája képpontban, az xItems sorrendjében. */
     public List<Double> yItems;
-    /** A földön lévő tárgyak típusa, az {@link #xItems} sorrendjében. */
+    /** A földön lévő tárgyak típusa, az xItems sorrendjében. */
     public List<ItemType> itemtypes;
     //towers
     /**
      * Igaz, ha az adott torony már fel van építve, a pálya tornyainak sorrendjében.
      *
-     * <p>Lehet {@code null}, ha a mentés nem tartalmazza ezt a mezőt; ilyenkor a
+     * <p>Lehet null, ha a mentés nem tartalmazza ezt a mezőt; ilyenkor a
      * betöltés egyik tornyot sem építi fel.
      */
     public List<Boolean> towersBuilt;
@@ -120,12 +118,11 @@ public class SaveData {
     public List<Quest.State> states;
     //kutya
     /**
-     * A kutya x koordinátája képpontban, vagy {@code null}, ha a játékosnak nincs kutyája.
+     * A kutya x koordinátája képpontban, vagy null, ha a játékosnak nincs kutyája.
      *
-     * <p>Burkolóosztály ({@link Double}) típusú, hogy a hiányzó kutya
-     * {@code null} értékkel jelölhető legyen.
+     * <p>Burkolóosztály típusú, hogy a hiányzó kutya null értékkel jelölhető legyen.
      */
     public Double dogX;
-    /** A kutya y koordinátája képpontban, vagy {@code null}, ha a játékosnak nincs kutyája. */
+    /** A kutya y koordinátája képpontban, vagy null, ha a játékosnak nincs kutyája. */
     public Double dogY;
 }

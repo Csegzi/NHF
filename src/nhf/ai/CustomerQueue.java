@@ -12,7 +12,7 @@ import nhf.item.ItemType;
 /**
  * A vevők sorát kezelő osztály, amely a pulton keresztül lebonyolítja az eladást.
  *
- * <p>Időközönként új vevő érkezik az ajtóhoz, és beáll a pult előtti sor végére;
+ * Időközönként új vevő érkezik az ajtóhoz, és beáll a pult előtti sor végére;
  * a vevők egyenlő távolságra állnak egymástól. Ha az első vevő odaért, és a
  * pulton van áru, egyenként vásárol a pultról. Amikor megkapta az összes kért
  * darabot, a teljes árat a pultra fizeti, és elhagyja a sort.
@@ -87,17 +87,17 @@ public class CustomerQueue {
     /**
      * Frissíti a sort: új vevőt érkeztet, a sorhelyekre irányítja a vevőket, és lebonyolítja az első vevő vásárlását.
      *
-     * <p>Minden hívás elején nullázza a pult képkockánkénti eladásszámlálóját. Ha
+     * Minden hívás elején nullázza a pult képkockánkénti eladásszámlálóját. Ha
      * lejárt az érkezési időköz és a sor nincs tele, egy új vevő jelenik meg, aki
      * 1-3 darab sült húst kér; ekkor a metódus azonnal visszatér, és ebben a
      * képkockában a sor többi részét nem frissíti. Az első vevő csak akkor vásárol,
      * ha odaért a helyére és a pulton van áru; ha mindet megkapta, a pultra
-     * {@code ár * kért darabszám} pénzt fizet, majd felfelé, aztán balra elhagyja a
+     * ár*kért darab pénzt fizet, majd felfelé, aztán balra elhagyja a
      * pályát.
      *
      * @param dt az előző frissítés óta eltelt idő másodpercben
      * @return az újonnan érkezett vevő, akit a hívónak a világhoz kell adnia, vagy
-     *         {@code null}, ha ebben a képkockában nem érkezett vevő
+     * null ha ebben a képkockában nem érkezett vevő
      */
     public Customer update(double dt){
         counter.clearSoldThisFrame();

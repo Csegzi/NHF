@@ -47,7 +47,7 @@ public class GamePanel extends JPanel {
     /**
      * Kirajzolja a játékvilág kamera által látható részét és a kezelőfelületet.
      *
-     * <p>A világ elemei a grafikus környezet egy {@link Graphics2D} másolatára
+     * <p>A világ elemei a grafikus környezet egy Graphics2D másolatára
      * kerülnek, amelyet a kamera pozíciójával ellentétes irányba told el a metódus,
      * így az elemek a saját világkoordinátáikkal rajzolhatók. A rajzolás sorrendje
      * rétegeket alkot:
@@ -62,12 +62,11 @@ public class GamePanel extends JPanel {
      *       tartalma ne látsszon.</li>
      * </ol>
      *
-     * <p>Végül az eredeti, el nem tolt {@code g} környezetre kerül a kezelőfelület,
-     * a {@link HUD} konstansai szerint: alul középen a játékos életerőcsíkja, a jobb
+     * <p>Végül az eredeti, el nem tolt g környezetre kerül a kezelőfelület,
+     * a HUD konstansai szerint: alul középen a játékos életerőcsíkja, a jobb
      * felső sarokban az aktuális küldetés leírása, haladása és hátralévő ideje
-     * {@code pp:mm} (perc:másodperc) formában. Ha minden küldetés lezárult, a
-     * küldetés helyén erről szóló üzenet jelenik meg. Ha egy háttérkép hiányzik
-     * ({@code null}), egyszínű téglalap helyettesíti.
+     * pp:mm formában. Ha minden küldetés lezárult, a küldetés helyén erről szóló üzenet jelenik meg.
+     * Ha egy háttérkép hiányzik null, egyszínű téglalap helyettesíti.
      *
      * @param g a Swing által átadott grafikus környezet
      */

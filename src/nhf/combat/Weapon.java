@@ -3,8 +3,8 @@ package nhf.combat;
 /**
  * Fegyver, amely adott sebzéssel, hatótávval és újratöltési idővel támad.
  *
- * <p>Egy támadás után a fegyver {@link #getCooldown()} másodpercig nem
- * használható; a hátralévő időt az {@link #update(double)} csökkenti. A játékos
+ * <p>Egy támadás után a fegyver cooldown másodpercig nem
+ * használható; a hátralévő időt az update csökkenti. A játékos
  * kardja és fejszéje, a kutya harapása, a medve karma és a tornyok is ezt
  * használják. A hatótávot a fegyver maga nem ellenőrzi, azt a hívó veti össze a
  * célpont távolságával.
@@ -89,8 +89,8 @@ public class Weapon {
     /**
      * Elindít egy támadást célpont nélkül, ha a fegyver kész.
      *
-     * <p>Siker esetén elindítja az újratöltést. A tornyok így lőnek: a sebzést nem a
-     * fegyver, hanem a kilőtt {@link Projectile} okozza.
+     * Siker esetén elindítja az újratöltést. A tornyok így lőnek: a sebzést nem a
+     * fegyver, hanem a kilőtt Projectile okozza.
      *
      * @return {@code true}, ha a támadás megtörtént
      */
@@ -108,7 +108,7 @@ public class Weapon {
      * <p>A hatótávot nem ellenőrzi, azt a hívónak kell.
      *
      * @param target a megtámadott objektum
-     * @return {@code true}, ha a támadás megtörtént és a célpont sebzést kapott
+     * @return true, ha a támadás megtörtént és a célpont sebzést kapott
      */
     public boolean attack(Damageable target){
         if(tryFire()){

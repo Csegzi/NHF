@@ -9,9 +9,9 @@ import nhf.ui.Assets;
  * A bázison belül megépíthető tábortűz, amely megépítés után gyógyító zónát aktivál.
  *
  * <p>A tábortűz a pálya létrehozásakor már létezik, de megépítetlen állapotban: ilyenkor
- * nem szilárd ({@link #isSolid()} hamis), csak a körvonala látszik, és a hozzá tartozó
- * {@link HealZone} inaktív. A megépítést egy {@code CAMPFIRE_BUILD} típusú fejlesztési
- * zóna váltja ki a {@link #setBuilt()} hívásával. Így nem kell futás közben új
+ * nem szilárd isSolid hamis, csak a körvonala látszik, és a hozzá tartozó
+ * HealZone} inaktív. A megépítést egy CAMPFIRE_BUILD típusú fejlesztési
+ * zóna váltja ki a setBuilt hívásával. Így nem kell futás közben új
  * entitást a pályához adni, és a mentésből elég egy logikai értéket visszaállítani.
  */
 public class Campfire extends Entity{
@@ -35,7 +35,7 @@ public class Campfire extends Entity{
     /**
      * Létrehoz egy megépítetlen tábortüzet a megadott helyen.
      *
-     * <p>A méret mindig {@link #CAMPFIRE_WIDTH} x {@link #CAMPFIRE_HEIGHT} pixel.
+     * <p>A méret mindig CAMPFIRE_WIDTH x CAMPFIRE_HEIGHT pixel.
      * A kapott gyógyító zónát a konstruktor nem aktiválja, az csak a megépítéskor kapcsol be.
      *
      * @param x a bal felső sarok x koordinátája pixelben
@@ -92,7 +92,7 @@ public class Campfire extends Entity{
     /**
      * Kirajzolja a tábortüzet az aktuális állapotának megfelelően.
      *
-     * <p>Megépített állapotban a {@code CAMPFIRE} képet rajzolja ki, vagy ha az nem töltődött be,
+     * <p>Megépített állapotban a CAMPFIRE képet rajzolja ki, vagy ha az nem töltődött be,
      * egy piros kitöltött téglalapot. Megépítetlen állapotban csak egy piros körvonalat rajzol,
      * amely jelzi a leendő tábortűz helyét.
      *

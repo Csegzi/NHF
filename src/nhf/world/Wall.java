@@ -43,7 +43,7 @@ public class Wall extends Entity {
     public void update(double dt){}
     
     /**
-     * Kirajzolja a falat a {@code WALL} képpel, vagy ha az nem töltődött be, sötétszürke téglalappal.
+     * Kirajzolja a falat a WALL képpel, vagy ha az nem töltődött be, sötétszürke téglalappal.
      *
      * @param g a grafikus környezet, amelyre rajzol
      */

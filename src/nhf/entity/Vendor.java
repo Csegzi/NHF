@@ -7,18 +7,14 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 
 /**
- * Az árus, a bázis mellett álló statikus figura, akinél páncélt és kutyát lehet vásárolni.
- * <p>
- * Az árus csak díszlet: nem mozog, nem akadály, és nincs saját logikája. A
- * vásárlást a mellé helyezett fejlesztési zónák intézik (a kutya vásárlása
- * tőle balra, a páncélé tőle jobbra), amelyek az árus pozíciójához igazodnak.
+ * Az árus, a bázis mellett áll, akinél páncélt és kutyát lehet vásárolni.
+ * Az árus csak díszlet: nem mozog, nem akadály, és nincs saját logikája.
+ * A vásárlást a mellé helyezett fejlesztési zónák intézik, amelyek az árus pozíciójához igazodnak.
  */
 public class Vendor extends Entity {
     /**
      * Létrehozza az árust a bázis jobb szélétől 70 pixelre, a pálya tetején.
-     * <p>
-     * A pozíció {@code y = 0}, a méret 25 × 50 pixel; mindkettő rögzített érték,
-     * mert a pálya elrendezése sem változik.
+     * A pozíció y = 0, a méret 25 × 50 pixel; mindkettő rögzített érték.
      */
     public Vendor(){
         super(Level.BASE_X+Level.BASE_WIDTH+70,0,25,50);
@@ -26,7 +22,7 @@ public class Vendor extends Entity {
 
     /**
      * Az árus nem szilárd akadály, így a játékos áthaladhat rajta.
-     * @return mindig {@code false}
+     * @return mindig false
      */
     @Override 
     public boolean isSolid(){
@@ -34,7 +30,7 @@ public class Vendor extends Entity {
     }
 
     /**
-     * Nem csinál semmit, mert az árus statikus, és nincs változó állapota.
+     * Nem csinál semmit.
      * @param dt az előző frissítés óta eltelt idő másodpercben, itt nincs felhasználva
      */
     @Override 
@@ -44,7 +40,6 @@ public class Vendor extends Entity {
 
     /**
      * Kirajzolja az árust a saját pozíciójában és méretében.
-     * <p>
      * Ha a kép nem töltődött be, sárga téglalapot rajzol helyette.
      * @param g a rajzoláshoz használt grafikus kontextus
      */

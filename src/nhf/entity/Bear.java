@@ -11,29 +11,23 @@ import nhf.world.Fence;
 
 /**
  * A jegesmedve, a játék ellenséges lénye, amely a kerítéseket és a játékost támadja.
- * <p>
- * A célpontot nem a medve választja, hanem a játékvilág minden képkockában:
+ * A célpontot nem a medve választja, hanem a világ minden képkockában:
  * alapesetben a legközelebbi kerítést, de ha az élő játékos legfeljebb
- * {@link #AGRO_DISTANCE} pixelre van, akkor a játékost. A medve a
- * {@link Creature#moveTowards(double, double, double)} segítségével közelít a
- * célponthoz, hatótávon belül pedig a karmaival sebzi. Ha az életereje elfogy,
- * a játékvilág eltávolítja, és nyers húst dob a helyére.
+ * AGRO_DISTANCE pixelre van, akkor a játékost. A medve a
+ * moveTowards segítségével megy a célponthoz, hatótávon belül pedig a karmaival sebzi.
+ * Ha az életereje elfogy, a világ eltávolítja, és nyers húst dob a helyére.
  */
 public class Bear extends Creature implements Damageable {
     /**
-     * A medve szélessége pixelben.
+     * A medve szélessége.
      */
     public static final double BEAR_WIDTH = 80;
     /**
-     * A medve magassága pixelben.
+     * A medve magassága.
      */
     public static final double BEAR_HEIGHT = 40;
     /**
-     * Az a távolság pixelben, amelyen belül a medve a játékost választja célpontnak a kerítés helyett.
-     * <p>
-     * A távolság a befoglaló téglalapok közötti rés
-     * ({@link Entity#distanceBetween(Entity, Entity)}). A célpontváltást a
-     * játékvilág végzi, a medve ezt a konstanst nem használja közvetlenül.
+     * Az a távolság, amelyen belül a medve a játékost választja célpontnak.
      */
     public static final double AGRO_DISTANCE = 200;
 
@@ -46,20 +40,16 @@ public class Bear extends Creature implements Damageable {
      */
     private Weapon claws;
     /**
-     * Az aktuális célpont, amely felé a medve halad és amelyet támad, vagy {@code null}, ha nincs.
-     * <p>
-     * A mező típusa {@link Entity}, de a {@link #setTarget} generikus korlátja
-     * garantálja, hogy a célpont {@link Damageable} is, ezért az
-     * {@link #update(double)} biztonságosan átalakíthatja a támadáshoz.
+     * Az aktuális célpont, amely felé a medve halad és amelyet támad, vagy null, ha nincs.
+     * A mező típusa Entity, de a setTarget garantálja, hogy a célpont Damageable is.
      */
     private Entity target;
 
     /**
      * Létrehoz egy medvét a megadott pozícióban.
-     * <p>
      * A medve sebessége 60 pixel/másodperc, életereje 50, kezdetben nincs célpontja.
-     * @param x a bal felső sarok x koordinátája pixelben
-     * @param y a bal felső sarok y koordinátája pixelben
+     * @param x a bal felső sarok x koordinátája
+     * @param y a bal felső sarok y koordinátája
      */
     public Bear(double x, double y){
         super(x,y,BEAR_WIDTH,BEAR_HEIGHT,60);
@@ -76,7 +66,7 @@ public class Bear extends Creature implements Damageable {
     }
 
     /**
-     * Visszaadja a medve karmait, vagyis a támadáshoz használt fegyvert.
+     * Visszaadja a medve karmait.
      * @return a medve fegyvere
      */
     public Weapon getClaws(){
@@ -85,7 +75,7 @@ public class Bear extends Creature implements Damageable {
 
     /**
      * Visszaadja a medve aktuális célpontját.
-     * @return a célpont, vagy {@code null}, ha nincs
+     * @return a célpont, vagy null, ha nincs
      */
     public Entity getTarget(){
         return target;
@@ -93,8 +83,8 @@ public class Bear extends Creature implements Damageable {
 
     /**
      * Beállítja a medve célpontját.
-     * @param <T> a célpont típusa, amely egyszerre {@link Entity} és {@link Damageable}, hogy követhető és sebezhető legyen
-     * @param f az új célpont, vagy {@code null}, ha a medvének meg kell állnia
+     * @param <T> a célpont típusa, amely egyszerre Entity és Entity, hogy követhető és sebezhető legyen
+     * @param f az új célpont
      */
     public <T extends Entity&Damageable> void setTarget(T f){
         target = f;
@@ -102,7 +92,7 @@ public class Bear extends Creature implements Damageable {
 
     /**
      * A medve nem szilárd akadály, így más entitások áthaladhatnak rajta.
-     * @return mindig {@code false}
+     * @return mindig false
      */
     @Override 
     public boolean isSolid(){
@@ -110,11 +100,9 @@ public class Bear extends Creature implements Damageable {
     }
 
     /**
-     * {@inheritDoc}
-     * <p>
-     * Csökkenti a karmok újratöltési idejét. Ha nincs célpont, a medve megáll
-     * (az irányvektor nullázódik). Ha a célpont hatótávon belül van, a medve
-     * megtámadja, és ebben a képkockában nem mozog; egyébként a célpont
+     * Csökkenti a karmok újratöltési idejét. Ha nincs célpont, a medve megáll.
+     * Ha a célpont hatótávon belül van, a medve megtámadja,
+     * és ebben a frameben nem mozog; egyébként a célpont
      * középpontja felé halad.
      * @param dt az előző frissítés óta eltelt idő másodpercben
      */
@@ -136,10 +124,8 @@ public class Bear extends Creature implements Damageable {
     }
     /**
      * Kirajzolja a medvét a haladási iránynak megfelelő képpel.
-     * <p>
-     * Jobbra haladáskor ({@code dirX > 0}) a jobbra néző, minden más esetben, álló
-     * helyzetben is, a balra néző képet használja. Ha a kép nem töltődött be, fehér
-     * téglalapot rajzol helyette.
+     * Jobbra haladáskor a jobbra néző, minden más esetben, a balra néző képet használja.
+     * Ha a kép nem töltődött be, fehér téglalapot rajzol helyette.
      * @param g a rajzoláshoz használt grafikus kontextus
      */
     @Override 

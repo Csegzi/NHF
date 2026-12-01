@@ -10,27 +10,26 @@ import java.awt.event.ActionEvent;
 /**
  * A mozgásbillentyűk (WASD és a nyilak) állapotát követő bemenetkezelő.
  *
- * <p>Az osztály nem közvetlenül mozgatja a játékost, csak azt tárolja, hogy
+ * Az osztály nem közvetlenül mozgatja a játékost, csak azt tárolja, hogy
  * melyik irány billentyűje van éppen lenyomva. A játékciklus minden
- * képkockában lekérdezi a {@link #getDirX()} és {@link #getDirY()} értékét,
- * így a mozgás független a billentyűzet ismétlési sebességétől.
+ * képkockában lekérdezi a getDirX és getDirY értékét.
  */
 public class InputHandler {
-    /** Létrehoz egy billentyűkezelőt, amelyben kezdetben egyik irány sincs lenyomva. */
-    public InputHandler() {
-    }
-
     /**
-     * Az egyes irányok billentyűinek lenyomott állapota ({@code true}, ha a billentyű le van nyomva).
+     * Az egyes irányok billentyűinek lenyomott állapota.
      *
      * <p>A mezők csomagszintű láthatóságúak, így az egységtesztek közvetlenül beállíthatják őket.
      */
     boolean up, down, left, right;
+    /** Létrehoz egy billentyűkezelőt, amelyben kezdetben egyik irány sincs lenyomva. */
+    public InputHandler() {
+    }
+
 
     /**
      * Beállítja a felfelé mozgás billentyűjének állapotát.
      *
-     * @param up {@code true}, ha a billentyű le van nyomva
+     * @param up true, ha a billentyű le van nyomva
      */
     public void setUp(boolean up) {
         this.up = up;
@@ -39,7 +38,7 @@ public class InputHandler {
     /**
      * Beállítja a lefelé mozgás billentyűjének állapotát.
      *
-     * @param down {@code true}, ha a billentyű le van nyomva
+     * @param down true, ha a billentyű le van nyomva
      */
     public void setDown(boolean down) {
         this.down = down;
@@ -48,7 +47,7 @@ public class InputHandler {
     /**
      * Beállítja a jobbra mozgás billentyűjének állapotát.
      *
-     * @param right {@code true}, ha a billentyű le van nyomva
+     * @param right true, ha a billentyű le van nyomva
      */
     public void setRight(boolean right) {
         this.right = right;
@@ -57,7 +56,7 @@ public class InputHandler {
     /**
      * Beállítja a balra mozgás billentyűjének állapotát.
      *
-     * @param left {@code true}, ha a billentyű le van nyomva
+     * @param left true, ha a billentyű le van nyomva
      */
     public void setLeft(boolean left) {
         this.left = left;
@@ -69,7 +68,7 @@ public class InputHandler {
      * <p>Ha a bal és a jobb irány egyszerre le van nyomva, a kettő kioltja
      * egymást, és az eredmény 0.
      *
-     * @return {@code -1} balra, {@code 1} jobbra, {@code 0} ha nincs vízszintes mozgás
+     * @return -1 balra, 1 jobbra, 0 ha nincs vízszintes mozgás
      */
     public int getDirX() {
         int l = left ? 1 : 0;
@@ -84,21 +83,21 @@ public class InputHandler {
      * felfelé mozgás negatív értéket ad. Ha a fel és a le irány egyszerre le
      * van nyomva, az eredmény 0.
      *
-     * @return {@code -1} felfelé, {@code 1} lefelé, {@code 0} ha nincs függőleges mozgás
+     * @return -1 felfelé, 1 lefelé, 0 ha nincs függőleges mozgás
      */
     public int getDirY() {
         int u = up ? 1 : 0;
         int d = down ? 1 : 0;
-        return d - u; // y lefele no
+        return d - u;
     }
 
     /**
      * Regisztrálja a mozgásbillentyűket a megadott komponensen.
      *
      * <p>A WASD és a nyílbillentyűk lenyomás és felengedés eseményeit a
-     * komponens {@link InputMap}-jébe és {@link ActionMap}-jébe veszi fel.
-     * {@code KeyListener} helyett billentyű-hozzárendeléseket (key bindings)
-     * használ a {@link JComponent#WHEN_IN_FOCUSED_WINDOW} feltétellel, így a
+     * komponens InputMap-jébe és ActionMap-jébe veszi fel.
+     * KeyListener helyett billentyű-hozzárendeléseket (key bindings)
+     * használ a WHEN_IN_FOCUSED_WINDOW feltétellel, így a
      * bemenet akkor is működik, ha nem maga a komponens, hanem az ablak egy
      * másik eleme birtokolja a fókuszt. Egy irányhoz tartozó két billentyű
      * ugyanazt az állapotot állítja, ezért bármelyik felengedése megállítja az
@@ -135,23 +134,19 @@ public class InputHandler {
         actmap.put("right.released", action(() -> setRight(false)));
     }
 
-    // runnablebol action
     /**
-     * Egy {@link Runnable}-t {@link AbstractAction}-né alakít.
+     * Egy Runnable-t AbstractAction-né alakít.
      *
-     * <p>Az {@link ActionMap} csak {@code Action} objektumokat fogad, ez a
-     * segédmetódus teszi lehetővé, hogy a hozzárendeléseket rövid lambdákkal
-     * lehessen megadni.
+     * Az ActionMap csak Action objektumokat fogad, ez a
+     * segédmetódus teszi lehetővé, hogy a hozzárendeléseket lambdákkal lehessen megadni.
      *
      * @param r a művelet, amelyet az akció kiváltásakor le kell futtatni
-     * @return az új akció, amely meghívásakor lefuttatja {@code r}-t
+     * @return az új akció, amely meghívásakor lefuttatja r-t
      */
     private static AbstractAction action(Runnable r) {
         return new AbstractAction() {
             /**
-             * {@inheritDoc}
-             *
-             * <p>Itt egyszerűen lefuttatja a burkolt {@link Runnable}-t, az eseményt figyelmen kívül hagyja.
+             * Itt lefuttatja a burkolt Runnable-t, az eseményt figyelmen kívül hagyja.
              *
              * @param e a kiváltó esemény, nem használjuk
              */

@@ -39,24 +39,23 @@ import nhf.combat.Projectile;
 /**
  * A játékvilág teljes állapota és a képkockánkénti játéklogika.
  *
- * <p>Ez az osztály fogja össze a játékost, a pályát ({@link Level}), a
- * medvéket, a földön heverő tárgyakat, a vásárlókat, a fejlesztési zónákat és
- * a küldetéseket. Az {@link #update(double)} metódus egy képkocka alatt
+ * <p>Ez az osztály fogja össze a játékost, a pályát, a
+ * medvéket, a földön lévő tárgyakat, a vásárlókat, a fejlesztési zónákat és
+ * a küldetéseket. Az update metódus egy képkocka alatt
  * végrehajtja az összes interakciót: mozgást és ütközést, célzást és harcot,
  * a gépek kiszolgálását, az eladást, a fejlesztések vásárlását és a tárgyak
  * felvételét.
  *
- * <p>Új entitások nem közvetlenül kerülnek a listákba, hanem egy várakozó
- * listába ({@link #addEntity(Entity)}), és csak a képkocka végén, a
- * {@link #flushPending()} hívásakor kerülnek be. Az eltávolítandó entitások
- * hasonlóan csak megjelölést kapnak, és szintén ekkor törlődnek. Erre azért
- * van szükség, mert a frissítés közben a listákon iterálunk, és az iteráció
- * közbeni módosítás {@code ConcurrentModificationException}-t okozna.
+ * Új entitások nem közvetlenül kerülnek a listákba, hanem egy várakozó
+ * listába, és csak a képkocka végén, a hívásakor kerülnek be.
+ * Az eltávolítandó entitások hasonlóan csak megjelölést kapnak,és szintén ekkor törlődnek.
+ * Erre azért van szükség, mert a frissítés közben a listákon iterálunk, és az iteráció
+ * közbeni módosítás kivételt-t okozna.
  *
- * <p>A pálya statikus elemei (kerítések, tornyok, fák, tábortűz) sosem
+ * A pálya statikus elemei (kerítések, tornyok, fák, tábortűz) sosem
  * törlődnek a listákból. A lerombolt kerítések és a még fel nem épített
- * tornyok, tábortűz a listában maradnak, csak az {@code isSolid()} metódusuk
- * ad {@code false} értéket, így az ütközésvizsgálat átengedi rajtuk az
+ * tornyok, tábortűz a listában maradnak, csak az isSolid metódusuk
+ * ad false értéket, így az ütközésvizsgálat átengedi rajtuk az
  * entitásokat, és később ugyanaz az objektum újraépíthető. A kivágott fa
  * tönkként marad a listában, és idővel újranő.
  */
@@ -68,7 +67,7 @@ public class GameWorld {
      *
      * <p>Tartalmazza a játékost, a pálya akadályait, az árust, a medvéket, a
      * földön lévő tárgyakat, a lövedékeket, a vásárlókat és a kutyát. Csak a
-     * {@link #flushPending()} módosítja, iteráció közben soha.
+     * flushPending módosítja, iteráció közben soha.
      */
     private List<Entity> entities;
     /** A pálya, amely a statikus elemeket (kerítések, gépek, fák, tornyok, régiók) tartalmazza. */
@@ -80,21 +79,21 @@ public class GameWorld {
     /**
      * Az aktuális képkockában létrehozott, még fel nem vett entitások.
      *
-     * <p>A frissítés közben keletkező entitások (medvék, tárgyak, lövedékek,
-     * vásárlók) ide kerülnek, és csak a {@link #flushPending()} teszi át őket a
+     * A frissítés közben keletkező entitások (medvék, tárgyak, lövedékek,
+     * vásárlók) ide kerülnek, és csak a flushPending teszi át őket a
      * valódi listákba, így nem módosul az a lista, amelyen éppen iterálunk.
      */
     private List<Entity> pending;
     /**
      * Az élő medvék külön, típusos listája.
      *
-     * <p>Ugyanezek az objektumok az {@link #entities} listában is szerepelnek,
+     * <p>Ugyanezek az objektumok az entities listában is szerepelnek,
      * a külön lista a célkereséshez és a spawnoláshoz kell, hogy ne kelljen
-     * minden alkalommal típus szerint szűrni. A {@link #flushPending()} tartja
+     * minden alkalommal típus szerint szűrni. A flushPending tartja
      * szinkronban.
      */
     private List<Bear> bears;
-    /** A földön heverő, felvehető tárgyak külön, típusos listája, amelyet a {@link #flushPending()} tart szinkronban. */
+    /** A földön heverő, felvehető tárgyak külön, típusos listája, amelyet a flushPending tart szinkronban. */
     private List<ItemDrop> drops;
     /** A medvék időzített létrehozásáért felelős objektum. */
     private Spawner spawner;
@@ -103,7 +102,7 @@ public class GameWorld {
     /**
      * Az összes fejlesztési zóna, ahol a játékos pénzzel vagy deszkával fizethet.
      *
-     * <p>Ez ugyanaz a listaobjektum, amelyet a {@link Level#getUpgradeZones()}
+     * <p>Ez ugyanaz a listaobjektum, amelyet a upgradeZones
      * ad vissza, a konstruktor ebbe veszi fel a páncél, a kard és a fejsze
      * zónáját is. A mentés a zónák sorrendje alapján párosítja az adatokat,
      * ezért a sorrend nem változhat.
@@ -112,8 +111,8 @@ public class GameWorld {
     /**
      * A pálya generálásához használt mag.
      *
-     * <p>A mentés csak ezt tárolja a pálya elrendezéséből. Ugyanazzal a maggal a
-     * {@link Level} ugyanoda helyezi a fákat, így betöltéskor a fák
+     * A mentés csak ezt tárolja a pálya elrendezéséből. Ugyanazzal a seeddel a
+     * Level ugyanoda helyezi a fákat, így betöltéskor a fák
      * újragenerálhatók, és csak az állapotukat kell visszaállítani.
      */
     private long seed;
@@ -127,7 +126,7 @@ public class GameWorld {
      * akadályai és az árus bekerülnek az entitások közé, és a konstruktor
      * létrehozza a páncél, a kard és a fejsze fejlesztési zónáját a játékos
      * aktuális szintjének árával. A medvék spawnolása nem a magból, hanem egy
-     * új, véletlen {@link Random} példányból dolgozik, ezért az nem
+     * új, véletlen példányból dolgozik, ezért az nem
      * reprodukálható.
      *
      * @param seed a pálya generálásához használt mag
@@ -158,8 +157,8 @@ public class GameWorld {
     /**
      * Felvesz egy entitást a világba a képkocka végén.
      *
-     * <p>Az entitás először a várakozó listába kerül, és csak a következő
-     * {@link #flushPending()} híváskor válik a világ részévé. Így a metódus
+     * Az entitás először a várakozó listába kerül, és csak a következő
+     * flushPending híváskor válik a világ részévé. Így a metódus
      * biztonságosan hívható a frissítés közben is, az entitások bejárása alatt.
      *
      * @param e a felveendő entitás
@@ -171,9 +170,9 @@ public class GameWorld {
     /**
      * Végrehajtja a képkocka alatt összegyűlt hozzáadásokat és törléseket.
      *
-     * <p>Kitörli a listákból az eltávolításra megjelölt entitásokat, majd
+     * Kitörli a listákból az eltávolításra megjelölt entitásokat, majd
      * felveszi a várakozó entitásokat. A medvék és a tárgyak a típusos
-     * listákba is bekerülnek. Az {@link #update(double)} végén fut, amikor
+     * listákba is bekerülnek. Az update végén fut, amikor
      * már egyik listán sem iterálunk.
      */
     private void flushPending(){
@@ -203,8 +202,8 @@ public class GameWorld {
     /**
      * Visszaadja a világ összes entitását csak olvasható nézetként.
      *
-     * <p>A nézet nem módosítható, hogy kívülről ne lehessen megkerülni az
-     * {@link #addEntity(Entity)} késleltetett hozzáadását.
+     * A nézet nem módosítható, hogy kívülről ne lehessen megkerülni az
+     * Entity késleltetett hozzáadását.
      *
      * @return az entitások nem módosítható listája
      */
@@ -265,7 +264,7 @@ public class GameWorld {
      * <ol>
      * <li>A kutya a 200 pixelen belüli legközelebbi medvét célozza. Minden
      * medve alapból a legközelebbi kerítést célozza, de ha az élő játékos
-     * {@link Bear#AGRO_DISTANCE} távolságon belül van, akkor őt.</li>
+     * AGRO_DISTANCE távolságon belül van, akkor őt.</li>
      * <li>Minden entitás frissül. A mozgó entitásokat az ütközéskezelő
      * visszatolja az akadályokból. Ha egy lény mozogni próbált, de a pozíciója
      * nem változott, akadályozottnak jelöljük az adott tengelyen.</li>
@@ -289,7 +288,7 @@ public class GameWorld {
      * <li>A játékos felveszi az érintett tárgyakat, ha van hely a hátizsákjában,
      * a gyógyító zónák gyógyítják, és a küldetések frissülnek. Teljesített
      * küldetésért a játékos szintet lép.</li>
-     * <li>Végül a {@link #flushPending()} végrehajtja a képkocka alatt
+     * <li>Végül a flushPending végrehajtja a képkocka alatt
      * összegyűlt hozzáadásokat és törléseket, és a kamera a játékos felé mozdul.</li>
      * </ol>
      *
@@ -613,8 +612,8 @@ public class GameWorld {
      * gépek, a pult, a régiók, a fejlesztési zónák, a medvék, a tárgyak, a
      * tornyok, a tábortűz és a küldetések állapotát, valamint a kutya
      * pozícióját. A listák elemei a pálya megfelelő listáinak sorrendjét
-     * követik, a {@link #fromSaveData(SaveData)} index alapján párosítja őket.
-     * Ha nincs kutya, a pozíciója {@code null}.
+     * követik, a fromSaveData index alapján párosítja őket.
+     * Ha nincs kutya, a pozíciója null.
      *
      * @return az állapotot tartalmazó, Gsonnal szerializálható mentési objektum
      */
@@ -715,11 +714,9 @@ public class GameWorld {
      * <p>Először a mentett maggal létrehoz egy új világot, így a pálya
      * elrendezése (a fák helye is) ugyanaz lesz, mint mentéskor. Ezután
      * felülírja a változó állapotot, a listák elemeit index alapján párosítva.
-     * A medvék, a tárgyak és a kutya az {@link #addEntity(Entity)} metóduson
-     * keresztül kerülnek be, ezért a végén a {@link #flushPending()} azonnal
-     * felveszi őket, hogy a visszaadott világ teljes legyen. A
-     * {@code towersBuilt} mező hiányozhat egy régebbi mentésből, ezt a
-     * metódus kezeli.
+     * A medvék, a tárgyak és a kutya az addEntity metóduson
+     * keresztül kerülnek be, ezért a végén a flushPending azonnal
+     * felveszi őket, hogy a visszaadott világ teljes legyen.
      *
      * @param data a betöltött mentési adatok
      * @return a mentett állapotnak megfelelő új játékvilág

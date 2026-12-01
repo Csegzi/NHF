@@ -3,7 +3,7 @@ package nhf.combat;
 /**
  * A páncél egy szintje: a szinthez tartozó sebzéscsökkentés és a következő szint ára.
  *
- * <p>A játékos páncélszintjei egy listában vannak, és az aktuális szint ára az,
+ * A játékos páncélszintjei egy listában vannak, és az aktuális szint ára az,
  * amennyibe a következő szintre lépés kerül. Ezért a legmagasabb szint ára 0.
  */
 public class ArmorLevel {

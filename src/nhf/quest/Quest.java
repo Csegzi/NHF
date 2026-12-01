@@ -3,10 +3,10 @@ package nhf.quest;
 /**
  * Egy időkorlátos küldetés, amelyben adott idő alatt adott számú eseményt kell teljesíteni.
  *
- * <p>A küldetés egyszerű állapotgépként működik ({@link State}): létrehozáskor
- * {@link State#WAITING}, a {@link #start()} után {@link State#ACTIVE}, majd
- * {@link State#COMPLETED}, ha a haladás eléri a célt, vagy {@link State#FAILED},
- * ha előbb lejár az idő. Az eseményeket a {@link QuestManager} továbbítja, és
+ * <p>A küldetés egyszerű állapotgépként működik State: létrehozáskor
+   WAITING, a start után ACTIVE, majd
+ * COMPLETED, ha a haladás eléri a célt, vagy FAILED,
+ * ha előbb lejár az idő. Az eseményeket a QuestManager továbbítja, és
  * csak aktív küldetés számolja őket. A setterekre a mentés visszatöltésekor van
  * szükség.
  */
@@ -15,7 +15,7 @@ public class Quest {
     private final QuestType type;
     /** A teljesítésre adott teljes idő másodpercben. */
     private final double time;
-    /** A hátralévő idő másodpercben; a {@link #start()} állítja a teljes időre, és csak aktív állapotban csökken. */
+    /** A hátralévő idő másodpercben; a start állítja a teljes időre, és csak aktív állapotban csökken. */
     private double timeLeft;
     /** A teljesítéshez szükséges események száma. */
     private final int target;
@@ -37,7 +37,7 @@ public class Quest {
         /**
          * Visszaadja az állapot magyar feliratát.
          *
-         * @return a felirat, például {@code "Folyamatban"}
+         * @return a felirat
          */
         public String getLabel(){return label;}
     }
@@ -45,7 +45,7 @@ public class Quest {
     /**
      * Létrehoz egy várakozó állapotú küldetést.
      *
-     * <p>Az idő és a haladás csak a {@link #start()} hívásakor indul.
+     * <p>Az idő és a haladás csak a start hívásakor indul.
      *
      * @param type a küldetés típusa, vagyis a számolt esemény
      * @param time a teljesítésre adott idő másodpercben
@@ -124,7 +124,7 @@ public class Quest {
     /**
      * Megadja, hogy a küldetés elbukott-e.
      *
-     * @return {@code true}, ha az állapot {@link State#FAILED}
+     * @return {@code true}, ha az állapot FAILED
      */
     public boolean isFailed(){
         return state == State.FAILED;

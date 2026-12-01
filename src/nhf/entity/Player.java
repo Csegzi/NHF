@@ -16,34 +16,26 @@ import nhf.item.ItemType;
 import nhf.ui.Assets;
 
 /**
- * A játékos által irányított karakter, aki harcol, fát vág, tárgyakat cipel és pénzt gyűjt.
- * <p>
- * A játékos közvetlenül az {@link Entity} leszármazottja, nem a
- * {@link Creature} osztályé, mert a mozgási irányát a billentyűzet adja
- * ({@link #setDirection(double, double)}), nem saját célkövetés. A támadást sem
- * maga indítja: a játékvilág minden képkockában kiválasztja a kard hatótávján
+ * A játékos által irányított karakter, aki harcol, fát vág, tárgyakat és pénzt gyűjt.
+ * A játékos az Entity leszármazottja, nem a
+ * Creature osztályé, mert a mozgási irányát a billentyűzet adja.
+ * A támadást sem maga indítja: a játékvilág minden képkockában kiválasztja a kard hatótávján
  * belüli legközelebbi medvét, ennek hiányában a fejsze hatótávján belüli
- * legközelebbi fát, és a megfelelő fegyverrel sebzi.
- * <p>
+ * legközelebbi fát, és a hozzá tartozó fegyverrel sebzi.
  * Fejlesztések: a kard, a fejsze és a páncél egy-egy rögzített, ötelemű
- * szintlistából választódik ({@link #getSwordList()}, {@link #getAxeList()},
- * {@link #getArmorList()}). A lista i-edik eleme az i-edik szint fegyverét,
+ * szintlistából választódik. A lista i-edik eleme az i-edik szint fegyverét,
  * illetve védelmét tartalmazza, az ára pedig a következő szintre lépés
- * költsége; az utolsó szint ára 0, mert onnan nincs továbblépés. A fejsze
- * nulladik szintjén nincs fejsze ({@code null}), ott az ár magát a fejsze
- * megvásárlását jelenti; a játékos az első fejszeszinttel indul.
- * <p>
- * Animáció: a {@link nhf.ui.Assets#PLAYER} tömb sorai a páncélszintek, oszlopai
- * a képkockák a betöltés sorrendjében (álló, négy séta, támadás). A kirajzolt
- * sor mindig az aktuális páncélszint, így a páncél megvásárlása a megjelenést
- * is megváltoztatja. A {@link #render(Graphics2D)} ütés után az 5-ös oszlopot,
- * séta közben a 0–3 oszlopokat {@link #frameTime} másodpercenként váltogatva,
- * álló helyzetben a 0-s oszlopot rajzolja. Balra nézéskor a kép tükrözve
- * jelenik meg.
+ * költsége; az utolsó szint ára 0, mert onnan nincs továbblépés.
+ * A fejsze nulladik szintjén nincs fejsze, ott az ár magát a fejsze megvásárlását jelenti.
+ * Animáció: Az Assert PLAYERT tömb sorai a páncélszintek, oszlopai
+ * a framek a betöltés sorrendjében (álló, négy frame séta, támadás). A kirajzolt
+ * sor mindig az aktuális páncélszint, így a páncél a kinézetet is megváltoztatja. 
+ * A render ütés után az 5-ös oszlopot, séta közben a 1–4 oszlopokat másodpercenként váltogatva,
+ * álló helyzetben a 0-s oszlopot rajzolja. A kinézet megkülönbözteti a jobbra illetve balra nézést.
  */
 public class Player extends Entity implements Damageable{
     /**
-     * A játékos mozgási sebessége pixel/másodpercben.
+     * A játékos mozgási sebessége.
      */
     private double v = 200;
     /**
@@ -51,15 +43,15 @@ public class Player extends Entity implements Damageable{
      */
     private boolean facingRight;
     /**
-     * A mozgási irányvektor x komponense; az irányvektor hossza 1, vagy álló játékosnál 0.
+     * Az irányvektor x komponense; az irányvektor hossza 1, vagy álló játékosnál 0.
      */
     private double dirX = 0;
     /**
-     * A mozgási irányvektor y komponense; az irányvektor hossza 1, vagy álló játékosnál 0.
+     * Az irányvektor y komponense; az irányvektor hossza 1, vagy álló játékosnál 0.
      */
     private double dirY = 0;
     /**
-     * A játékvilág által kiválasztott aktuális célpont, egy medve vagy egy fa, vagy {@code null}.
+     * A világ által kiválasztott aktuális célpont, medve, fa, vagy null.
      */
     private Entity target;
     /**
@@ -75,11 +67,11 @@ public class Player extends Entity implements Damageable{
      */
     private int swordLevel;
     /**
-     * A fejsze szintjei; a nulladik szint fegyvere {@code null}, ami azt jelenti, hogy még nincs fejsze.
+     * A fejsze szintjei; a nulladik szint fegyvere null, tehát még nincs fejsze.
      */
     private List<WeaponLevel> axelist;
     /**
-     * A jelenleg használt fejsze, vagy {@code null}, ha a játékosnak nincs fejszéje.
+     * A jelenleg használt fejsze.
      */
     private Weapon axe;
     /**
@@ -87,7 +79,7 @@ public class Player extends Entity implements Damageable{
      */
     private int axeLevel;
     /**
-     * A hátizsák, amelyben a játékos a felvett tárgyakat cipeli.
+     * A hátizsák, amelyben a játékos a felvett tárgyakat viszi.
      */
     private Backpack backpack = new Backpack();
     /**
@@ -111,38 +103,35 @@ public class Player extends Entity implements Damageable{
      */
     private List<ArmorLevel> armorlist;
     /**
-     * A játékos kutyája, vagy {@code null}, ha még nem vásárolt.
+     * A játékos kutyája, null, ha még nem vásárolt.
      */
     private Dog dog;
     /**
-     * Egy sétaképkocka megjelenítési ideje másodpercben.
+     * Egy séta frame megjelenítési ideje másodpercben.
      */
     private double frameTime =0.12;
     /**
-     * Egy ütés után ennyi ideig, másodpercben, látszik a támadási képkocka.
+     * Egy ütés után ennyi ideig, másodpercben, látszik a támadási frame.
      */
     private double attackTime=0.15;
     /**
-     * A folyamatos séta kezdete óta eltelt idő másodpercben, ebből számolódik a sétaképkocka.
-     * <p>
-     * Álló helyzetben 0, így a {@link #render(Graphics2D)} ebből tudja, hogy a
-     * játékos mozog-e.
+     * A séta kezdete óta eltelt idő, ebből számolódik a séta frame.
+     * Álló helyzetben 0, így a render ebből tudja, hogy a játékos mozog-e.
      */
     private double animTimer;
     /**
-     * A támadási képkockából még hátralévő idő másodpercben; amíg pozitív, a támadó kép látszik.
+     * A támadási képkockából még hátralévő idő másodpercben; amíg pozitív, a támadás látszik.
      */
     private double attackTimer;
 
     /**
-     * Létrehozza a játékost a kezdő felszereléssel és a fejlesztési szintlistákkal.
-     * <p>
-     * A kard a nulladik, a fejsze az első, a páncél a nulladik szinten indul. Az
+     * Létrehozza a játékost a kezdő felszereléssel és a fejlesztési szintekkel.
+     * A kard, a fejsze és a páncél a nulladik szinten indul. Az
      * életerő 100, a szint 1, a játékos jobbra néz, és nincs kutyája.
-     * @param x a bal felső sarok x koordinátája pixelben
-     * @param y a bal felső sarok y koordinátája pixelben
-     * @param w a szélesség pixelben
-     * @param h a magasság pixelben
+     * @param x a bal felső sarok x koordinátája
+     * @param y a bal felső sarok y koordinátája
+     * @param w a szélesség
+     * @param h a magasság
      */
     public Player(double x, double y, double w, double h) {
         super(x, y, w, h);
@@ -159,7 +148,7 @@ public class Player extends Entity implements Damageable{
         axelist.add(new WeaponLevel(new Weapon(1, 5, 0.1), 300 ));
         axelist.add(new WeaponLevel(new Weapon(2, 10, 0.1), 500));
         axelist.add(new WeaponLevel(new Weapon(2, 10, 0.05), 0));
-        setAxeLevel(1);
+        setAxeLevel(0);
         facingRight = true;
         hp = new Health(100, 100);
         level = 1;
@@ -174,7 +163,7 @@ public class Player extends Entity implements Damageable{
     }
 
     /**
-     * Visszaadja a mozgási irányvektor x komponensét.
+     * Visszaadja az irányvektor x komponensét.
      * @return az irányvektor x komponense
      */
     public double getDirX() {
@@ -182,7 +171,7 @@ public class Player extends Entity implements Damageable{
     }
 
     /**
-     * Visszaadja a mozgási irányvektor y komponensét.
+     * Visszaadja az irányvektor y komponensét.
      * @return az irányvektor y komponense
      */
     public double getDirY() {
@@ -190,7 +179,7 @@ public class Player extends Entity implements Damageable{
     }
 
     /**
-     * Visszaadja a játékos mozgási sebességét.
+     * Visszaadja a játékos sebességét.
      * @return a sebesség pixel/másodpercben
      */
     public double getV() {
@@ -206,7 +195,7 @@ public class Player extends Entity implements Damageable{
     }
 
     /**
-     * Közvetlenül lecseréli a kardot, a kard szintjének módosítása nélkül.
+     * Közvetlenül lecseréli a kardot.
      * @param sword az új kard
      */
     public void setSword(Weapon sword){
@@ -215,15 +204,15 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Visszaadja a jelenleg használt fejszét.
-     * @return a fejsze, vagy {@code null}, ha a játékosnak nincs fejszéje
+     * @return a fejsze, vagy null, ha a játékosnak nincs fejszéje
      */
     public Weapon getAxe(){
         return axe;
     }
 
     /**
-     * Közvetlenül lecseréli a fejszét, a fejsze szintjének módosítása nélkül.
-     * @param axe az új fejsze, vagy {@code null}
+     * Közvetlenül lecseréli a fejszét.
+     * @param axe az új fejsze, vagy null
      */
     public void setAxe(Weapon axe){
         this.axe = axe;
@@ -231,7 +220,7 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Visszaadja a játékos aktuális célpontját.
-     * @return a célpont, vagy {@code null}, ha nincs hatótávon belül megtámadható medve vagy fa
+     * @return a célpont, vagy null, ha nincs hatótávon belül megtámadható medve vagy fa
      */
     public Entity getTarget(){
         return target;
@@ -262,11 +251,10 @@ public class Player extends Entity implements Damageable{
     }
 
     /**
-     * Levonja a megadott összeget, ha a játékosnak van rá fedezete.
-     * <p>
-     * Fedezet hiányában a pénz nem változik, így a pénz sosem lesz negatív.
+     * Levonja a megadott összeget, ha a játékosnak van annyi.
+     * Ha a játékosnak nincs annyi akkor a pénz nem változik.
      * @param amount a levonandó összeg
-     * @return {@code true}, ha a levonás megtörtént, {@code false}, ha nincs elég pénz
+     * @return true, ha a levonás megtörtént, false, ha nincs elég pénz
      */
     public boolean spendMoney(int amount){
         if(amount<=money){
@@ -278,8 +266,8 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Beállítja a játékos célpontját.
-     * @param <T> a célpont típusa, amely egyszerre {@link Entity} és {@link Damageable}, hogy a fegyver sebezni tudja
-     * @param e az új célpont, vagy {@code null}
+     * @param <T> a célpont típusa, amely egyszerre Entitz és Damageable, hogy a fegyver sebezni tudja
+     * @param e az új célpont, vagy null
      */
     public <T extends Entity&Damageable> void setTarget(T e){
         target=e;
@@ -295,26 +283,23 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Megadja, hogy a játékos jobbra néz-e.
-     * @return {@code true}, ha a játékos jobbra néz
+     * @return true, ha a játékos jobbra néz
      */
     public boolean getFacingRight(){
         return facingRight;
     }
 
     /**
-     * Beállítja, hogy a játékos jobbra nézzen-e.
-     * @param b {@code true} esetén jobbra, {@code false} esetén balra néz
+     * Beállítja, hogy a játékos jobbra nézzen.
+     * @param b true esetén jobbra, false esetén balra néz
      */
     public void setFacingRight(boolean b){
         facingRight = b;
     }
 
     /**
-     * {@inheritDoc}
-     * <p>
-     * A játékos mindig mozgó, ezért az ütközéskezelő minden frissítés után
-     * ellenőrzi a pozícióját.
-     * @return mindig {@code true}
+     * A játékos mindig mozgó, ezért az ütközéskezelő minden frissítés után ellenőrzi a pozícióját.
+     * @return mindig true
      */
     @Override
     public boolean isMovable() {
@@ -322,8 +307,8 @@ public class Player extends Entity implements Damageable{
     }
 
     /**
-     * A játékos nem szilárd akadály, így más entitások áthaladhatnak rajta.
-     * @return mindig {@code false}
+     * A játékos nem szilárd, így más entitások áthaladhatnak rajta.
+     * @return mindig false
      */
     @Override 
     public boolean isSolid(){
@@ -332,7 +317,7 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Visszaadja a játékos szintjét.
-     * @return a szint, legalább 1
+     * @return a szint
      */
     public int getLevel(){
         return level;
@@ -340,7 +325,6 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Eggyel növeli a játékos szintjét, és kiosztja a szintlépés jutalmait.
-     * <p>
      * A maximális életerő 20-szal nő, a játékos teljesen meggyógyul, a hátizsák
      * kapacitása pedig 5-tel nő.
      */
@@ -353,10 +337,8 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Beállítja a mozgási irányt a megadott vektor normalizálásával, és frissíti a nézési irányt.
-     * <p>
-     * A normalizálás miatt átlós mozgásnál sem gyorsabb a játékos. Negatív
-     * vízszintes komponensnél balra, pozitívnál jobbra fordul; ha a vízszintes
-     * komponens 0, a nézési irány nem változik.
+     * A normalizálás miatt átlós mozgásnál sem gyorsabb a játékos.
+     * Negatív x-nél balra, pozitívnál jobbra fordul; ha 0, a nézési irány nem változik.
      * @param dX a kívánt irány x komponense, tetszőleges hosszal
      * @param dY a kívánt irány y komponense, tetszőleges hosszal
      */
@@ -379,9 +361,7 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Beállítja a kard szintjét, és a szintlistából kiválasztja a hozzá tartozó kardot.
-     * <p>
-     * A szintet a 0–4 tartományba szorítja, így túl nagy vagy negatív érték esetén
-     * sem dob kivételt.
+     * A szintet a 0–4 tartományba szorítja.
      * @param sl a kívánt kardszint
      */
     public void setSwordLevel(int sl){
@@ -391,9 +371,7 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Beállítja a fejsze szintjét, és a szintlistából kiválasztja a hozzá tartozó fejszét.
-     * <p>
-     * A szintet a 0–4 tartományba szorítja. A nulladik szinten a fejsze
-     * {@code null}, vagyis a játékos nem tud fát vágni.
+     * A szintet a 0–4 tartományba szorítja. A nulladik szinten a fejsze null.
      * @param al a kívánt fejszeszint
      */
     public void setAxeLevel(int al){
@@ -407,15 +385,13 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Beállítja a páncél szintjét, és ennek megfelelően frissíti az életerő védelmét.
-     * <p>
      * A szintet a 0–4 tartományba szorítja. A védelem a szintlistából származó
-     * százalékos sebzéscsökkentés; a szint a kirajzolt képsort is meghatározza.
+     * százalékos sebzéscsökkentés.
      * @param armlevel a kívánt páncélszint
      */
     public void setArmorLevel(int armlevel){
         armorLevel = Math.max(Math.min(armlevel,4),0);
         getHealth().setProtection(armorlist.get(armorLevel).getProtection());
-
     }
 
     /**
@@ -444,9 +420,7 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Visszaadja a kard szintlistáját.
-     * <p>
-     * A fejlesztési zónák ebből olvassák ki a következő szint árát. A visszaadott
-     * lista nem másolat.
+     * A fejlesztési zónák ebből olvassák ki a következő szint árát.
      * @return a kard szintjeinek listája
      */
     public List<WeaponLevel> getSwordList(){
@@ -455,9 +429,7 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Visszaadja a fejsze szintlistáját.
-     * <p>
-     * A fejlesztési zónák ebből olvassák ki a következő szint árát. A visszaadott
-     * lista nem másolat.
+     * A fejlesztési zónák ebből olvassák ki a következő szint árát.
      * @return a fejsze szintjeinek listája
      */
     public List<WeaponLevel> getAxeList(){
@@ -466,9 +438,7 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Visszaadja a páncél szintlistáját.
-     * <p>
-     * A fejlesztési zónák ebből olvassák ki a következő szint árát. A visszaadott
-     * lista nem másolat.
+     * A fejlesztési zónák ebből olvassák ki a következő szint árát.
      * @return a páncél szintjeinek listája
      */
     public List<ArmorLevel> getArmorList(){
@@ -485,7 +455,7 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Visszaadja a játékos kutyáját.
-     * @return a kutya, vagy {@code null}, ha még nem vásárolt
+     * @return a kutya, vagy null
      */
     public Dog getDog(){
         return dog;
@@ -493,26 +463,23 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Beállítja a játékos kutyáját.
-     * @param d az új kutya, vagy {@code null}
+     * @param d az új kutya, vagy null
      */
     public void setDog(Dog d){
         dog = d;
     }
 
     /**
-     * Jelzi, hogy a játékos ütött, ezért {@link #attackTime} másodpercig a támadási képkocka látszik.
-     * <p>
-     * A játékvilág hívja meg sikeres kardcsapás után.
+     * Jelzi, hogy a játékos ütött, ezért attackTime másodpercig a támadás frameje látszik.
+     * A világ hívja meg sikeres kardcsapás után.
      */
     public void onAttack(){
         attackTimer = attackTime;
     }
 
     /**
-     * {@inheritDoc}
-     * <p>
-     * Az irányvektor mentén {@code v * dt} pixelt mozdítja el a játékost; az
-     * ütközést utána a játékvilág kezeli. Mozgás közben lépteti, álló helyzetben
+     * Az irányvektor mentén  v * dt pixelt mozdítja el a játékost; az
+     * ütközést utána a világ kezeli. Mozgás közben lépteti, álló helyzetben
      * nullázza a sétaanimáció időzítőjét, és csökkenti a támadási képkockából
      * hátralévő időt, legfeljebb 0-ig.
      * @param dt az előző frissítés óta eltelt idő másodpercben
@@ -531,12 +498,10 @@ public class Player extends Entity implements Damageable{
 
     /**
      * Kirajzolja a játékost, a nála lévő tárgyakat és a pénzét.
-     * <p>
      * A kép kiválasztásának sorrendje: ütés után a támadási, séta közben a soron
      * következő séta-, egyébként az álló képkocka, mindig az aktuális páncélszint
      * sorából. Balra nézéskor a képet negatív szélességgel, tükrözve rajzolja. Ha a
      * képtömb nincs betöltve, kék téglalapot rajzol.
-     * <p>
      * Ezután a hátizsák tárgyait, majd minden megkezdett 5 pénzegység után egy
      * pénzikont rajzol egymás fölé, 4 pixelenként feljebb, a játékos háta mögé:
      * jobbra nézéskor a bal, balra nézéskor a jobb oldalára.

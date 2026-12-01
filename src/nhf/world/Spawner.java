@@ -65,13 +65,13 @@ public class Spawner {
     /**
      * Megpróbál létrehozni egy medvét egy véletlen, érvényes helyen.
      *
-     * <p>Legfeljebb {@code maxTries} alkalommal próbál a {@link Placement#tryPlace} segítségével
+     * <p>Legfeljebb maxTries alkalommal próbál a tryPlace segítségével
      * a nyitott régiók egyikében akadályoktól mentes, a bázison kívüli helyet találni. Egy hely
-     * csak akkor elfogadható, ha a medve legalább {@code minDistance} pixelre van a megadott
+     * csak akkor elfogadható, ha a medve legalább minDistance pixelre van a megadott
      * entitástól. A létrehozott medvét nem adja hozzá a világhoz, ez a hívó feladata.
      *
-     * @param e az entitás (jellemzően a játékos), amelytől a medvének távol kell lennie
-     * @return az elhelyezett új medve, vagy {@code null}, ha nincs nyitott régió vagy egyik kísérlet sem sikerült
+     * @param e az entitás, amelytől a medvének távol kell lennie
+     * @return az elhelyezett új medve, vagy null, ha nincs nyitott régió vagy egyik kísérlet sem sikerült
      */
     public Bear trySpawn(Entity e){
         List<Region> openregions = new ArrayList<>();
@@ -106,8 +106,8 @@ public class Spawner {
      *
      * @param dt az előző frissítés óta eltelt idő másodpercben
      * @param currentBearCount a pályán jelenleg lévő medvék száma
-     * @param e az entitás (jellemzően a játékos), amelytől a medvének távol kell lennie
-     * @return az új medve, vagy {@code null}, ha ebben a frissítésben nem jött létre medve
+     * @param e az entitás, amelytől a medvének távol kell lennie
+     * @return az új medve, vagy null, ha ebben a frissítésben nem jött létre medve
      */
     public Bear update(double dt, int currentBearCount, Entity e){
         timer += dt;

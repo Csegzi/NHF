@@ -13,13 +13,13 @@ import nhf.world.Zone;
  * <p>A játékos a bemeneti zónába lépve leadja a hátizsákjában lévő bemeneti
  * tárgyakat, a kimeneti zónába lépve pedig felveszi a kész termékeket. A gép csak
  * akkor dolgozik, ha van bemenete és a kimeneti tára nincs tele; egy darab
- * elkészítése {@link #getWorkTime()} másodpercig tart. A játékban három ilyen gép
+ * elkészítése getWorkTime másodpercig tart. A játékban három ilyen gép
  * van: a daráló nyers húsból darált húst, a kemence darált húsból sült húst, a
  * fűrészmalom fából deszkát készít.
  */
 public class Machine extends Entity {
     /**
-     * A gép fajtája ({@code "Grounder"}, {@code "Furnace"} vagy {@code "Sawmill"}); ez alapján választja ki a kirajzolás a képet.
+     * A gép fajtája "Grounder", "Furnace" vagy "Sawmill", ez alapján választja ki a kirajzolás a képet.
      */
     private String type;
     /** A gép által feldolgozott bemeneti tárgytípus. */
@@ -56,7 +56,7 @@ public class Machine extends Entity {
      * @param mo a tárolható kész tárgyak maximális száma
      * @param iz a bemeneti zóna, ahol a játékos leadja a tárgyakat
      * @param oz a kimeneti zóna, ahol a játékos felveszi a kész tárgyakat
-     * @param type a gép fajtája ({@code "Grounder"}, {@code "Furnace"} vagy {@code "Sawmill"})
+     * @param type a gép fajtája "Grounder", "Furnace" vagy "Sawmill"
      */
     public Machine(double x, double y, double w, double h, ItemType i, ItemType o, int mi, int mo, Zone iz, Zone oz, String type){
         super(x,y,w,h);
@@ -205,7 +205,7 @@ public class Machine extends Entity {
     }
 
     /**
-     * Befogad legfeljebb {@code amount} darab bemeneti tárgyat, a bemeneti tár szabad helyéig.
+     * Befogad legfeljebb amount darab bemeneti tárgyat, a bemeneti tár szabad helyéig.
      *
      * <p>A visszatérési érték alapján a hívó pontosan annyi tárgyat vesz ki a játékos
      * hátizsákjából, amennyit a gép befogadott.

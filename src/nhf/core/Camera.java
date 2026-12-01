@@ -21,8 +21,8 @@ public class Camera {
     /**
      * A követés sebességét meghatározó tényező, 1/másodperc mértékegységben.
      *
-     * <p>Minden frissítéskor a kamera a céltól mért távolság
-     * {@code dt * CAMERA_SPEED} részét teszi meg (legfeljebb a teljes
+     * Minden frissítéskor a kamera a céltól mért távolság
+     * dt*CAMERA_SPEED részét teszi meg (legfeljebb a teljes
      * távolságot), ezért a mozgás a cél közelében lelassul, és a kamera nem
      * rángatózik a játékos minden mozdulatára.
      */
@@ -33,8 +33,8 @@ public class Camera {
     /**
      * Létrehoz egy kamerát a megadott pálya méreteihez.
      *
-     * <p>A kezdőpozíció a pálya bal felső sarka, a játékosra a
-     * {@link #snapTo(double, double)} metódussal lehet azonnal ráállni.
+     * A kezdőpozíció a pálya bal felső sarka, a játékosra a
+     * snapTo metódussal lehet azonnal ráállni.
      *
      * @param level a pálya, amelynek szélességét és magasságát a kamera határként használja
      */
@@ -46,8 +46,8 @@ public class Camera {
     /**
      * Azonnal, simítás nélkül a megadott pontra középre állítja a kamerát.
      *
-     * <p>A kiszámolt pozíciót ugyanúgy a pálya határai közé korlátozza, mint a
-     * {@link #update(double, double, double)}. Új játék indításakor vagy
+     * A kiszámolt pozíciót ugyanúgy a pálya határai közé korlátozza, mint a
+     * update. Új játék indításakor vagy
      * betöltéskor hasznos, hogy a kamera ne a pálya sarkából csússzon át a
      * játékoshoz.
      *

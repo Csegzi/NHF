@@ -6,8 +6,8 @@ import nhf.core.Camera;
  * A képernyőn rögzített helyen megjelenő kezelőfelület-elemek (HUD) méret- és pozícióadatai.
  *
  * <p>Az osztály csak konstansokat tartalmaz, a tényleges rajzolást a
- * {@link GamePanel#paintComponent(java.awt.Graphics)} végzi. Minden érték
- * képpontban értendő, és a {@link Camera#VIEW_WIDTH} × {@link Camera#VIEW_HEIGHT}
+ * paintComponent végzi. Minden érték
+ * képpontban értendő, és a VIEW_WIDTH × VIEW_HEIGHT
  * méretű nézet bal felső sarkához viszonyított képernyőkoordináta, ezért a
  * kamera mozgása nem változtat rajtuk.
  */

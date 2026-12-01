@@ -18,9 +18,9 @@ public class Placement {
      *
      * <p>Véletlenszerűen kiválaszt egy régiót a listából, azon belül pedig egy olyan véletlen
      * pozíciót, ahol az entitás teljes egészében a régióban marad, és oda állítja az entitást.
-     * A kísérlet sikertelen, ha az entitás minden irányban {@code gap} pixellel megnövelt
+     * A kísérlet sikertelen, ha az entitás minden irányban gap pixellel megnövelt
      * befoglaló téglalapja egy szilárd akadállyal átfed, vagy ha az entitás egy tiltott zóna
-     * {@code gap} pixellel megnövelt területébe lóg. A hézag biztosítja, hogy az elhelyezett
+     * gap pixellel megnövelt területébe lóg. A hézag biztosítja, hogy az elhelyezett
      * elemek ne kerüljenek túl közel egymáshoz.
      *
      * <p>Az entitás pozíciója sikertelen kísérlet után is megváltozik, ezért a hívó felelőssége

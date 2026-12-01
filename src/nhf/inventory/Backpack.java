@@ -56,7 +56,7 @@ public class Backpack {
     /**
      * Visszaadja a hátizsák tartalmát csak olvasható nézetként.
      *
-     * <p>A nézet nem módosítható, így a tartalom csak a hátizsák metódusain keresztül változhat.
+     * A nézet nem módosítható, így a tartalom csak a hátizsák metódusain keresztül változhat.
      *
      * @return a tárgyak nem módosítható listája berakási sorrendben
      */
@@ -67,7 +67,7 @@ public class Backpack {
     /**
      * Megadja, hogy a hátizsák megtelt-e.
      *
-     * @return {@code true}, ha a tárgyak száma eléri a kapacitást
+     * @return true, ha a tárgyak száma eléri a kapacitást
      */
     public boolean isFull(){
         return items.size() >= capacity;
@@ -103,7 +103,7 @@ public class Backpack {
     }
 
     /**
-     * Kivesz a hátizsákból legfeljebb {@code max} darab adott típusú tárgyat.
+     * Kivesz a hátizsákból legfeljebb max darab adott típusú tárgyat.
      *
      * <p>Ha kevesebb van belőle, az összeset kiveszi.
      *

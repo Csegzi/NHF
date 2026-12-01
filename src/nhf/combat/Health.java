@@ -3,7 +3,7 @@ package nhf.combat;
 /**
  * Egy sebezhető objektum életereje, maximális értékkel és százalékos sebzéscsökkentéssel.
  *
- * <p>A sebzést a {@link #damage(double)} a sebzéscsökkentéssel arányosan
+ * A sebzést a damage a sebzéscsökkentéssel arányosan
  * csökkenti; ezt a játékos páncélja állítja be.
  */
 public class Health {
@@ -30,7 +30,7 @@ public class Health {
     /**
      * Sebzést okoz, a sebzéscsökkentés százalékával csökkentve.
      *
-     * <p>A ténylegesen levont érték {@code dmg * (100 - protection) / 100}, és az
+     * A ténylegesen levont érték dmg * (100 - protection) / 100, és az
      * életerő nem csökken 0 alá.
      *
      * @param dmg a sebzés életerőpontban, a sebzéscsökkentés előtt
@@ -74,7 +74,7 @@ public class Health {
     /**
      * Beállítja az aktuális életerőt.
      *
-     * <p>Az értéket nem korlátozza 0 és a maximum közé.
+     * Az értéket nem korlátozza 0 és a maximum közé.
      *
      * @param c az új életerő pontban
      */

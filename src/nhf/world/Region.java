@@ -3,8 +3,8 @@ package nhf.world;
 /**
  * A pálya egy téglalap alakú régiója, amely lezárt vagy nyitott lehet.
  *
- * <p>Lezárt régióba a mozgó entitások nem léphetnek be (ezt a {@link CollisionSystem} kezeli),
- * és ott medve sem jelenik meg. Egy régiót egy {@code UNLOCK_REGION} típusú fejlesztés nyit
+ * <p>Lezárt régióba a mozgó entitások nem léphetnek be (ezt a CollisionSystem kezeli),
+ * és ott medve sem jelenik meg. Egy régiót egy UNLOCK_REGION típusú fejlesztés nyit
  * meg az azonosítója alapján.
  */
 public class Region {

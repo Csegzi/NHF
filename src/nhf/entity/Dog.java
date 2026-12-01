@@ -8,21 +8,18 @@ import nhf.ui.Assets;
 
 /**
  * A játékos által megvásárolható kutya, amely követi a gazdáját és megtámadja a közeli medvéket.
- * <p>
- * A célpontot a játékvilág állítja be minden képkockában: a játékoshoz
- * legközelebbi, legfeljebb 200 pixelre lévő élő medvét, vagy {@code null}-t.
+ * A célpontot a világ állítja be minden képkockában: a játékoshoz
+ * legközelebbi, legfeljebb 200 pixelre lévő élő medvét, vagy null-t.
  * Ha van célpont, a kutya odafut és megharapja; ha nincs, a játékos felé
- * halad, de csak addig, amíg 40 pixelnél közelebb nem ér hozzá. A mozgáshoz a
- * {@link Creature#moveTowards(double, double, double)} akadálykerülését
- * használja.
+ * halad, 40 pixel távolságig. A mozgáshoz a moveTowardst használja.
  */
 public class Dog extends Creature {
     /**
-     * A kutya szélessége pixelben.
+     * A kutya szélessége.
      */
     public static final double DOG_WDITH = 38;
     /**
-     * A kutya magassága pixelben.
+     * A kutya magassága.
      */
     public static final double DOG_HEIGHT = 24; 
     /**
@@ -30,17 +27,16 @@ public class Dog extends Creature {
      */
     private Weapon bite;
     /**
-     * A megtámadandó medve, vagy {@code null}, ha nincs a közelben medve.
+     * A megtámadandó medve, vagy null, ha nincs a közelben medve.
      */
     private Bear target;
     /**
-     * A gazda, akit a kutya célpont hiányában követ.
+     * A gazda, akit a kutya követ.
      */
     private Player player;
 
     /**
-     * Létrehoz egy kutyát a megadott pozícióban, a megadott gazdához.
-     * <p>
+     * Létrehoz egy kutyát a megadott pozícióban, a megadott playerhez.
      * A kutya sebessége 150 pixel/másodperc, kezdetben nincs célpontja.
      * @param x a bal felső sarok x koordinátája pixelben
      * @param y a bal felső sarok y koordinátája pixelben
@@ -55,7 +51,7 @@ public class Dog extends Creature {
 
     /**
      * Visszaadja a kutya aktuális célpontját.
-     * @return a megtámadandó medve, vagy {@code null}, ha nincs
+     * @return a megtámadandó medve, vagy null, ha nincs
      */
     public Bear getTarget(){
         return target;
@@ -63,7 +59,7 @@ public class Dog extends Creature {
 
     /**
      * Beállítja a kutya célpontját.
-     * @param t a megtámadandó medve, vagy {@code null}, ha a kutyának a gazdáját kell követnie
+     * @param t a megtámadandó medve
      */
     public void setTarget(Bear t){
         target = t;
@@ -79,7 +75,7 @@ public class Dog extends Creature {
 
     /**
      * A kutya nem szilárd akadály, így más entitások áthaladhatnak rajta.
-     * @return mindig {@code false}
+     * @return mindig false
      */
     @Override 
     public boolean isSolid(){
@@ -87,13 +83,10 @@ public class Dog extends Creature {
     }
 
     /**
-     * {@inheritDoc}
-     * <p>
      * Csökkenti a harapás újratöltési idejét. Ha a célpont hatótávon belül van, a
-     * kutya megharapja, és ebben a képkockában nem mozog. Ha a célpont távolabb
+     * kutya megharapja, és ebben a frameben nem mozog. Ha a célpont távolabb
      * van, a középpontja felé fut. Célpont nélkül a játékos felé halad, ha legalább
-     * 40 pixelre van tőle, különben nullvektor irányt ad át, vagyis helyben marad.
-     * A távolságok a befoglaló téglalapok közötti résre vonatkoznak.
+     * 40 pixelre van tőle, különben helyben marad.
      * @param dt az előző frissítés óta eltelt idő másodpercben
      */
     @Override
@@ -120,7 +113,6 @@ public class Dog extends Creature {
 
     /**
      * Kirajzolja a kutyát a saját pozíciójában és méretében.
-     * <p>
      * Ha a kép nem töltődött be, rózsaszín téglalapot rajzol helyette.
      * @param g a rajzoláshoz használt grafikus kontextus
      */

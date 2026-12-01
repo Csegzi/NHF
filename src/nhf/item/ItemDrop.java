@@ -12,8 +12,7 @@ import nhf.ui.Assets;
  *
  * <p>Ilyen tárgy esik ki az elejtett medvéből (nyers hús) és a kivágott fából
  * (fa), a játékos halálakor pedig a hátizsák teljes tartalma a földre kerül. A
- * statikus {@link #draw(Graphics2D, double, double, ItemType)} metódus a
- * tárgyikonokat a játékos által cipelt tárgyakhoz is kirajzolja.
+ * statikus draw metódus a tárgyikonokat a játékos által cipelt tárgyakhoz is kirajzolja.
  */
 public class ItemDrop extends Entity {
     /** A földön heverő tárgyak és a tárgyikonok szélessége pixelben. */
@@ -40,7 +39,7 @@ public class ItemDrop extends Entity {
     private final ItemType type;
 
     /**
-     * Létrehoz egy földön heverő tárgyat a megadott helyen, {@link #ITEM_WIDTH} x {@link #ITEM_HEIGHT} pixel méretben.
+     * Létrehoz egy földön heverő tárgyat a megadott helyen, ITEM_WIDTH x ITEM_HEIGHT.
      *
      * @param x a tárgy bal felső sarkának x koordinátája pixelben
      * @param y a tárgy bal felső sarkának y koordinátája pixelben
@@ -54,7 +53,7 @@ public class ItemDrop extends Entity {
     /**
      * Megadja, hogy a tárgy akadály-e; a földön heverő tárgyon a szereplők átmehetnek.
      *
-     * @return mindig {@code false}
+     * @return mindig
      */
     @Override 
     public boolean isSolid(){
@@ -64,7 +63,7 @@ public class ItemDrop extends Entity {
     /**
      * Megadja, hogy a tárgy mozgó entitás-e; a földön heverő tárgy egy helyben marad.
      *
-     * @return mindig {@code false}
+     * @return mindig
      */
     @Override 
     public boolean isMovable(){
@@ -91,7 +90,7 @@ public class ItemDrop extends Entity {
     }
 
     /**
-     * Kirajzolja a megadott típusú tárgy ikonját a megadott helyre, {@link #ITEM_WIDTH} x {@link #ITEM_HEIGHT} pixel méretben.
+     * Kirajzolja a megadott típusú tárgy ikonját a megadott helyre, ITEM_WIDTH x ITEM_HEIGHT pixel méretben.
      *
      * <p>Azért statikus, mert a játékos által cipelt tárgyak és pénz kirajzolásához
      * is ezt használja a játék. Ha a típus képe nem töltődött be, a típus
@@ -180,7 +179,7 @@ public class ItemDrop extends Entity {
     }
  
     /**
-     * Kirajzolja a tárgyat a saját helyén a {@link #draw(Graphics2D, double, double, ItemType)} metódussal.
+     * Kirajzolja a tárgyat a saját helyén a draw metódussal.
      *
      * @param g a rajzoláshoz használt grafikus kontextus
      */

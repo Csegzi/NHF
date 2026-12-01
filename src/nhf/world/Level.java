@@ -18,12 +18,12 @@ import nhf.station.Counter;
  * A játék pályája: létrehozza és tárolja a világ összes statikus elemét.
  *
  * <p>A pálya 2400 x 1600 pixeles, négy régióra oszlik, amelyek közül kezdetben csak a bal
- * felső ({@code default}) nyitott. A bal felső sarokban található a bázis a kerítéssel, a
+ * felső nyitott. A bal felső sarokban található a bázis a kerítéssel, a
  * gépekkel, a pulttal, a tábortűzzel és a gyógyító zónákkal, a bázison kívül egy
  * megépíthető torony áll, a fák pedig véletlenszerűen helyezkednek el.
  *
  * <p>A lerombolható vagy megépíthető elemek (kerítés, fa, torony, tábortűz) sosem kerülnek
- * ki a listákból; az állapotukat az {@code isSolid()} jelzi. Ezért a mentés index szerint
+ * ki a listákból; az állapotukat az isSolid jelzi. Ezért a mentés index szerint
  * állíthatja vissza az állapotukat egy azonos maggal újra létrehozott pályán.
  */
 public class Level {
@@ -92,7 +92,7 @@ public class Level {
      * Az ütközésvizsgálatban részt vevő összes akadály közös listája.
      *
      * <p>Kerítést, falat, gépeket, a pultot, a tornyokat, a fákat és a tábortüzet tartalmazza;
-     * hogy egy elem éppen akadályoz-e, azt az {@code isSolid()} dönti el.
+     * hogy egy elem éppen akadályoz-e, azt az isSolid dönti el.
      */
     private List<Entity> obstacles;
     /**
@@ -121,7 +121,7 @@ public class Level {
      *
      * <p>A kerítések, falak, régiók, gépek, a pult, a torony, a fejlesztési zónák, a gyógyító
      * zónák és a tábortűz helye rögzített. Egyedül a fák helye véletlenszerű: legfeljebb 40 fát
-     * próbál elhelyezni, mindegyiket legfeljebb 20 kísérlettel, a {@link Placement#tryPlace}
+     * próbál elhelyezni, mindegyiket legfeljebb 20 kísérlettel, a tryPlace
      * segítségével, a régiókon belül, más akadályoktól legalább 100 pixel távolságra és a tiltott
      * zónákon kívül. Ha egy fát 20 próbálkozásra sem sikerül elhelyezni, kimarad.
      *
@@ -334,7 +334,7 @@ public class Level {
     /**
      * Függőleges kerítést épít 100 pixel hosszú szakaszokból a megadott x oszlopban.
      *
-     * <p>Az utolsó szakasz rövidebb lehet, hogy a kerítés pontosan {@code y2}-ig érjen.
+     * <p>Az utolsó szakasz rövidebb lehet, hogy a kerítés pontosan y2-ig érjen.
      * A szakaszok 25 pixel szélesek.
      *
      * @param x a kerítés bal szélének x koordinátája pixelben
@@ -349,7 +349,7 @@ public class Level {
     /**
      * Vízszintes kerítést épít 100 pixel hosszú szakaszokból a megadott y sorban.
      *
-     * <p>Az utolsó szakasz rövidebb lehet, hogy a kerítés pontosan {@code x2}-ig érjen.
+     * <p>Az utolsó szakasz rövidebb lehet, hogy a kerítés pontosan x2-ig érjen.
      * A szakaszok 25 pixel magasak.
      *
      * @param x1 a kerítés bal végének x koordinátája pixelben
@@ -364,7 +364,7 @@ public class Level {
     /**
      * Vízszintes falat épít 100 pixel hosszú szakaszokból a megadott y sorban.
      *
-     * <p>Az utolsó szakasz rövidebb lehet, hogy a fal pontosan {@code x2}-ig érjen.
+     * <p>Az utolsó szakasz rövidebb lehet, hogy a fal pontosan x2-ig érjen.
      * A szakaszok 25 pixel magasak.
      *
      * @param x1 a fal bal végének x koordinátája pixelben

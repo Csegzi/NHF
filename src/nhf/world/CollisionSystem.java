@@ -9,7 +9,7 @@ import nhf.entity.Entity;
  *
  * <p>Az ütközést tengelyenként külön oldja fel, így egy falnak ferdén nekimenő entitás
  * az akadály mentén tovább tud csúszni ahelyett, hogy teljesen megállna. A lezárt
- * ({@link Region#isLocked()}) régiók láthatatlan falként viselkednek, a pálya széle pedig
+ * isLocked régiók láthatatlan falként viselkednek, a pálya széle pedig
  * nem hagyható el.
  */
 public class CollisionSystem {
@@ -39,7 +39,7 @@ public class CollisionSystem {
      * @param e a mozgó entitás, amelynek a pozíciója már az új, frissítés utáni pozíció
      * @param lastX az entitás frissítés előtti x koordinátája pixelben
      * @param lastY az entitás frissítés előtti y koordinátája pixelben
-     * @param obstacles az akadályok listája; csak a szilárd ({@code isSolid()}) elemek számítanak
+     * @param obstacles az akadályok listája; csak a szilárd isSolid elemek számítanak
      */
     public void resolve(Entity e, double lastX, double lastY, List<? extends Entity> obstacles) {
         double newX = e.getX();
@@ -89,7 +89,7 @@ public class CollisionSystem {
      *
      * <p>A nem szilárd akadályokat (lerombolt kerítés, megépítetlen torony vagy tábortűz)
      * kihagyja, ezért ezek a listában maradhatnak anélkül, hogy a mozgást akadályoznák.
-     * Statikus, mert a pályától független, és az elhelyezés ({@link Placement}) is használja.
+     * Statikus, mert a pályától független, és az elhelyezés Placement is használja.
      *
      * @param x a téglalap bal felső sarkának x koordinátája pixelben
      * @param y a téglalap bal felső sarkának y koordinátája pixelben

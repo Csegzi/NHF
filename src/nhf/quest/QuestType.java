@@ -16,7 +16,7 @@ public enum QuestType {
     /**
      * Visszaadja a küldetéstípus magyar leírását.
      *
-     * @return a leírás, például {@code "Medvék megölése"}
+     * @return a leírás
      */
     public String getDescription(){
         return description;

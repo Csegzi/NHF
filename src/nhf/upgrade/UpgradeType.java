@@ -3,7 +3,7 @@ package nhf.upgrade;
 /**
  * A fejlesztési zónákban megvásárolható fejlesztések fajtái.
  *
- * <p>A típus határozza meg, mi történik, amikor egy {@link UpgradeZone} teljes
+ * <p>A típus határozza meg, mi történik, amikor egy UpgradeZone teljes
  * ára ki van fizetve.
  */
 public enum UpgradeType {
@@ -23,7 +23,7 @@ public enum UpgradeType {
     /**
      * Egy lezárt terület feloldása.
      *
-     * <p>A feloldandó terület azonosítóját a {@link UpgradeZone#getRegionId()} adja.
+     * <p>A feloldandó terület azonosítóját a getRegionId adja.
      */
     UNLOCK_REGION,
     /**
@@ -35,7 +35,7 @@ public enum UpgradeType {
     /**
      * Egy védőtorony megépítése.
      *
-     * <p>A tornyot a {@link UpgradeZone#getTowerIndex()} azonosítja, és csak akkor
+     * <p>A tornyot a getTowerIndex azonosítja, és csak akkor
      * épül meg, ha nem áll medve a helyén.
      */
     TOWER,
@@ -46,7 +46,7 @@ public enum UpgradeType {
     /**
      * A páncél fejlesztése a következő szintre, amely növeli a játékos sebzéscsökkentését.
      *
-     * <p>Többszintű vásárlás, a {@link #SWORD} típushoz hasonlóan.
+     * <p>Többszintű vásárlás, a SWORD típushoz hasonlóan.
      */
     BUY_ARMOR
 }

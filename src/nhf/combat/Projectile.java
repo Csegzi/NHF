@@ -53,9 +53,9 @@ public class Projectile extends Entity{
     /**
      * A célpont felé mozgatja a lövedéket, vagy becsapódik.
      *
-     * <p>Ha a célpont középpontja egy lépésnyi ({@code v * dt}) távolságon belül van,
+     * <p>Ha a célpont középpontja egy lépésnyi v*dt távolságon belül van,
      * a lövedék sebzi a célpontot és eltávolítja magát. Egyébként a két középpontot
-     * összekötő irányban halad {@code v * dt} pixelt.
+     * összekötő irányban halad v*dt pixelt.
      *
      * @param dt az előző frissítés óta eltelt idő másodpercben
      */
